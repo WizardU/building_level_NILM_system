@@ -1,0 +1,33 @@
+# ---- 依赖 / 构建产物 ----
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+.venv/
+env/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DDScache
+.DS_Store
+Thumbs.db
+
+# ---- 密钥 / 本地配置（绝不提交）----
+.env
+*.local
+secrets.json
+credentials.*
+
+# ---- 隐私闸门：映射表与含真名名单禁止入库 ----
+roster*.csv
+students*.csv
+*真名*
+*姓名*
+
+# ---- LaTeX 临时 ----
+*.aux
+*.log
+*.out
+*.toc
