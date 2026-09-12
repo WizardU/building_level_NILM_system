@@ -2,6 +2,13 @@
 
 > Deep Learning in Non-Intrusive Load Monitoring (NILM)
 
+## 指导教师
+
+| 角色 | 姓名 |
+|---|---|
+| **Advisor** | Ricardo Hernany |
+| **Instructor** | Prof. ZHAO Rui（趙銳） |
+
 本项目为 BEIE / BIT 毕业设计(FYP 2026)**小组**私有仓库,仅用于**存放代码与交付物**。仅本组成员与导师可见,请勿转为 public。
 
 ## 目录结构
