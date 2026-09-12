@@ -23,8 +23,14 @@ credentials.*
 # ---- 隐私闸门：映射表与含真名名单禁止入库 ----
 roster*.csv
 students*.csv
+groups.csv
 *真名*
 *姓名*
+*学号*
+
+# ---- 周报归飞书，不入库 ----
+weekly/
+W[0-9][0-9].md
 
 # ---- LaTeX 临时 ----
 *.aux
