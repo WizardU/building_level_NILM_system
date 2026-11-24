@@ -1,0 +1,53 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": { "navigationBarTitleText": "NILM Login", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/home/home",
+      "style": { "navigationBarTitleText": "Live Monitor" }
+    },
+    {
+      "path": "pages/appliances/appliances",
+      "style": { "navigationBarTitleText": "Appliances" }
+    },
+    {
+      "path": "pages/analytics/analytics",
+      "style": { "navigationBarTitleText": "Analytics" }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": { "navigationBarTitleText": "Profile" }
+    }
+  ],
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#0D9488",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "Monitor"
+      },
+      {
+        "pagePath": "pages/appliances/appliances",
+        "text": "Devices"
+      },
+      {
+        "pagePath": "pages/analytics/analytics",
+        "text": "Analytics"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "Profile"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarBackgroundColor": "#0F172A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8FAFC"
+  }
+}
