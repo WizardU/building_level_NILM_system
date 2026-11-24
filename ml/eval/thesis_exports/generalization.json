@@ -1,0 +1,18 @@
+[
+  {
+    "train": "UK-DALE house 1",
+    "test": "UK-DALE house 1 (holdout)",
+    "model": "attention",
+    "mae": 11.4282,
+    "f1": 0.6811,
+    "note": "same-house holdout"
+  },
+  {
+    "train": "UK-DALE house 1",
+    "test": "UK-DALE house 2 (cross-house)",
+    "model": "attention",
+    "mae": null,
+    "f1": null,
+    "note": "run preprocess.ukdale --house 2 and evaluate the same checkpoints"
+  }
+]

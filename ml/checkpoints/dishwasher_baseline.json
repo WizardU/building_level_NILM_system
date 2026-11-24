@@ -1,0 +1,30 @@
+{
+  "appliance": "dishwasher",
+  "model_name": "baseline",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 18.247860212224854,
+    "y_std": 190.34697279112606
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 775.52099609375,
+  "metrics": {
+    "mae": 18.67995262145996,
+    "sae": 0.6609048843383789,
+    "state_accuracy": 0.9869361407822946,
+    "state_precision": 0.6461538461538462,
+    "state_recall": 0.6829268292682927,
+    "state_f1": 0.6640316205533597,
+    "event_precision": 0.2571428571428571,
+    "event_recall": 0.9,
+    "event_f1": 0.39999999999999997,
+    "train_loss": 0.12936705265243195,
+    "val_loss": 0.21975615035797305,
+    "epoch": 5.0
+  },
+  "onnx": "dishwasher_baseline.onnx",
+  "params": 30704199
+}
