@@ -1,0 +1,31 @@
+{
+  "appliance": "kettle",
+  "model_name": "attention",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 14.798891739016048,
+    "y_std": 179.10162221494602
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 450.1174157714761,
+  "metrics": {
+    "mae": 6.319807052612305,
+    "rmse": 76.01164245605469,
+    "sae": 0.09661851823329926,
+    "state_accuracy": 0.9991546914623838,
+    "state_precision": 0.8870967741935484,
+    "state_recall": 0.9322033898305084,
+    "state_f1": 0.9090909090909092,
+    "event_precision": 0.8983050847457628,
+    "event_recall": 0.9636363636363636,
+    "event_f1": 0.9298245614035089,
+    "train_loss": 0.30265828449239246,
+    "val_loss": 0.1799933280567708,
+    "epoch": 6.0
+  },
+  "onnx": "kettle_attention.onnx",
+  "params": 9836166
+}
