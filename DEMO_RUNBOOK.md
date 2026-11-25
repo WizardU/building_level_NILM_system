@@ -91,3 +91,67 @@ Open the mobile H5 URL (default `http://127.0.0.1:3100`):
 - "The model beats baseline everywhere." It does not (State F1 and cross-house Event F1).
 - "WHITED is 44.1% accurate in general." It is a strict 20-device holdout with 18/40 classes evaluable.
 - "Redis / Modbus / PostgreSQL are running." They are not.
+
+
+## Recording the demo (5–8 minutes)
+
+### Recommended: OBS Studio
+
+1. Install once:
+
+```powershell
+winget install --id OBSProject.OBSStudio -e
+```
+
+2. OBS settings:
+   - Canvas/output: **1920×1080**, 30 fps
+   - Recording format: **MP4 / H.264**
+   - Rate: 6,000 kbps
+   - Audio: microphone only; 48 kHz
+   - Source: **Display Capture** (not Window Capture, so tab/window switches are recorded)
+
+3. Before recording:
+   - Set display to 1920×1080; browser zoom **110–125%**
+   - Hide bookmarks bar, taskbar, notifications, WeChat/Teams
+   - Close all unrelated windows; do not show terminals with tokens
+   - Start backend, web, mobile H5, and replay (see above)
+   - Test 10 seconds of microphone; confirm the level moves
+
+4. Record:
+   - Start OBS recording; wait 2 seconds of clean dashboard
+   - Follow the scene order: Dashboard → Replay → Evaluation → Analytics → Mobile → Alert
+   - Stop; keep the raw file; trim dead time in Clipchamp/OBS
+
+### Quick alternative: Xbox Game Bar
+
+- `Win+G` → Capture → enable microphone → `Win+Alt+R`
+- Records the active window; keep the browser full-screen and switch tabs inside one window
+- Output: `Videos\Captures`
+- Good for a single-window Web demo; use OBS when you need Web + mobile switching
+
+### Recording script (narration)
+
+| Time | Scene | Say |
+|---|---|---|
+| 0:00–0:20 | Dashboard | “This is the full stack: one measured mains meter, five disaggregated appliances.” |
+| 0:20–0:45 | Select building/meter | “Building A, UK-DALE House 1, mains meter 101; these are test-set averages.” |
+| 0:45–1:45 | Replay | “This is real replay data, not a mock; the timestamp advances and the fridge/kettle cards change.” |
+| 1:45–2:30 | Evaluation | “Attention wins MAE/Event; baseline wins State; microwave is the weak class.” |
+| 2:30–3:15 | Analytics | “Bill, unmetered energy, alert log; the same API feeds mobile.” |
+| 3:15–4:00 | Mobile H5 | “Same backend, same data, English H5; native build is next.” |
+| 4:00–4:45 | Alert/ON-OFF | “Raise replay speed; the alert log records the threshold event.” |
+| 4:45–5:00 | Close | “System works; the model claim is conditional; next is 3-seed and event post-processing.” |
+
+### Export and delivery
+
+- File name: `NILM_demo_2026-11-25.mp4`
+- Resolution 1080p; trim to 5–8 min; check audio before upload
+- Upload to OneDrive/YouTube unlisted; put the link/QR in the final slide or report
+- Do **not** commit the MP4 to GitHub; it is large and not source code
+
+### If a scene fails
+
+- Backend not ready: show `readyz` or the dashboard screenshot; do not claim ONNX
+- Replay fails: use the preloaded 14,400 samples and say it is replay, not live
+- Mobile fails: show `report_build/shots/mobile_analytics.png`
+- Do not record a fake live meter or hide the failure
