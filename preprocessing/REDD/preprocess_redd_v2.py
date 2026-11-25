@@ -2,6 +2,7 @@ import os
 import json
 import numpy as np
 import pandas as pd
+import tables
 from numpy.lib.stride_tricks import sliding_window_view
 
 # ==================== 1. REDD 全局参数配置 ====================
@@ -37,15 +38,39 @@ REDD_CONFIG = {
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
-# ==================== 2. 读取 REDD HDF5 时间序列 ====================
+# ==================== 2. 读取 REDD HDF5 时间序列（绕开 pandas read_hdf 兼容报错） ====================
 def load_redd_series(h5_path, building='building1', meter='meter1'):
     key = f'/{building}/elec/{meter}'
-    df = pd.read_hdf(h5_path, key=key)
-    series = df[df.columns[0]] if isinstance(df, pd.DataFrame) else df
+    try:
+        with tables.open_file(h5_path, mode='r') as h5f:
+            if f'{key}/table' in h5f:
+                arr = h5f.get_node(f'{key}/table').read()
+                raw_idx = arr['index']
+                val_cols = [name for name in arr.dtype.names if name != 'index']
+                raw_vals = arr[val_cols[0]]
+            else:
+                raw_idx = h5f.get_node(f'{key}/axis1').read()
+                raw_vals = h5f.get_node(f'{key}/block0_values').read()
+    except tables.NoSuchNodeError as e:
+        raise KeyError(f"HDF5 中不存在节点: {key}") from e
 
-    if series.index.dtype != 'datetime64[ns]':
-        series.index = pd.to_datetime(series.index, unit='s')
-    return series.sort_index()
+    if len(raw_idx) == 0:
+        return pd.Series(dtype=np.float32)
+
+    if raw_vals.ndim > 1:
+        raw_vals = raw_vals[:, 0]
+
+    # 自动识别时间戳精度（NILMTK 默认存为 int64 纳秒）
+    if np.issubdtype(raw_idx.dtype, np.datetime64):
+        dt_index = pd.to_datetime(raw_idx)
+    else:
+        sample_ts = abs(int(raw_idx[0]))
+        unit = 'ns' if sample_ts > 1e15 else ('ms' if sample_ts > 1e12 else 's')
+        dt_index = pd.to_datetime(raw_idx, unit=unit)
+
+    series = pd.Series(raw_vals.astype(np.float32), index=dt_index)
+    series = series[~series.index.duplicated(keep='first')].sort_index()
+    return series
 
 
 def load_redd_mains(h5_path, building='building1', mains_meters=('meter1', 'meter2'), sample_period='6s', max_power=15000):
@@ -170,7 +195,7 @@ if __name__ == "__main__":
         print(f"❌ 找不到 {H5_PATH}，请确认文件路径。")
         exit()
 
-    # 默认处理 Building 1 的冰箱（与你原脚本一致）
+    # 默认处理 Building 1 的冰箱
     b1_cfg = REDD_CONFIG["building1"]
     process_redd_appliance(
         H5_PATH, "building1", b1_cfg["mains"],

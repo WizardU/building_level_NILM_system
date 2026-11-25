@@ -3,7 +3,6 @@ import json
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import GroupShuffleSplit
 
 # ==================== 1. 配置参数（与 whited_v2 保持张量形状完全一致） ====================
 DATA_DIR = "./data/2017"
@@ -142,29 +141,77 @@ def main():
         print("❌ 未加载到有效 PLAID 样本，请检查路径配置。")
         return
 
+    # 1. 只保留在 >= 2 户不同家庭中出现过的电器类别（确保支持跨房屋盲测）
+    valid_cls = set()
+    for cls_name in np.unique(y_raw):
+        unique_houses = np.unique(house_groups[y_raw == cls_name])
+        if len(unique_houses) >= 2:
+            valid_cls.add(cls_name)
+
+    mask = np.array([label in valid_cls for label in y_raw])
+    X_wave, X_scale, y_raw, house_groups = X_wave[mask], X_scale[mask], y_raw[mask], house_groups[mask]
+
     label_encoder = LabelEncoder()
     y_encoded = label_encoder.fit_transform(y_raw)
 
     with open(os.path.join(OUTPUT_DIR, "label_mapping.json"), "w", encoding='utf-8') as f:
         json.dump({int(i): l for i, l in enumerate(label_encoder.classes_)}, f, ensure_ascii=False, indent=4)
 
-    # 按房屋分组切分（确保测试集房屋在训练集中从未出现过）
-    gss1 = GroupShuffleSplit(n_splits=1, test_size=0.3, random_state=42)
-    train_idx, temp_idx = next(gss1.split(X_wave, y_encoded, groups=house_groups))
+    # 2. 全局互斥的按类别分层 House-Hold-Out 切分（确保训练集与验证/测试集房屋 0 重叠）
+    rng = np.random.RandomState(42)
+    train_houses, val_houses, test_houses = set(), set(), set()
 
-    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.5, random_state=42)
-    val_sub, test_sub = next(gss2.split(X_wave[temp_idx], y_encoded[temp_idx], groups=house_groups[temp_idx]))
-    val_idx, test_idx = temp_idx[val_sub], temp_idx[test_sub]
+    sorted_classes = sorted(
+        valid_cls,
+        key=lambda c: len(np.unique(house_groups[y_raw == c]))
+    )
+
+    for cls_name in sorted_classes:
+        houses = np.unique(house_groups[y_raw == cls_name]).copy()
+        rng.shuffle(houses)
+
+        unassigned = [h for h in houses if h not in train_houses and h not in val_houses and h not in test_houses]
+        if not unassigned:
+            continue
+
+        has_tr = any(h in train_houses for h in houses)
+        has_eval = any((h in val_houses or h in test_houses) for h in houses)
+
+        for h in unassigned:
+            if not has_tr:
+                train_houses.add(h)
+                has_tr = True
+            elif not has_eval:
+                if len(test_houses) <= len(val_houses):
+                    test_houses.add(h)
+                else:
+                    val_houses.add(h)
+                has_eval = True
+            else:
+                total_assigned = len(train_houses) + len(val_houses) + len(test_houses)
+                if len(train_houses) / max(1, total_assigned) < 0.70:
+                    train_houses.add(h)
+                elif len(test_houses) <= len(val_houses):
+                    test_houses.add(h)
+                else:
+                    val_houses.add(h)
+
+    train_idx = np.array([i for i, h in enumerate(house_groups) if h in train_houses])
+    val_idx = np.array([i for i, h in enumerate(house_groups) if h in val_houses])
+    test_idx = np.array([i for i, h in enumerate(house_groups) if h in test_houses])
+
+    assert len(train_houses & val_houses) == 0 and len(train_houses & test_houses) == 0 and len(val_houses & test_houses) == 0, "发现房屋泄露！"
 
     npz_save_path = os.path.join(OUTPUT_DIR, "plaid_dataset_v2.npz")
     np.savez_compressed(
         npz_save_path,
-        X_train=X_wave[train_idx], X_scale_train=X_scale[train_idx], y_train=y_encoded[train_idx],
-        X_val=X_wave[val_idx],     X_scale_val=X_scale[val_idx],     y_val=y_encoded[val_idx],
-        X_test=X_wave[test_idx],   X_scale_test=X_scale[test_idx],   y_test=y_encoded[test_idx]
+        X_train=X_wave[train_idx], X_scale_train=X_scale[train_idx], y_train=y_encoded[train_idx], groups_train=house_groups[train_idx],
+        X_val=X_wave[val_idx],     X_scale_val=X_scale[val_idx],     y_val=y_encoded[val_idx],     groups_val=house_groups[val_idx],
+        X_test=X_wave[test_idx],   X_scale_test=X_scale[test_idx],   y_test=y_encoded[test_idx],   groups_test=house_groups[test_idx]
     )
     export_web_fingerprints(X_wave, X_scale, y_encoded, label_encoder.classes_, OUTPUT_DIR)
-    print(f"🎉 PLAID v2 预处理完成！已保存至 {npz_save_path}")
+    print(f"🎉 PLAID v2 预处理完成！保留 {len(valid_cls)} 个多房屋类别 | "
+          f"Train: {len(train_idx)}, Val: {len(val_idx)}, Test: {len(test_idx)} | 房屋重叠数: 0")
 
 
 if __name__ == "__main__":

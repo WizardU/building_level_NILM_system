@@ -4,7 +4,6 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import hilbert
 from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split, GroupShuffleSplit
 
 DATA_DIR = "./DATEN"
 OUTPUT_DIR = "./whited_processed_data"
@@ -12,7 +11,6 @@ RAW_LEN = 44100
 PRE_TRIGGER = 500      # 通电前保留 500 点（看清起跳沿）
 POST_TRIGGER = 2000    # 通电后保留 2000 点（覆盖 >2 个完整 50Hz 交流周期）
 RAW_CURRENT_CH = 1
-USE_DEVICE_HOLDOUT = True
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -127,8 +125,14 @@ def export_web_fingerprints(X_wave, X_scale, y_labels, classes, output_dir, down
 
 def main():
     X_wave, X_scale, y_raw, device_groups = load_whited_flac_data(DATA_DIR)
-    unique_cls, counts = np.unique(y_raw, return_counts=True)
-    valid_cls = set(unique_cls[counts >= 3])
+
+    # 【改动 1】严格按“独立物理设备数量 >= 2”过滤类别（确保每个类别都能做未见设备盲测）
+    valid_cls = set()
+    for cls_name in np.unique(y_raw):
+        unique_devs = np.unique(device_groups[y_raw == cls_name])
+        if len(unique_devs) >= 2:
+            valid_cls.add(cls_name)
+
     mask = np.array([label in valid_cls for label in y_raw])
     X_wave, X_scale, y_raw, device_groups = X_wave[mask], X_scale[mask], y_raw[mask], device_groups[mask]
 
@@ -137,20 +141,47 @@ def main():
     with open(os.path.join(OUTPUT_DIR, "label_mapping.json"), "w", encoding="utf-8") as f:
         json.dump({int(i): l for i, l in enumerate(label_encoder.classes_)}, f, ensure_ascii=False, indent=4)
 
-    gss1 = GroupShuffleSplit(n_splits=1, test_size=0.3, random_state=42)
-    train_idx, temp_idx = next(gss1.split(X_wave, y_encoded, groups=device_groups))
-    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.5, random_state=42)
-    val_sub, test_sub = next(gss2.split(X_wave[temp_idx], y_encoded[temp_idx], groups=device_groups[temp_idx]))
-    val_idx, test_idx = temp_idx[val_sub], temp_idx[test_sub]
+    # 【改动 2】按类别分层的 Device-Hold-Out 切分：
+    # 保证每个类别至少有 1 台设备在训练集，至少有 1 台未见设备在验证/测试集，且设备完全不重叠
+    rng = np.random.RandomState(42)
+    train_devs, val_devs, test_devs = set(), set(), set()
+
+    for cls_name in sorted(valid_cls):
+        devs = np.unique(device_groups[y_raw == cls_name]).copy()
+        rng.shuffle(devs)
+        n_d = len(devs)
+        n_tr = max(1, int(round(n_d * 0.7)))
+        if n_tr >= n_d:
+            n_tr = n_d - 1
+
+        train_devs.update(devs[:n_tr])
+        rem = devs[n_tr:]
+        if len(rem) == 1:
+            if len(test_devs) <= len(val_devs):
+                test_devs.update(rem)
+            else:
+                val_devs.update(rem)
+        else:
+            mid = max(1, len(rem) // 2)
+            val_devs.update(rem[:mid])
+            test_devs.update(rem[mid:])
+
+    train_idx = np.array([i for i, d in enumerate(device_groups) if d in train_devs])
+    val_idx = np.array([i for i, d in enumerate(device_groups) if d in val_devs])
+    test_idx = np.array([i for i, d in enumerate(device_groups) if d in test_devs])
+
+    # 【改动 3】校验训练集、验证集、测试集之间物理设备 0 重叠，并将分组信息存入 .npz
+    assert len(train_devs & val_devs) == 0 and len(train_devs & test_devs) == 0 and len(val_devs & test_devs) == 0, "发现设备泄露！"
 
     np.savez_compressed(
         os.path.join(OUTPUT_DIR, "whited_dataset_v2.npz"),
-        X_train=X_wave[train_idx], X_scale_train=X_scale[train_idx], y_train=y_encoded[train_idx],
-        X_val=X_wave[val_idx], X_scale_val=X_scale[val_idx], y_val=y_encoded[val_idx],
-        X_test=X_wave[test_idx], X_scale_test=X_scale[test_idx], y_test=y_encoded[test_idx]
+        X_train=X_wave[train_idx], X_scale_train=X_scale[train_idx], y_train=y_encoded[train_idx], groups_train=device_groups[train_idx],
+        X_val=X_wave[val_idx],     X_scale_val=X_scale[val_idx],     y_val=y_encoded[val_idx],     groups_val=device_groups[val_idx],
+        X_test=X_wave[test_idx],   X_scale_test=X_scale[test_idx],   y_test=y_encoded[test_idx],   groups_test=device_groups[test_idx]
     )
     export_web_fingerprints(X_wave, X_scale, y_encoded, label_encoder.classes_, OUTPUT_DIR)
-    print("✅ whited_dataset_v2.npz 与前端指纹库更新完成！")
+    print(f"✅ whited_dataset_v2.npz 更新完成！保留 {len(valid_cls)} 个多设备类别 | "
+          f"Train: {len(train_idx)}, Val: {len(val_idx)}, Test: {len(test_idx)} | 物理设备重叠数: 0")
 
 
 if __name__ == "__main__":
