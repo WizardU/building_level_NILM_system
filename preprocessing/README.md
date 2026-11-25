@@ -50,7 +50,7 @@ preprocessing/
 
 | 数据集 | 需放入的文件 / 文件夹名 | 目标存放路径 | 获取方式 |
 | :--- | :--- | :--- | :--- |
-| **PLAID** | `data/` | `preprocessing/PLAID/data` | https://github.com/jingkungao/PLAID |
+| **PLAID** | `data/` | `preprocessing/PLAID/data` | [https://github.com/jingkungao/PLAID](https://figshare.com/articles/dataset/PLAID_2017/11605215?file=21003861) |
 | **REDD** | `redd.h5` | `preprocessing/REDD/redd.h5` | https://github.com/inesylla/energy-disaggregation-DL |
 | **UK-DALE** | `ukdale.h5` | `preprocessing/UKDALE/ukdale.h5` | https://ukerc.rl.ac.uk/cgi-bin/dataDiscover.pl?Action=detail&dataid=7d78f943-f9fe-413b-af52-1816f9d968b0 |
 | **WHITED** | `DATEN/` | `preprocessing/WHITED/DATEN` | https://www.cs.cit.tum.de/dis/resources/whited/ |
