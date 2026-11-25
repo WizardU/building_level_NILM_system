@@ -4,8 +4,12 @@
 > (`data/raw/PLAID.zip` → `data/raw/plaid/`, 1793 CSV records = 1074 PLAID-2014 + 719 PLAID-2017)
 > are now available locally. A PLAID loader that fixes the course script's truncation and
 > model-group leakage is implemented in `ml/preprocess/plaid.py`; see
-> `data/processed/plaid/manifest_plaid.json`. REDD still needs `ml/preprocess/redd.py`
-> (the course-repo script is a demo, not a training loader).
+> `data/processed/plaid/manifest_plaid.json`. The REDD loader is implemented in
+> `ml/preprocess/redd.py`: it reads the channel map from the HDF5 metadata, sums both mains
+> phases, resamples 1 Hz→6 s, and writes windows + `data/processed/redd_dataset_manifest.json`.
+> Important REDD caveat: the fixed b1–4/5/6 holdout is only usable for the fridge; building 6 has
+> no dishwasher/washing positives (and no microwave channel), so use per-appliance event-aware
+> folds/LOO for the other appliances.
 
 ## 1. Current assets
 
@@ -13,7 +17,7 @@
 |---|---|---|---|---|
 | UK-DALE | `data/raw/ukdale.h5` | 5.9 GB | primary train/eval + replay | ready |
 | WHITED | `data/raw/whited/` | 0.22 GB, 994 files | high-frequency transient classification | ready |
-| REDD | `data/raw/redd.h5` | 401 MB (processed NILMTK HDF5) | second low-frequency dataset + cross-dataset test | **ready (verify MD5)** |
+| REDD | `data/raw/redd.h5` | 401 MB (processed NILMTK HDF5) | second low-frequency dataset + cross-dataset test | **ready (loader implemented; verify MD5)** |
 | PLAID | `data/raw/plaid/2017/2017/` | 2.62 GB, 1793 CSV | plug-load identification (11 classes) | **ready (loader in `ml/preprocess/plaid.py`)** |
 
 Free disk at the time of writing: about 138 GB. The existing UK-DALE zip is a duplicate; it can be deleted after the HDF5 is verified.
@@ -60,15 +64,18 @@ Extract to `data/raw/plaid/` (done: `data/raw/plaid/2017/2017/*.csv`).
 
 ### REDD (secondary, common appliances)
 
-Use only appliances with enough labelled events in both train and test houses:
+Use the metadata-derived channel map (not hardcoded meter ids). REDD has two site meters;
+the aggregate is the sum of both phases. REDD is 1 Hz; resample to 6 s for comparability with
+UK-DALE. Do not mix 1 Hz and 6 s windows in one training run.
 
-- fridge
-- dishwasher
-- microwave
-- washing_machine
-- kettle only if the channel exists and has enough events
-
-REDD is 1 Hz; resample to 6 s for comparability with UK-DALE. Do not mix 1 Hz and 6 s windows in one training run.
+**Sparsity warning (2026-11-25 audit):** per-building ON ratios are very uneven:
+dishwasher b1 3.4%, b2 0.47%, b3 0.44%, b4 0.38%, b5 0.085%, b6 0%;
+washing b1 1.84%, b3 1.61%, b4 0.75%, b6 0.015%, b2/b5 0%;
+microwave b1 1.07%, b2/b3 0.15%, b5 0.016%, b4/b6 absent;
+fridge b1 23.4%, b2 17.7%, b3 15.0%, b5 3.4%, b6 31.3%.
+A fixed b1–4/5/6 holdout therefore cannot evaluate dishwasher/washing, and b6 has no microwave.
+Use per-appliance event-aware folds (e.g. dishwasher test=b1/val=b2; microwave test=b1/val=b2;
+washing test=b1/val=b4; fridge may keep b1–4/5/6).
 
 ### PLAID / WHITED
 
@@ -106,10 +113,13 @@ REDD is 1 Hz; resample to 6 s for comparability with UK-DALE. Do not mix 1 Hz an
 
 ### Stage 3 — REDD + cross-dataset
 
-- Train REDD houses 1–4, validation 5, test 6 (or leave-one-house-out if data allows).
-- Train UK-DALE → test REDD; train REDD → test UK-DALE.
-- Report the transfer drop separately from in-domain results.
-- Use the common 4 appliances for cross-dataset tables; do not pretend the 5th exists if it is absent.
+- Use `ml/preprocess/redd.py`; it writes `redd_dataset_manifest.json` with per-appliance files.
+- Do **not** use a single fixed b1–4/5/6 split for all appliances (see sparsity warning above):
+  choose event-aware folds per appliance, or run leave-one-building-out and average.
+- Train UK-DALE → test REDD; train REDD → test UK-DALE. Report the transfer drop separately
+  from in-domain results.
+- Report only appliances/pairs whose val and test folds contain positives; do not pretend a class
+  exists in a building where its channel is absent.
 
 ### Stage 4 — PLAID / WHITED classification
 
@@ -128,7 +138,7 @@ REDD is 1 Hz; resample to 6 s for comparability with UK-DALE. Do not mix 1 Hz an
 
 Priority order:
 
-1. REDD loader + cross-dataset test (4 common appliances).
+1. REDD loader (done: `ml/preprocess/redd.py`) + cross-dataset test with event-aware folds.
 2. UK-DALE 3-seed mean ± SD.
 3. UK-DALE House-1 → House-2 adaptation.
 4. Event post-processing / threshold analysis.
@@ -139,8 +149,8 @@ This gives a defensible thesis contribution without claiming four-dataset traini
 ## 6. Code gaps
 
 - `scripts/download_datasets.py` currently supports only `ukdale` and `whited`; add `redd` and `plaid` or keep the download manual and record provenance.
-- `ml/preprocess/ukdale.py` is UK-DALE-specific; add `ml/preprocess/redd.py` with channel mapping and 1 Hz → 6 s resampling. The course-repo `preprocessing/REDD/preprocess_redd.py` is a demo (hardcoded meter5, `stride=1`, ffill/bfill, no split/normalisation) and must not be used for thesis numbers.
+- `ml/preprocess/ukdale.py` is UK-DALE-specific; `ml/preprocess/redd.py` now provides the REDD loader (metadata channel map, two mains phases, 6 s windows, manifest). The course-repo `preprocessing/REDD/preprocess_redd.py` is a demo (hardcoded meter5, only meter1, PyTables, `stride=1`, no split/normalisation) and must not be used for thesis numbers.
 - `ml/preprocess/plaid.py` now exists (event-centred + model-group holdout); next is the PLAID classifier training script.
-- `ml/train/train_all.py` reads one `dataset_manifest.json` and writes to one checkpoint directory; add a `--dataset` / run-name prefix so REDD does not overwrite UK-DALE.
+- `ml/train/train_all.py` reads one fixed `dataset_manifest.json` and writes to one checkpoint directory; add a `--manifest` / `--dataset` flag (and run-name prefix) so the REDD manifest does not overwrite the UK-DALE one.
 - The backend currently serves the UK-DALE ONNX set; multi-dataset serving needs a model registry, not a hard-coded checkpoint glob.
 - PLAID/WHITED must not be forced into the 599-point Seq2Point loader.

@@ -1,4 +1,4 @@
-﻿# NILM 便携工作包（2026-11-25）
+# NILM 便携工作包（2026-11-25）
 
 这是把当前 NILM 项目从一台 Windows 电脑迁移到另一台电脑继续开发/演示的完整工作包。
 包内已经包含**代码、文档、处理后数据、可服务的 attention ONNX 模型、课程仓库快照**；
@@ -73,7 +73,7 @@ print('manifest OK' if not bad else f'{bad} mismatches')"
 | 未包含 | 原因 | 恢复方式 |
 |---|---|---|
 | `data/raw/ukdale.h5`（6.33 GB）与 `ukdale.h5.zip`（5.47 GB） | 体积大；可重新下载 | `python scripts/download_datasets.py --dataset ukdale`，再 `python scripts/extract_ukdale.py`；也可直接用包内 `data/processed` 的窗口做训练/评估 |
-| `data/raw/redd.h5`（401 MB） | 体积大；下一步才写 loader | 从当前电脑复制到 `NILM/data/raw/redd.h5`；或按 `DATASET_TRAINING_PLAN.md` 的 Zenodo 链接下载并校验 MD5 |
+| `data/raw/redd.h5`（401 MB） | 体积大；包内已有 REDD 处理后的窗口 | 从当前电脑复制到 `NILM/data/raw/redd.h5`；或按 `DATASET_TRAINING_PLAN.md` 的 Zenodo 链接下载并校验 MD5；已包含的 REDD 窗口可直接训练/评测 |
 | `data/raw/whited/`（994 FLAC） | 体积大；已有派生特征/分类器 | 从当前电脑复制；或按 README 的 HuggingFace 链接下载 |
 | `data/raw/plaid/2017/2017/*.csv`（2.62 GB） | 体积大；包内已有 PLAID 处理结果 | 从当前电脑复制 `PLAID.zip` 并解压；或直接用包内 `data/processed/plaid/plaid_2017_grouped.npz` 训练分类器 |
 | `ml/checkpoints/*.pt` 与 baseline/dilated ONNX（约 1.5 GB） | 体积大；attention 已足够服务与演示 | 用包内处理后数据重训：`python -m train.train_all --models attention baseline --epochs 8 --device cuda`，再 `python -m export.export_onnx --all`；或从原电脑复制 |
@@ -130,6 +130,7 @@ powershell -ExecutionPolicy Bypass -File setup\portable_setup.ps1 -Mobile
 
 - `NILM/data/processed/dataset_manifest.json`：2,606,400 个 6 s 样本，2014-01-01 → 2014-07-01，窗口 599，stride 30。
 - 15 个 `ukdale_house1_<appliance>_{train,val,test}.h5`：60,797 / 13,013 / 13,013 窗口每电器。
+- `NILM/data/processed/redd_dataset_manifest.json` 与 `redd_cross_building_*.h5`：REDD b1–4/5/6 固定折（78,679/21,019/11,218 窗口；fridge 55,669；b6 无 microwave）；稀疏性说明见 manifest 与 `DATASET_TRAINING_PLAN.md`。
 - `NILM/data/processed/plaid/plaid_2017_grouped.npz`：487/96/136，11 类，型号组零重叠；`manifest_plaid.json` 有事件位置统计。
 - `NILM/ml/checkpoints/*_attention.onnx`：5 个电器，ONNX Runtime 可直接服务；`/readyz` 应显示 `backend=onnx`。
 - `NILM/ml/checkpoints/*.json`：每电器的 stats/window/threshold/dataset 元数据，以及 `ablation_metrics.json`、`loss_ablation.json`、`cross_house_house2.json`、`metrics_ci.json`、`whited_metrics.json` 等。

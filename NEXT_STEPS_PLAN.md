@@ -49,6 +49,7 @@ train/val/test = 487/96/136，组间零重叠）。
 | 模块 | 现状 | 证据 |
 |---|---|---|
 | 低频数据 | UK-DALE H1，2,606,400 样本 @6 s；60,797 train / 13,013 val / 13,013 test 窗口每电器（stride 30，中心对齐 index 300） | `data/processed/dataset_manifest.json`、`ml/preprocess/ukdale.py` |
+| REDD | `redd.h5` MD5 已核对（`c29567f642a514cec76eba9bc302dfc5`）；`ml/preprocess/redd.py` 从 HDF5 metadata 生成正确 channel map、两个 mains 相加、1 Hz→6 s；窗口 train/val/test = 78,679/21,019/11,218（dishwasher/washing_machine；fridge 55,669；microwave 无 test） | `data/processed/redd_dataset_manifest.json`、`ml/preprocess/redd.py` |
 | 模型 | baseline（30.7 M 参数）/ dilated / attention（9.8 M）；MSE，8 epoch，seed 42；阈值只在 val 校准 | `ml/models/seq2point.py`、`ml/train/train_one.py`、`ml/checkpoints/*.json` |
 | 指标 | attention 10.45 W / 0.797 Event / 0.762 State；baseline 12.45 / 0.789 / 0.790；dilated 12.99 / 0.786 / 0.733 | `ml/checkpoints/ablation_metrics.json`、`MODEL_EVIDENCE.md` |
 | 损失消融 | 2×2（baseline/attention × MSE/weighted Huber）：MSE 更强（attention 0.797 vs 0.779） | `ml/checkpoints/loss_ablation.json` |
@@ -69,7 +70,7 @@ train/val/test = 487/96/136，组间零重叠）。
 | G1 | 只有单 seed：`train_all.py` 仅接受一个 `--seed`，无多 seed 聚合与跨 seed 配对 CI | `ml/train/train_all.py:45`；`ml/eval/bootstrap_ci.py` 只对单次运行做块自助 | 无法回答"优势是否稳定"，评审明确要求 3-seed + paired CI |
 | G2 | 无事件后处理：全仓库搜索不到 hysteresis / dwell / gap-fill | `grep`（`NILM/ml`）无匹配 | 微波炉召回受限；Event/State 运营点只能靠单阈值 |
 | G3 | 无逐电器选型：后端固定优先 attention | `ml/inference/engine.py`、`backend/app/services/inference.py` | baseline 在 fridge/microwave 更好，却仍被 attention 覆盖 |
-| G4 | REDD 数据已到但无加载器：`data/raw/redd.h5`（401 MB，11/25 11:01）与 3 个 pilot h5 存在；`ml/preprocess/` 无 `redd.py`；`datasets_manifest.json` 只有 ukdale/whited | 目录清单、`data/raw/datasets_manifest.json` | O1 的"REDD 训练/评估"无法执行；课程仓库 `preprocessing/REDD/preprocess_redd.py` 为简化脚本（硬编码 meter5、`stride=1`、ffill/bfill、无切分/归一化），不能直接用于论文数字 |
+| G4 | REDD loader 已实现，但固定 holdout（b1–4/5/6）对部分电器不可用：b6 dishwasher 正例 0%、washing 0.015%，b5 dishwasher 0.085%、washing 0%；b6 无 microwave 通道。课程脚本还硬编码 meter5、只读 meter1、依赖 PyTables、`stride=1`、无切分 | `data/processed/redd_dataset_manifest.json`、课程 `preprocessing/REDD/preprocess_redd.py` | 不能直接用 b6 报 dishwasher/washing；下一步按电器做 event-aware LOO/自适应折 |
 | G5 | PLAID 课程脚本不能直接用于论文数字：`preprocessing/PLAID/preprocess_plaid.py` 只读 `meta_2017.json`（用 719 / 1793 条，2014 的 1074 条被忽略）；只裁前 3000 点，而实测开关事件位置中位数在记录的 17%（p90 ≈ 37%），仅 2.9–6.3% 的记录事件落在前 3000 点内；随机按记录分层切分，80 个型号组会跨 train/test 泄漏 | 课程仓库 `preprocessing/PLAID/preprocess_plaid.py`；`data/processed/plaid/manifest_plaid.json` 的 `event_statistics` | 需要按事件中心取窗 + 按型号组留出 + 合并 2014/2017 元数据；本仓库已用 `ml/preprocess/plaid.py` 重做 |
 | G6 | WHITED 原始波形数据不可直接用：`report_build/his_whited/whited_dataset.npz`（363.8 MB）为随机划分、100 个"品牌_型号"标签，150/150 测试样本的设备在训练集出现过 | `report_build/his_preprocess_audit.md` | 直接训练会得到"设备记忆"假提升；必须按设备重建 holdout + 40 类 |
 | G7 | 无单测/CI：除 `scripts/smoke_api.py` 外无 pytest 用例；无 `.github/workflows` | 全仓库搜索（排除 `.venv`） | 回归靠人肉；评审/答辩风险 |
@@ -83,7 +84,7 @@ train/val/test = 487/96/136，组间零重叠）。
 
 | 目标 | 当前状态 | 后续关键动作 |
 |---|---|---|
-| O1 四数据集预处理 | UK-DALE/WHITED 已接入；REDD 数据已到、缺加载器；PLAID 数据 + loader 已完成（487/96/136，11 类，组留出） | REDD loader + manifest；PLAID 训练 11 类识别器；PLAID-2014 作为可选 secondary 语料 |
+| O1 四数据集预处理 | UK-DALE/WHITED/PLAID 已接入；REDD loader 已实现并生成窗口，但固定 b6 test 对 dishwasher/washing 无正例，需自适应折 | REDD 按电器选 event-aware LOO/自适应折；PLAID 训练 11 类识别器；PLAID-2014 作为可选 secondary 语料 |
 | O2 baseline 复现 | 完成（0.789 Event / 12.45 W） | 3-seed 复核 |
 | O3 dilated + attention | 完成（attention 0.797 / 10.45 W；dilated 0.786） | 3-seed + CI + 后处理，判断优势是否稳健 |
 | O4 Huber 消融 | 完成（负结果：MSE 更强） | 保持负结果表述，不再追 Huber |
@@ -98,7 +99,7 @@ train/val/test = 487/96/136，组间零重叠）。
 | 统计显著性 | `seed_summary.json`、论文表 | 5 电器 × {baseline, attention} × seeds {7,17,42}；报告 mean±SD；ΔMAE/ΔEvent F1 的 95% paired CI；CI 不跨 0 才可写"显著更优" | O3/O5 |
 | 运营点 | PR 曲线 + 后处理表 | 双阈值（on/off）+ min-on/min-off + gap fill；优于单阈值；微波炉 Event F1 ≥ 0.45（目标 ≥0.50），并给出 precision/recall | 评审意见 |
 | 逐电器选型 | `model_manifest.json` | 每个电器给出模型、seed、阈值、后处理参数、ONNX 文件 SHA-256；后端按 manifest 服务；`/readyz` 可查 | O6 |
-| REDD | `manifest_redd.json`、跨数据集表 | 4 个共同电器（fridge/dishwasher/microwave/washing_machine）；1 Hz→6 s；时间序切分；UK-DALE↔REDD 双向 transfer 表；抽样校验 Σappliance ≤ aggregate | O1/O5 |
+| REDD | `redd_dataset_manifest.json`、跨数据集表 | 按电器选 event-aware folds（保证 val/test 都有正例）；4 个共同电器中 microwave 仅在含该通道的房屋评测；1 Hz→6 s；时间序切分；UK-DALE↔REDD 双向 transfer 表；抽样校验 Σappliance ≤ aggregate | O1/O5 |
 | house2 适配 | 适配前后对比表 | 冻结主干、微调 FC/最后一层；阈值仅在 house2 val 校准；test 不参与调参；zero-shot vs adapted | 评审意见 |
 | WHITED CNN | `whited_metrics_cnn.json` | 按设备 holdout（禁止随机划分）；40 类映射；top-1 > 60%（RF 44.1%），macro-F1 同口径报告 | O5 |
 | PLAID 识别 | `plaid_2017_grouped.npz` + 分类器 | 719 条 / 11 类；按 (type, brand, model) 组留出；train/val/test = 487/96/136；组间泄漏 = 0；报告 top-1/top-3/macro-F1 | O1/O5 |
@@ -144,8 +145,8 @@ train/val/test = 487/96/136，组间零重叠）。
 
 | 编号 | 任务 | 产出 / 验收 | 负责人 |
 |---|---|---|---|
-| P2-1 | `ml/preprocess/redd.py`：复用 `ukdale.py` 的 h5py 直读（不依赖 PyTables）；building/meter 映射 + 事件审计；1 Hz→6 s；时间序切分；写 `manifest_redd.json` | 可复现 manifest；各房屋/电器窗口数与正例率；抽样 Σ ≤ aggregate | 金欣怡（数据）/ 杨一飞（训练适配） |
-| P2-2 | REDD 跨数据集：train b1–4 / val b5 / test b6；UK-DALE→REDD 与 REDD→UK-DALE（4 共同电器）；报告 transfer drop | 双向跨数据集表；不与同域结果混报 | 杨一飞 |
+| P2-1 | **已完成（2026-11-25）**：`ml/preprocess/redd.py` 从 HDF5 metadata 生成 channel map、合并两个 mains、1 Hz→6 s、写窗口与 manifest；验证 b1–4/5/6 的正例率 | `redd_dataset_manifest.json`；发现 b5/b6 的 dishwasher/washer 正例近 0，固定 b6 test 不可用 | 金欣怡（数据）/ 杨一飞（训练适配） |
+| P2-2 | REDD 跨数据集：先按电器选 **event-aware folds**（如 dishwasher test=b1/val=b2，microwave test=b1/val=b2，washing test=b1/val=b4，fridge 可保留 b1–4/5/6）；UK-DALE→REDD 与 REDD→UK-DALE；报告 transfer drop | 每个电器 val/test 至少含正例；不把 b6 的 dishwasher/washer 当测试集 | 杨一飞 |
 | P2-3 | house2 适配：冻结主干、微调 FC/最后一层；阈值在 house2 val 重校准；test 保持不动 | zero-shot vs adapted 表；提升幅度与代价 | 杨一飞 |
 | P2-4 | WHITED CNN：按文件名解析设备，重建设备留出数据集（40 类）；`whited_cnn.py` + 训练脚本；禁止使用现有泄漏 npz 的划分 | top-1 > 60%（RF 44.1%）；confusion matrix；18/40 类口径说明 | 杨一飞 + 金欣怡 |
 | P2-5 | PLAID 识别分支（O1）：基于 `plaid_2017_grouped.npz`（487/96/136，11 类，型号组零重叠）训练 1D-CNN / RF，报告 top-1、top-3、macro-F1；`--include-2014` 可构建 2014 语料作 secondary；不并入 599 点 Seq2Point | 11 类分类指标表；与 WHITED 同口径；课程脚本只作对照不引用 | 杨一飞 + 金欣怡 |
@@ -191,7 +192,7 @@ train/val/test = 487/96/136，组间零重叠）。
 
 - [ ] P0-2 课程仓库合并策略（与 USP）
 - [ ] P0-4 REDD/WHITED 数据校验记录
-- [ ] P2-1 `ml/preprocess/redd.py` + `manifest_redd.json`
+- [x] P2-1 REDD loader + `redd_dataset_manifest.json`（已完成 2026-11-25；b5/b6 稀疏问题见 §1.2 G4）
 - [ ] P2-4 WHITED 设备级数据集重建脚本
 - [ ] P2-5 PLAID 识别器（数据已就绪：487/96/136，11 类；训 1D-CNN）
 - [ ] P3-6 Web "Show truth" 开关（仅 replay）
@@ -228,7 +229,7 @@ train/val/test = 487/96/136，组间零重叠）。
 | `ml/export/model_manifest.py` | 新增 | 写 `model_manifest.json`（含 SHA-256） |
 | `ml/eval/cross_house.py` | 扩展 | 保留 zero-shot；增加适配入口 |
 | `ml/train/finetune_house2.py` | 新增 | house2 轻量适配 |
-| `ml/preprocess/redd.py` | 新增 | REDD h5py 直读 + 审计 + manifest |
+| `ml/preprocess/redd.py` | 已新增 | REDD h5py 直读 + metadata channel map + 双 mains 合并 + 6 s 窗口 + manifest |
 | `ml/preprocess/plaid.py` | 已新增 | PLAID 2014/2017 元数据合并；事件中心取窗 + 型号组留出；产出 `plaid_2017_grouped.npz` |
 | `ml/preprocess/whited_cnn_dataset.py` | 新增 | 按设备重建 holdout（40 类） |
 | `ml/models/whited_cnn.py` | 新增 | 原始波形 1D-CNN（V-I 轨迹可作对比） |
@@ -273,13 +274,14 @@ train/val/test = 487/96/136，组间零重叠）。
 | R7 | 演示环境无 GPU/无大模型 | 低 | 中 | 提供 CPU 推理 + 仅 attention ONNX（~195 MB）+ Docker；演示脚本预跑缓存 |
 | R8 | 范围蔓延（新 UI/新模型） | 中 | 中 | 红线清单；新需求先入 backlog，W8 后不接 |
 | R9 | PLAID 课程脚本不可直接引用（只读 2017 元数据、裁前 3000 点错过事件、随机划分泄漏型号组） | 已发生 | 中 | 已用 `ml/preprocess/plaid.py` 重做（事件中心 + 型号组留出）；课程脚本仅作对照，论文不引用其数字 |
+| R10 | REDD 固定 b6 test 稀疏：dishwasher 正例 0%、washing 0.015%，b5 的 dishwasher/washing 也近 0 | 已发生 | 高 | 改为按电器 event-aware folds/LOO；b6 只用于 fridge；微波炉只在有通道的房屋评测 |
 
 ## 8. 本周立即行动（Top 5）
 
 1. **冻结与推送**：提交工作区、打 `post-midterm-freeze-2026-11-25`、按 §P0-2 处理课程仓库（Jin + USP）。
 2. **启动 3-seed**：先 attention + baseline × 5 电器 × seeds 7/17/42，夜间跑；输出到 `checkpoints/seeds/`（Yang）。
 3. **后处理原型**：用现有 seed-42 权重当天实现 `postprocess.py` 与 PR 曲线，先看微波炉能否过 0.45（Yang）。
-4. **REDD + PLAID 数据**：校验 `redd.h5` MD5；PLAID 数据集已生成（487/96/136，11 类，组零重叠），下一步训 1D-CNN（Jin + Yang）。
+4. **REDD + PLAID 数据**：REDD loader 已跑通并核对 MD5；固定 b6 test 对 dishwasher/washer 无正例，下一步按电器选 adaptive folds；PLAID 数据集已生成（487/96/136，11 类，组零重叠），下一步训 1D-CNN（Jin + Yang）。
 5. **WHITED 重建**：按设备重建设备留出数据集（40 类），替换泄漏 npz；先跑一个小 CNN 冒烟（Jin + Yang）。
 
 > PLAID 课程脚本的可用性结论见 §1.2 G5：能跑、可作骨架，但只覆盖 719/1793 条、裁前 3000 点错过 96% 以上的开关事件、随机划分泄漏型号组；本仓库的 `ml/preprocess/plaid.py` 已替代它，并产出可直接训练的 `plaid_2017_grouped.npz`。
@@ -289,7 +291,7 @@ train/val/test = 487/96/136，组间零重叠）。
 | # | 决策 | 建议 | 备注 |
 |---|---|---|---|
 | D1 | 3 seeds 固定 7/17/42？ | 是 | 与现有 seed 42 对齐；报告 mean±SD |
-| D2 | REDD 用 4 个共同电器（fridge/dishwasher/microwave/washing_machine）还是加 kettle？ | 4 个；kettle 视通道与事件数 | 与 UK-DALE 交集一致，便于双向迁移 |
+| D2 | REDD 用固定 holdout 还是按电器自适应折？ | 按电器 event-aware folds：fridge 可保留 b1–4/5/6；dishwasher test=b1/val=b2；microwave test=b1/val=b2；washing test=b1/val=b4 | b6 无 microwave，且 dishwasher/washing 在 b5/b6 近零正例，固定 holdout 不可用 |
 | D3 | PLAID 评估口径 | 主结果用 2017 型号组留出（719 条，11 类）；2014 语料仅作 secondary（随机划分，需标注） | 2014 缺少 brand/model，无法组留出；课程脚本不可直接引用 |
 | D4 | Postgres/Redis 是"实测通过"还是"profile + 文档"？ | 实测一次（W6），论文不作为主贡献 | 满足 O6 表述且不过度承诺 |
 | D5 | 原生构建只做 Android APK？ | 是；iOS 写限制 | 无 Mac/开发者账号 |

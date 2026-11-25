@@ -54,6 +54,7 @@ def main() -> int:
     check("ml model code", "NILM/ml/models/seq2point.py")
     check("ml training code", "NILM/ml/train/train_one.py")
     check("plaid loader", "NILM/ml/preprocess/plaid.py")
+    check("redd loader", "NILM/ml/preprocess/redd.py")
     check("web package", "NILM/web/package.json")
     check("mobile package", "NILM/mobile/package.json")
     check("openapi contract", "NILM/openapi/NILM.json")
@@ -97,6 +98,17 @@ def main() -> int:
             results.append((False, "PLAID manifest parse", str(exc)))
 
     check("WHITED classifier", "NILM/ml/checkpoints/whited_classifier.joblib", 1_000_000)
+
+    redd_manifest = check("REDD manifest", "NILM/data/processed/redd_dataset_manifest.json")
+    if redd_manifest:
+        try:
+            rm = json.loads(redd_manifest.read_text(encoding="utf-8"))
+            print(f"  REDD counts: {rm.get('window_counts')}")
+            print(f"  REDD evaluable: {rm.get('evaluable_appliances')}")
+            check("REDD fridge test", "NILM/data/processed/redd_cross_building_fridge_test.h5", 1_000_000)
+        except Exception as exc:  # noqa: BLE001
+            results.append((False, "REDD manifest parse", str(exc)))
+
     check("course repo", "NILM_course/.git", kind="dir")
     check("course bundle", "NILM_course_integration_2026-11-25.bundle", 100_000)
 
