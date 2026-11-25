@@ -1,4 +1,5 @@
 import os
+import tables
 import json
 import numpy as np
 import pandas as pd
@@ -18,7 +19,7 @@ UKDALE_CONFIG = {
     "building1": {
         "mains": "meter1",
         "appliances": {
-            "fridge":          {"meter": "meter6",  "threshold": 50.0},
+            "fridge":          {"meter": "meter12",  "threshold": 50.0},
             "kettle":          {"meter": "meter10", "threshold": 500.0},
             "microwave":       {"meter": "meter13", "threshold": 200.0},
             "dishwasher":      {"meter": "meter6",  "threshold": 100.0},
@@ -41,15 +42,41 @@ UKDALE_CONFIG = {
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
-# ==================== 2. 读取 UK-DALE HDF5 时间序列 ====================
+# ==================== 2. 读取 UK-DALE HDF5 时间序列（绕开 pandas read_hdf 字节串兼容问题） ====================
 def load_ukdale_series(h5_path, building='building1', meter='meter1'):
     key = f'/{building}/elec/{meter}'
-    df = pd.read_hdf(h5_path, key=key)
-    series = df[df.columns[0]] if isinstance(df, pd.DataFrame) else df
+    try:
+        with tables.open_file(h5_path, mode='r') as h5f:
+            if f'{key}/table' in h5f:
+                arr = h5f.get_node(f'{key}/table').read()
+                raw_idx = arr['index']
+                val_cols = [name for name in arr.dtype.names if name != 'index']
+                raw_vals = arr[val_cols[0]]
+            else:
+                raw_idx = h5f.get_node(f'{key}/axis1').read()
+                raw_vals = h5f.get_node(f'{key}/block0_values').read()
+    except tables.NoSuchNodeError as e:
+        raise KeyError(f"HDF5 中不存在节点: {key}") from e
 
-    if series.index.dtype != 'datetime64[ns]':
-        series.index = pd.to_datetime(series.index, unit='s')
-    return series.sort_index()
+    if len(raw_idx) == 0:
+        return pd.Series(dtype=np.float32)
+
+    if raw_vals.ndim > 1:
+        raw_vals = raw_vals[:, 0]
+
+    # 自动识别时间戳精度（NILMTK 默认存为 int64 纳秒）
+    if np.issubdtype(raw_idx.dtype, np.datetime64):
+        dt_index = pd.to_datetime(raw_idx)
+    else:
+        sample_ts = abs(int(raw_idx[0]))
+        unit = 'ns' if sample_ts > 1e15 else ('ms' if sample_ts > 1e12 else 's')
+        dt_index = pd.to_datetime(raw_idx, unit=unit)
+
+    series = pd.Series(raw_vals.astype(np.float32), index=dt_index)
+    # 去除重复时间戳并按升序排列
+    series = series[~series.index.duplicated(keep='first')].sort_index()
+    return series
+
 
 
 # ==================== 3. 6秒重采样、短缺失插值与断电段隔离 ====================
