@@ -1,97 +1,95 @@
-{\rtf1\ansi\ansicpg936\cocoartf2870
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 HelveticaNeue;}
-{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
-{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww23780\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+# Data Preprocessing & Visualization
 
-\f0\fs24 \cf0 # Data Preprocessing & Visualization\
-\
-\uc0\u26412 \u30446 \u24405 \u21253 \u21547 \u38750 \u20405 \u20837 \u24335 \u36127 \u33655 \u30417 \u27979 \u65288 NILM\u65289 \u39033 \u30446 \u20013 \u22235 \u20010 \u20844 \u24320 \u25968 \u25454 \u38598 \u65288 **PLAID\u12289 REDD\u12289 UK-DALE\u12289 WHITED**\u65289 \u30340 \u25968 \u25454 \u39044 \u22788 \u29702 \u19982 \u21487 \u35270 \u21270 \u33050 \u26412 \u12290 \
-\
-\uc0\u30001 \u20110 \u21407 \u22987 \u25968 \u25454 \u38598 \u21450 \u39044 \u22788 \u29702 \u29983 \u25104 \u30340 \u20013 \u38388 \u25991 \u20214 \u65288 `.h5` / `.npz` \u31561 \u65289 \u20307 \u31215 \u36739 \u22823 \u65292 **\u22343 \u26410 \u19978 \u20256 \u33267  GitHub \u20179 \u24211 **\u12290 \u36816 \u34892 \u33050 \u26412 \u21069 \u65292 \u35831 \u20808 \u19979 \u36733 \u21407 \u22987 \u25968 \u25454 \u65292 \u24182 \u20005 \u26684 \u25353 \u29031 \u19979 \u26041 \u30446 \u24405 \u32467 \u26500 \u25918 \u20837 \u23545 \u24212 \u25968 \u25454 \u38598 \u30340 \u25991 \u20214 \u22841 \u20013 \u12290 \
-\
----\
-\
-## 1. \uc0\u25968 \u25454 \u23384 \u25918 \u19982 \u30446 \u24405 \u32467 \u26500 \
-\
-\uc0\u35831 \u23558 \u19979 \u36733 \u24182 \u35299 \u21387 \u21518 \u30340 \u21407 \u22987 \u25968 \u25454 \u25918 \u20837 \u23545 \u24212 \u23376 \u30446 \u24405 \u30340 \u25351 \u23450 \u20301 \u32622 \u65288 \u26631 \u27880  `[\u38656 \u25163 \u21160 \u25918 \u20837 ]` \u30340 \u37096 \u20998 \u65289 \u65307 \u36816 \u34892 \u39044 \u22788 \u29702 \u33050 \u26412 \u21518 \u65292 \u31243 \u24207 \u20250 \u33258 \u21160 \u22312 \u21516 \u32423 \u29983 \u25104 \u26631 \u27880  `[\u33258 \u21160 \u29983 \u25104 ]` \u30340 \u36755 \u20986 \u30446 \u24405 \u65306 \
-\
-```text\
-preprocessing/\
-\uc0\u9500 \u9472 \u9472  PLAID/\
-\uc0\u9474    \u9500 \u9472 \u9472  data/                       # [\u38656 \u25163 \u21160 \u25918 \u20837 ] PLAID \u21407 \u22987 \u25968 \u25454 \u25991 \u20214 \u22841 \
-\uc0\u9474    \u9500 \u9472 \u9472  processed_data/             # [\u33258 \u21160 \u29983 \u25104 ] PLAID \u39044 \u22788 \u29702 \u32467 \u26524 \
-\uc0\u9474    \u9500 \u9472 \u9472  preprocess_plaid.py         # \u25968 \u25454 \u28165 \u27927 \u19982 \u39044 \u22788 \u29702 \u33050 \u26412 \
-\uc0\u9474    \u9492 \u9472 \u9472  plot_plaid_real.py          # \u25968 \u25454 \u21487 \u35270 \u21270 \u33050 \u26412 \
-\uc0\u9474 \
-\uc0\u9500 \u9472 \u9472  REDD/\
-\uc0\u9474    \u9500 \u9472 \u9472  redd.h5                     # [\u38656 \u25163 \u21160 \u25918 \u20837 ] REDD \u21407 \u22987  HDF5 \u25991 \u20214  (\u32422  401 MB)\
-\uc0\u9474    \u9500 \u9472 \u9472  processeddata-redd/         # [\u33258 \u21160 \u29983 \u25104 ] REDD \u39044 \u22788 \u29702 \u32467 \u26524 \
-\uc0\u9474    \u9500 \u9472 \u9472  preprocess_redd.py          # \u25968 \u25454 \u28165 \u27927 \u19982 \u39044 \u22788 \u29702 \u33050 \u26412 \
-\uc0\u9474    \u9492 \u9472 \u9472  visualize_preprocessing.py  # \u25968 \u25454 \u21487 \u35270 \u21270 \u33050 \u26412 \
-\uc0\u9474 \
-\uc0\u9500 \u9472 \u9472  UKDALE/\
-\uc0\u9474    \u9500 \u9472 \u9472  ukdale.h5                   # [\u38656 \u25163 \u21160 \u25918 \u20837 ] UK-DALE \u21407 \u22987  HDF5 \u25991 \u20214  (\u32422  3.35 GB)\
-\uc0\u9474    \u9500 \u9472 \u9472  processeddata-ukdale/       # [\u33258 \u21160 \u29983 \u25104 ] UK-DALE \u39044 \u22788 \u29702 \u32467 \u26524 \
-\uc0\u9474    \u9500 \u9472 \u9472  preprocess_ukdale.py        # \u25968 \u25454 \u28165 \u27927 \u19982 \u39044 \u22788 \u29702 \u33050 \u26412 \
-\uc0\u9474    \u9492 \u9472 \u9472  visualize_ukdale.py         # \u25968 \u25454 \u21487 \u35270 \u21270 \u33050 \u26412 \
-\uc0\u9474 \
-\uc0\u9492 \u9472 \u9472  WHITED/\
-    \uc0\u9500 \u9472 \u9472  DATEN/                      # [\u38656 \u25163 \u21160 \u25918 \u20837 ] WHITED \u21407 \u22987 \u25968 \u25454 \u25991 \u20214 \u22841 \
-    \uc0\u9500 \u9472 \u9472  whited_processed_data/      # [\u33258 \u21160 \u29983 \u25104 ] \u21547  whited_dataset.npz\u12289 label_mapping.json \u21450 \u21487 \u35270 \u21270 \u22270 \u34920 \
-    \uc0\u9500 \u9472 \u9472  preprocess_whited.py        # \u25968 \u25454 \u28165 \u27927 \u19982 \u39044 \u22788 \u29702 \u33050 \u26412 \
-    \uc0\u9500 \u9472 \u9472  plot_whited.py              # \u22522 \u30784 \u27874 \u24418 \u21487 \u35270 \u21270 \u33050 \u26412 \
-    \uc0\u9492 \u9472 \u9472  plot_whited_features.py     # V-I \u36712 \u36857 \u19982 \u30636 \u24577 \u29305 \u24449 \u21487 \u35270 \u21270 \u33050 \u26412 \
-\
-##2.\uc0\u21407 \u22987 \u25968 \u25454 \u33719 \u21462 \
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+本目录包含非侵入式负荷监测（NILM）项目中四个公开数据集（PLAID、REDD、UK-DALE、WHITED）的数据预处理与可视化脚本。
 
-\f1 \cf0 \uc0\u25968 \u25454 \u38598 	\u38656 \u25918 \u20837 \u30340 \u25991 \u20214  / \u25991 \u20214 \u22841 \u21517 	                \u30446 \u26631 \u23384 \u25918 \u36335 \u24452 	                                       \u33719 \u21462 \u26041 \u24335 \
-PLAID	        data/                                  preprocessing/PLAID/data                  https://github.com/jingkungao/PLAID\
-REDD	       redd.h5	                         preprocessing/REDD/redd.h5             https://github.com/inesylla/energy-disaggregation-DL\
-UK-DALE	      ukdale.h5	                         preprocessing/UKDALE/ukdale.h5     https://ukerc.rl.ac.uk/cgi-bin/dataDiscover.pl?Action=detail&dataid=7d78f943-f9fe-413b-af52-1816f9d968b0\
-WHITED	       DATEN/	                         preprocessing/WHITED/DATEN           https://www.cs.cit.tum.de/dis/resources/whited/\
-\
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf2 \dn2 ##3. \uc0\u29615 \u22659 \u20381 \u36182 \cf0 \up0 \
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf2 \up2 \uc0\u24314 \u35758 \u20351 \u29992  Python 3.8+\u65292 \u23433 \u35013 \u22522 \u30784 \u25968 \u25454 \u22788 \u29702 \u19982 \u32472 \u22270 \u20381 \u36182 \u65306 \
-pip install numpy pandas matplotlib h5py scipy\
-\
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf2 \dn2 ##4. \uc0\u36816 \u34892 \u27493 \u39588 (MacOS\u20026 \u20363 \u65289 \cf0 \up0 \
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf2 \up2 \uc0\u35831 \u20808  cd \u36827 \u20837 \u23545 \u24212 \u25968 \u25454 \u38598 \u30340 \u23376 \u30446 \u24405 \u21518 \u20877 \u36816 \u34892 \u33050 \u26412 \u65288 \u30830 \u20445 \u30456 \u23545 \u36335 \u24452 \u27491 \u30830 \u35299 \u26512 \u65289 \u65306 \
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf2 \up1 PLAID:\
-cd PLAID\
-python preprocess_plaid.py\
-python plot_plaid_real.py\
-\
-REDD:\
-cd REDD\
-python preprocess_redd.py\
-python visualize_preprocessing.py\
-\
-UK-DALE:\
-cd UKDALE\
-python preprocess_ukdale.py\
-python visualize_ukdale.py\
-\
-WHITED:\
-cd WHITED\
-python preprocess_whited.py\
-python plot_whited.py\
-python plot_whited_features.py\
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\partightenfactor0
-\cf0 \up0 \
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+由于原始数据集及预处理生成的中间文件（`.h5` / `.npz` 等）体积较大，**均未上传至 GitHub 仓库**。运行脚本前，请先下载原始数据，并严格按照下方目录结构放入对应数据集的文件夹中。
 
-\f0 \cf0 \
-\
-\
-\
-\
-\
-}
+---
+
+## 1. 数据存放与目录结构
+
+请将下载并解压后的原始数据放入对应子目录的指定位置（标注 `[需手动放入]` 的部分）；运行预处理脚本后，程序会自动在同级生成标注 `[自动生成]` 的输出目录：
+
+```text
+preprocessing/
+├── PLAID/
+│   ├── data/                        # [需手动放入] PLAID 原始数据文件夹 (含 2017/ 与 meta_2017.json)
+│   ├── plaid_processed_data/        # [自动生成] PLAID v2 预处理结果 (.npz 与指纹 JSON)
+│   ├── preprocess_plaid.py          # 基础版预处理脚本
+│   ├── preprocess_plaid_v2.py       # 升级版预处理脚本（含物理量级特征与跨房屋划分）
+│   └── plot_plaid_real.py           # 数据可视化脚本
+│
+├── REDD/
+│   ├── redd.h5                      # [需手动放入] REDD 原始 HDF5 文件 (约 401 MB)
+│   ├── redd_processed_data/         # [自动生成] REDD v2 预处理结果
+│   ├── preprocess_redd.py           # 基础版预处理脚本
+│   ├── preprocess_redd_v2.py        # 升级版预处理脚本（支持双主线功率合并与断电隔离）
+│   └── visualize_preprocessing.py   # 数据可视化脚本
+│
+├── UKDALE/
+│   ├── ukdale.h5                    # [需手动放入] UK-DALE 原始 HDF5 文件 (约 3.35 GB)
+│   ├── ukdale_processed_data/       # [自动生成] UK-DALE v2 预处理结果
+│   ├── preprocess_ukdale.py         # 基础版预处理脚本
+│   ├── preprocess_ukdale_v2.py      # 升级版预处理脚本（防泄露时序切分与多房屋支持）
+│   └── visualize_ukdale.py          # 数据可视化脚本
+│
+└── WHITED/
+    ├── DATEN/                       # [需手动放入] WHITED 原始 .flac 音频文件夹
+    ├── whited_processed_data/       # [自动生成] 含 whited_dataset_v2.npz、前端指纹 JSON 及图表
+    ├── preprocess_whited.py         # 基础版预处理脚本
+    ├── preprocess_whited_v2.py      # 升级版预处理脚本（全序列希尔伯特重构 + 物理特征分支）
+    ├── plot_whited.py               # 基础波形可视化脚本
+    ├── plot_whited_features.py      # V-I 轨迹与瞬态特征可视化脚本
+    ├── plot_whited_v2.py            # 升级版特征对比与同类混淆解析图脚本
+    └── plot_whited_steps.py         # Step 1 ~ Step 6 逐步骤拆解配图脚本
+```
+
+---
+
+## 2. 原始数据获取
+
+| 数据集 | 需放入的文件 / 文件夹名 | 目标存放路径 | 获取方式 |
+| :--- | :--- | :--- | :--- |
+| **PLAID** | `data/` | `preprocessing/PLAID/data` | [https://github.com/jingkungao/PLAID](https://figshare.com/articles/dataset/PLAID_2017/11605215?file=21003861) |
+| **REDD** | `redd.h5` | `preprocessing/REDD/redd.h5` | https://github.com/inesylla/energy-disaggregation-DL |
+| **UK-DALE** | `ukdale.h5` | `preprocessing/UKDALE/ukdale.h5` | https://ukerc.rl.ac.uk/cgi-bin/dataDiscover.pl?Action=detail&dataid=7d78f943-f9fe-413b-af52-1816f9d968b0 |
+| **WHITED** | `DATEN/` | `preprocessing/WHITED/DATEN` | https://www.cs.cit.tum.de/dis/resources/whited/ |
+
+---
+
+## 3. 环境依赖
+
+建议使用 Python 3.8+，安装基础数据处理与绘图依赖：
+
+```bash
+pip install numpy pandas matplotlib seaborn h5py tables scipy soundfile scikit-learn
+```
+
+---
+
+## 4. 运行步骤（macOS / Linux 示例）
+
+请先 `cd` 进入对应数据集的子目录后再运行脚本（确保相对路径正确解析）：
+
+```bash
+# 1. PLAID
+cd PLAID
+python preprocess_plaid_v2.py
+python plot_plaid_real.py
+
+# 2. REDD
+cd ../REDD
+python preprocess_redd_v2.py
+python visualize_preprocessing.py
+
+# 3. UK-DALE
+cd ../UKDALE
+python preprocess_ukdale_v2.py
+python visualize_ukdale.py
+
+# 4. WHITED
+cd ../WHITED
+python preprocess_whited_v2.py
+python plot_whited_v2.py
+python plot_whited_steps.py
+```
