@@ -121,3 +121,34 @@ quotes the 10.45 W model, either re-export ONNX from the 8-epoch checkpoints
 (the `.pt` files are not in this package) or state that the shipped artifacts are
 a different draw.
 
+### 8.1 Where the 1.07 W difference actually sits
+
+Architecture, data and normalisation are identical between the shipped ONNX and
+our retrains (9.84 M parameters, 42 graph nodes, same input/output names; manifest
+stats match the frozen metadata to the last printed digit). The difference is in
+the **trained weights**, and it shows up as an output-level offset per appliance
+rather than a different temporal shape:
+
+| appliance | true mean (W) | our 8-ep mean | ONNX mean | our MAE | ONNX MAE | corr(preds) | closer to |
+|---|---:|---:|---:|---:|---:|---:|---|
+| fridge | 44.64 | 48.49 | 48.96 | 22.50 | 22.91 | 0.997 | 8-epoch |
+| kettle | 11.62 | 10.19 | 10.34 | 6.24 | 7.15 | 0.985 | 3-epoch |
+| microwave | 4.56 | 3.03 | **1.67** | 5.46 | 7.93 | 0.987 | 3-epoch |
+| dishwasher | 14.88 | 8.76 | **14.78** | 8.25 | **7.41** | 0.973 | 3-epoch |
+| washing_machine | 26.06 | 23.62 | **20.08** | 9.90 | 12.17 | 0.998 | 3-epoch |
+
+* Prediction shapes are nearly identical (correlation 0.97–0.998): the same
+  architecture has learned the same dynamics.
+* The gap is magnitude calibration: the shipped ONNX **under-predicts microwave**
+  (mean 1.67 W against a 4.56 W truth) and washing machine (20.08 vs 26.06 W),
+  while it predicts dishwasher almost exactly (14.78 vs 14.88 W) where our
+  retrain under-predicts by 6 W.
+* Per-appliance MAE puts the ONNX closer to the **3-epoch** control on four of
+  five appliances, i.e. the shipped weights behave like an earlier / other
+  training draw than the converged 8-epoch set.
+
+Decomposition of the macro gap (ONNX 11.52 vs our 8-epoch 10.47): washing
++2.27 W and microwave +2.47 W dominate, kettle +0.91 and fridge +0.41 add, and
+dishwasher −0.84 partly offsets → net +1.04 W, matching the observed +1.07 W.
+
+
