@@ -1,0 +1,567 @@
+{
+  "generated_at": "2026-11-26T16:19:05.154479+00:00",
+  "dataset": "ukdale_house1",
+  "sample_period_s": 6,
+  "event_tol_samples": 10,
+  "event_tol_seconds": 60,
+  "selection_split": "val",
+  "report_split": "test",
+  "recommended_protocol": "recall_floor",
+  "min_recall": 0.6,
+  "grid": {
+    "on_ratios": [
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5
+    ],
+    "off_fractions": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "min_on_samples": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "min_off_samples": [
+      0,
+      2,
+      5
+    ]
+  },
+  "appliances": {
+    "dishwasher": {
+      "checkpoint_on_threshold": 928.47,
+      "served": {
+        "model_name": "attention",
+        "seed": 7,
+        "onnx": "serving/dishwasher_attention_s7.onnx",
+        "onnx_sha256": "ed373e4759e61138689214df672310dcd3410c19799a528f698a94170ad5efb2"
+      },
+      "onnx": "dishwasher_attention_s7.onnx",
+      "onnx_sha256": "ed373e4759e61138689214df672310dcd3410c19799a528f698a94170ad5efb2",
+      "baseline": {
+        "config": {
+          "on_threshold": 928.467,
+          "off_threshold": 928.467,
+          "min_on_samples": 0,
+          "min_off_samples": 0
+        },
+        "val": {
+          "event_f1": 0.8387,
+          "event_precision": 0.8667,
+          "event_recall": 0.8125,
+          "state_f1": 0.8504,
+          "mae_post": 7.5914
+        },
+        "test": {
+          "event_f1": 0.9412,
+          "event_precision": 1.0,
+          "event_recall": 0.8889,
+          "state_f1": 0.9612,
+          "mae_post": 6.5077
+        }
+      },
+      "protocols": {
+        "argmax": {
+          "config": {
+            "on_threshold": 928.467,
+            "off_threshold": 371.387,
+            "min_on_samples": 3,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.8966,
+            "event_precision": 1.0,
+            "event_recall": 0.8125,
+            "state_f1": 0.8819,
+            "mae_post": 7.3003
+          },
+          "test": {
+            "event_f1": 0.9412,
+            "event_precision": 1.0,
+            "event_recall": 0.8889,
+            "state_f1": 0.9466,
+            "mae_post": 6.5596
+          }
+        },
+        "recall_floor": {
+          "config": {
+            "on_threshold": 928.467,
+            "off_threshold": 371.387,
+            "min_on_samples": 3,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.8966,
+            "event_precision": 1.0,
+            "event_recall": 0.8125,
+            "state_f1": 0.8819,
+            "mae_post": 7.3003
+          },
+          "test": {
+            "event_f1": 0.9412,
+            "event_precision": 1.0,
+            "event_recall": 0.8889,
+            "state_f1": 0.9466,
+            "mae_post": 6.5596
+          }
+        }
+      },
+      "delta_test": {
+        "recall_floor_vs_baseline": {
+          "event_f1": 0.0,
+          "event_precision": 0.0,
+          "event_recall": 0.0,
+          "state_f1": -0.0147,
+          "mae_post": 0.0519
+        },
+        "argmax_vs_baseline": {
+          "event_f1": 0.0,
+          "event_precision": 0.0,
+          "event_recall": 0.0,
+          "state_f1": -0.0147,
+          "mae_post": 0.0519
+        }
+      },
+      "acceptance": null
+    },
+    "fridge": {
+      "checkpoint_on_threshold": 25.0,
+      "served": {
+        "model_name": "baseline",
+        "seed": 2024,
+        "onnx": "serving/fridge_baseline_s2024.onnx",
+        "onnx_sha256": "cba9715bf5ce17cf3085c54bbabb0f8ff12d70d1d1944cbcea6a9fe46b6ae1d4"
+      },
+      "onnx": "fridge_baseline_s2024.onnx",
+      "onnx_sha256": "cba9715bf5ce17cf3085c54bbabb0f8ff12d70d1d1944cbcea6a9fe46b6ae1d4",
+      "baseline": {
+        "config": {
+          "on_threshold": 25.0,
+          "off_threshold": 25.0,
+          "min_on_samples": 0,
+          "min_off_samples": 0
+        },
+        "val": {
+          "event_f1": 0.8698,
+          "event_precision": 0.7899,
+          "event_recall": 0.9677,
+          "state_f1": 0.8535,
+          "mae_post": 16.598
+        },
+        "test": {
+          "event_f1": 0.8971,
+          "event_precision": 0.838,
+          "event_recall": 0.9652,
+          "state_f1": 0.8799,
+          "mae_post": 16.1974
+        }
+      },
+      "protocols": {
+        "argmax": {
+          "config": {
+            "on_threshold": 37.5,
+            "off_threshold": 22.5,
+            "min_on_samples": 3,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.9304,
+            "event_precision": 0.9122,
+            "event_recall": 0.9494,
+            "state_f1": 0.8599,
+            "mae_post": 16.3035
+          },
+          "test": {
+            "event_f1": 0.9426,
+            "event_precision": 0.945,
+            "event_recall": 0.9403,
+            "state_f1": 0.8833,
+            "mae_post": 16.0001
+          }
+        },
+        "recall_floor": {
+          "config": {
+            "on_threshold": 37.5,
+            "off_threshold": 22.5,
+            "min_on_samples": 3,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.9304,
+            "event_precision": 0.9122,
+            "event_recall": 0.9494,
+            "state_f1": 0.8599,
+            "mae_post": 16.3035
+          },
+          "test": {
+            "event_f1": 0.9426,
+            "event_precision": 0.945,
+            "event_recall": 0.9403,
+            "state_f1": 0.8833,
+            "mae_post": 16.0001
+          }
+        }
+      },
+      "delta_test": {
+        "recall_floor_vs_baseline": {
+          "event_f1": 0.0455,
+          "event_precision": 0.107,
+          "event_recall": -0.0249,
+          "state_f1": 0.0034,
+          "mae_post": -0.1973
+        },
+        "argmax_vs_baseline": {
+          "event_f1": 0.0455,
+          "event_precision": 0.107,
+          "event_recall": -0.0249,
+          "state_f1": 0.0034,
+          "mae_post": -0.1973
+        }
+      },
+      "acceptance": null
+    },
+    "kettle": {
+      "checkpoint_on_threshold": 479.88,
+      "served": {
+        "model_name": "attention",
+        "seed": 17,
+        "onnx": "serving/kettle_attention_s17.onnx",
+        "onnx_sha256": "4ebe016a9e19f5060a24a1a4e206526330bfc4ac6c2e9c34f0c550fa17ae7cf8"
+      },
+      "onnx": "kettle_attention_s17.onnx",
+      "onnx_sha256": "4ebe016a9e19f5060a24a1a4e206526330bfc4ac6c2e9c34f0c550fa17ae7cf8",
+      "baseline": {
+        "config": {
+          "on_threshold": 479.881,
+          "off_threshold": 479.881,
+          "min_on_samples": 0,
+          "min_off_samples": 0
+        },
+        "val": {
+          "event_f1": 0.9204,
+          "event_precision": 0.8966,
+          "event_recall": 0.9455,
+          "state_f1": 0.9076,
+          "mae_post": 4.4212
+        },
+        "test": {
+          "event_f1": 0.9123,
+          "event_precision": 0.9455,
+          "event_recall": 0.8814,
+          "state_f1": 0.8793,
+          "mae_post": 5.266
+        }
+      },
+      "protocols": {
+        "argmax": {
+          "config": {
+            "on_threshold": 575.857,
+            "off_threshold": 230.343,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.9369,
+            "event_precision": 0.9286,
+            "event_recall": 0.9455,
+            "state_f1": 0.9231,
+            "mae_post": 4.339
+          },
+          "test": {
+            "event_f1": 0.9123,
+            "event_precision": 0.9455,
+            "event_recall": 0.8814,
+            "state_f1": 0.8793,
+            "mae_post": 5.266
+          }
+        },
+        "recall_floor": {
+          "config": {
+            "on_threshold": 575.857,
+            "off_threshold": 230.343,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.9369,
+            "event_precision": 0.9286,
+            "event_recall": 0.9455,
+            "state_f1": 0.9231,
+            "mae_post": 4.339
+          },
+          "test": {
+            "event_f1": 0.9123,
+            "event_precision": 0.9455,
+            "event_recall": 0.8814,
+            "state_f1": 0.8793,
+            "mae_post": 5.266
+          }
+        }
+      },
+      "delta_test": {
+        "recall_floor_vs_baseline": {
+          "event_f1": 0.0,
+          "event_precision": 0.0,
+          "event_recall": 0.0,
+          "state_f1": 0.0,
+          "mae_post": 0.0
+        },
+        "argmax_vs_baseline": {
+          "event_f1": 0.0,
+          "event_precision": 0.0,
+          "event_recall": 0.0,
+          "state_f1": 0.0,
+          "mae_post": 0.0
+        }
+      },
+      "acceptance": null
+    },
+    "microwave": {
+      "checkpoint_on_threshold": 138.07,
+      "served": {
+        "model_name": "attention",
+        "seed": 42,
+        "onnx": "serving/microwave_attention_s42.onnx",
+        "onnx_sha256": "be0430fdc1a29e8540540e532d8a34d53f47ff6791834587576d725eeb2c1b23"
+      },
+      "onnx": "microwave_attention_s42.onnx",
+      "onnx_sha256": "be0430fdc1a29e8540540e532d8a34d53f47ff6791834587576d725eeb2c1b23",
+      "baseline": {
+        "config": {
+          "on_threshold": 138.065,
+          "off_threshold": 138.065,
+          "min_on_samples": 0,
+          "min_off_samples": 0
+        },
+        "val": {
+          "event_f1": 0.5882,
+          "event_precision": 0.5208,
+          "event_recall": 0.6757,
+          "state_f1": 0.5091,
+          "mae_post": 6.7391
+        },
+        "test": {
+          "event_f1": 0.5067,
+          "event_precision": 0.4222,
+          "event_recall": 0.6333,
+          "state_f1": 0.413,
+          "mae_post": 4.9115
+        }
+      },
+      "protocols": {
+        "argmax": {
+          "config": {
+            "on_threshold": 165.678,
+            "off_threshold": 99.407,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.6076,
+            "event_precision": 0.5714,
+            "event_recall": 0.6486,
+            "state_f1": 0.5524,
+            "mae_post": 6.669
+          },
+          "test": {
+            "event_f1": 0.4776,
+            "event_precision": 0.4103,
+            "event_recall": 0.5714,
+            "state_f1": 0.3908,
+            "mae_post": 4.8742
+          }
+        },
+        "recall_floor": {
+          "config": {
+            "on_threshold": 165.678,
+            "off_threshold": 99.407,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.6076,
+            "event_precision": 0.5714,
+            "event_recall": 0.6486,
+            "state_f1": 0.5524,
+            "mae_post": 6.669
+          },
+          "test": {
+            "event_f1": 0.4776,
+            "event_precision": 0.4103,
+            "event_recall": 0.5714,
+            "state_f1": 0.3908,
+            "mae_post": 4.8742
+          }
+        }
+      },
+      "delta_test": {
+        "recall_floor_vs_baseline": {
+          "event_f1": -0.0291,
+          "event_precision": -0.012,
+          "event_recall": -0.0619,
+          "state_f1": -0.0222,
+          "mae_post": -0.0372
+        },
+        "argmax_vs_baseline": {
+          "event_f1": -0.0291,
+          "event_precision": -0.012,
+          "event_recall": -0.0619,
+          "state_f1": -0.0222,
+          "mae_post": -0.0372
+        }
+      },
+      "acceptance": {
+        "target_event_f1": 0.45,
+        "recall_floor_event_f1": 0.4776,
+        "argmax_event_f1": 0.4776,
+        "baseline_event_f1": 0.5067,
+        "passed": true,
+        "goal_0_50_passed": false
+      }
+    },
+    "washing_machine": {
+      "checkpoint_on_threshold": 600.74,
+      "served": {
+        "model_name": "attention",
+        "seed": 7,
+        "onnx": "serving/washing_machine_attention_s7.onnx",
+        "onnx_sha256": "002603a71bd73c6868a6e100adba13405f7c671225e8f897220810872d7833cd"
+      },
+      "onnx": "washing_machine_attention_s7.onnx",
+      "onnx_sha256": "002603a71bd73c6868a6e100adba13405f7c671225e8f897220810872d7833cd",
+      "baseline": {
+        "config": {
+          "on_threshold": 600.742,
+          "off_threshold": 600.742,
+          "min_on_samples": 0,
+          "min_off_samples": 0
+        },
+        "val": {
+          "event_f1": 0.9286,
+          "event_precision": 0.9455,
+          "event_recall": 0.9123,
+          "state_f1": 0.9315,
+          "mae_post": 11.454
+        },
+        "test": {
+          "event_f1": 0.8829,
+          "event_precision": 0.8167,
+          "event_recall": 0.9608,
+          "state_f1": 0.9178,
+          "mae_post": 10.7974
+        }
+      },
+      "protocols": {
+        "argmax": {
+          "config": {
+            "on_threshold": 901.112,
+            "off_threshold": 720.89,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.973,
+            "event_precision": 0.9643,
+            "event_recall": 0.9818,
+            "state_f1": 0.9541,
+            "mae_post": 11.3359
+          },
+          "test": {
+            "event_f1": 0.9608,
+            "event_precision": 0.9608,
+            "event_recall": 0.9608,
+            "state_f1": 0.9504,
+            "mae_post": 10.4879
+          }
+        },
+        "recall_floor": {
+          "config": {
+            "on_threshold": 901.112,
+            "off_threshold": 720.89,
+            "min_on_samples": 0,
+            "min_off_samples": 0
+          },
+          "val": {
+            "event_f1": 0.973,
+            "event_precision": 0.9643,
+            "event_recall": 0.9818,
+            "state_f1": 0.9541,
+            "mae_post": 11.3359
+          },
+          "test": {
+            "event_f1": 0.9608,
+            "event_precision": 0.9608,
+            "event_recall": 0.9608,
+            "state_f1": 0.9504,
+            "mae_post": 10.4879
+          }
+        }
+      },
+      "delta_test": {
+        "recall_floor_vs_baseline": {
+          "event_f1": 0.0779,
+          "event_precision": 0.1441,
+          "event_recall": 0.0,
+          "state_f1": 0.0325,
+          "mae_post": -0.3094
+        },
+        "argmax_vs_baseline": {
+          "event_f1": 0.0779,
+          "event_precision": 0.1441,
+          "event_recall": 0.0,
+          "state_f1": 0.0325,
+          "mae_post": -0.3094
+        }
+      },
+      "acceptance": null
+    }
+  },
+  "macro": {
+    "baseline_test": {
+      "event_f1": 0.828,
+      "event_precision": 0.8045,
+      "event_recall": 0.8659,
+      "state_f1": 0.8102,
+      "mae_post": 8.736
+    },
+    "argmax_test": {
+      "event_f1": 0.8469,
+      "event_precision": 0.8523,
+      "event_recall": 0.8486,
+      "state_f1": 0.8101,
+      "mae_post": 8.6376
+    },
+    "argmax_delta_test": {
+      "event_f1": 0.0189,
+      "event_precision": 0.0478,
+      "event_recall": -0.0173,
+      "state_f1": -0.0001,
+      "mae_post": -0.0984
+    },
+    "recall_floor_test": {
+      "event_f1": 0.8469,
+      "event_precision": 0.8523,
+      "event_recall": 0.8486,
+      "state_f1": 0.8101,
+      "mae_post": 8.6376
+    },
+    "recall_floor_delta_test": {
+      "event_f1": 0.0189,
+      "event_precision": 0.0478,
+      "event_recall": -0.0173,
+      "state_f1": -0.0001,
+      "mae_post": -0.0984
+    }
+  }
+}

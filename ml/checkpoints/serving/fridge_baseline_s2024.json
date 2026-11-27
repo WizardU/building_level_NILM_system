@@ -1,0 +1,31 @@
+{
+  "appliance": "fridge",
+  "model_name": "baseline",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 39.08182276593879,
+    "y_std": 53.28366867130977
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 25.0,
+  "metrics": {
+    "mae": 17.87550163269043,
+    "rmse": 31.846403121948242,
+    "sae": 0.05185187980532646,
+    "state_accuracy": 0.8708983324367939,
+    "state_precision": 0.8936383704595625,
+    "state_recall": 0.7947528109941103,
+    "state_f1": 0.8412998299641036,
+    "event_precision": 0.7258566978193146,
+    "event_recall": 0.9831223628691983,
+    "event_f1": 0.8351254480286738,
+    "train_loss": 0.46838114289860977,
+    "val_loss": 0.3597085488339265,
+    "epoch": 7.0
+  },
+  "onnx": "fridge_baseline_s2024.onnx",
+  "params": 30704199
+}

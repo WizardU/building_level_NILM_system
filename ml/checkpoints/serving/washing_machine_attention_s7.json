@@ -1,0 +1,31 @@
+{
+  "appliance": "washing_machine",
+  "model_name": "attention",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 36.24888543585021,
+    "y_std": 236.2558465698725
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 600.7416391225961,
+  "metrics": {
+    "mae": 10.031462669372559,
+    "rmse": 57.255802154541016,
+    "sae": 0.030033698305487633,
+    "state_accuracy": 0.9831706754783678,
+    "state_precision": 0.7535101404056163,
+    "state_recall": 0.8878676470588235,
+    "state_f1": 0.8151898734177215,
+    "event_precision": 0.8333333333333334,
+    "event_recall": 0.5182926829268293,
+    "event_f1": 0.6390977443609023,
+    "train_loss": 0.05344409852778833,
+    "val_loss": 0.05875625000479369,
+    "epoch": 8.0
+  },
+  "onnx": "washing_machine_attention_s7.onnx",
+  "params": 9836166
+}

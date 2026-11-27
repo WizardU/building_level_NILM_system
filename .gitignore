@@ -47,3 +47,12 @@ node_modules/
 # pytest scratch (Windows sandbox writes here)
 .pytest-tmp/
 
+
+# ---- 大型模型与数据集（证据走 JSON，二进制不入库）----
+ml/checkpoints/**/*.onnx
+ml/checkpoints/**/*.pt
+ml/checkpoints/**/*.joblib
+ml/checkpoints/**/*.npz
+data/
+*.h5
+*.hdf5

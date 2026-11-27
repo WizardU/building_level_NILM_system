@@ -1,0 +1,107 @@
+{
+  "reference": {
+    "label": "package (5 seeds)",
+    "summary": {
+      "fridge": {
+        "baseline": 17.849,
+        "attention": 19.1938,
+        "baseline_sd": 0.4255914002890564,
+        "attention_sd": 0.720818312752944,
+        "reduction_pct": -7.534315647935452,
+        "n_seeds": 5
+      },
+      "kettle": {
+        "baseline": 7.56532,
+        "attention": 6.289859999999999,
+        "baseline_sd": 2.139179178329856,
+        "attention_sd": 0.5837974503198863,
+        "reduction_pct": 16.85930006926344,
+        "n_seeds": 5
+      },
+      "microwave": {
+        "baseline": 7.05458,
+        "attention": 6.540940000000001,
+        "baseline_sd": 0.460192738969228,
+        "attention_sd": 0.49710099376283695,
+        "reduction_pct": 7.280943727337396,
+        "n_seeds": 5
+      },
+      "dishwasher": {
+        "baseline": 7.27426,
+        "attention": 6.989879999999999,
+        "baseline_sd": 0.9661019475189973,
+        "attention_sd": 0.6561328310639548,
+        "reduction_pct": 3.909401093719511,
+        "n_seeds": 5
+      },
+      "washing_machine": {
+        "baseline": 10.681560000000001,
+        "attention": 10.134079999999999,
+        "baseline_sd": 0.3403616356171775,
+        "attention_sd": 1.7105528834268764,
+        "reduction_pct": 5.125468564516811,
+        "n_seeds": 5
+      }
+    },
+    "macro": {
+      "per_appliance_mean": 5.1281595613803415,
+      "aggregate": 2.5308221840398826,
+      "baseline_macro": 10.084943999999998,
+      "attention_macro": 9.829711999999999,
+      "n_appliances": 5
+    }
+  },
+  "candidate": {
+    "label": "v2 full history (1 seed)",
+    "summary": {
+      "fridge": {
+        "baseline": 20.0855,
+        "attention": 20.9135,
+        "baseline_sd": 0.0,
+        "attention_sd": 0.0,
+        "reduction_pct": -4.12237683901322,
+        "n_seeds": 1
+      },
+      "kettle": {
+        "baseline": 5.0437,
+        "attention": 4.794,
+        "baseline_sd": 0.0,
+        "attention_sd": 0.0,
+        "reduction_pct": 4.950730614429899,
+        "n_seeds": 1
+      },
+      "microwave": {
+        "baseline": 3.769,
+        "attention": 4.3745,
+        "baseline_sd": 0.0,
+        "attention_sd": 0.0,
+        "reduction_pct": -16.06526930220218,
+        "n_seeds": 1
+      },
+      "dishwasher": {
+        "baseline": 15.1885,
+        "attention": 15.5195,
+        "baseline_sd": 0.0,
+        "attention_sd": 0.0,
+        "reduction_pct": -2.179280376600734,
+        "n_seeds": 1
+      },
+      "washing_machine": {
+        "baseline": 9.0893,
+        "attention": 9.5103,
+        "baseline_sd": 0.0,
+        "attention_sd": 0.0,
+        "reduction_pct": -4.6318198321102955,
+        "n_seeds": 1
+      }
+    },
+    "macro": {
+      "per_appliance_mean": -4.409603147099306,
+      "aggregate": -3.640364074018354,
+      "baseline_macro": 10.635200000000001,
+      "attention_macro": 11.02236,
+      "n_appliances": 5
+    }
+  },
+  "verdict": "Decision: do not spend the GPU hours yet. v2 full history (1 seed) is only -4.4 % (threshold 6 %): the bottleneck is the model/loss, not the data."
+}

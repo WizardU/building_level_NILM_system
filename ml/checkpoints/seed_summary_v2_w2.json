@@ -1,0 +1,215 @@
+{
+  "runs_file": "D:\\desktop\\CS\\NILM_Portable_2026-11-25\\NILM\\ml\\checkpoints\\seeds_v2_w2\\seed_runs.json",
+  "seeds": [
+    7
+  ],
+  "models": [
+    "attention"
+  ],
+  "block": 30,
+  "n_boot": 500,
+  "per_appliance_model": {
+    "fridge/attention": {
+      "n_seeds": 1,
+      "seeds": [
+        7
+      ],
+      "mae": {
+        "mean": 18.3192,
+        "sd": 0.0,
+        "values": [
+          18.3192
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9057,
+        "sd": 0.0,
+        "values": [
+          0.9057
+        ]
+      },
+      "state_f1": {
+        "mean": 0.8605,
+        "sd": 0.0,
+        "values": [
+          0.8605
+        ]
+      },
+      "sae": {
+        "mean": 0.0732,
+        "sd": 0.0,
+        "values": [
+          0.0732
+        ]
+      },
+      "on_threshold": [
+        50.09
+      ],
+      "selected_epoch": [
+        4
+      ]
+    },
+    "kettle/attention": {
+      "n_seeds": 1,
+      "seeds": [
+        7
+      ],
+      "mae": {
+        "mean": 4.0402,
+        "sd": 0.0,
+        "values": [
+          4.0402
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9429,
+        "sd": 0.0,
+        "values": [
+          0.9429
+        ]
+      },
+      "state_f1": {
+        "mean": 0.9429,
+        "sd": 0.0,
+        "values": [
+          0.9429
+        ]
+      },
+      "sae": {
+        "mean": 0.031,
+        "sd": 0.0,
+        "values": [
+          0.031
+        ]
+      },
+      "on_threshold": [
+        500.0
+      ],
+      "selected_epoch": [
+        4
+      ]
+    },
+    "microwave/attention": {
+      "n_seeds": 1,
+      "seeds": [
+        7
+      ],
+      "mae": {
+        "mean": 4.8051,
+        "sd": 0.0,
+        "values": [
+          4.8051
+        ]
+      },
+      "event_f1": {
+        "mean": 0.7273,
+        "sd": 0.0,
+        "values": [
+          0.7273
+        ]
+      },
+      "state_f1": {
+        "mean": 0.7273,
+        "sd": 0.0,
+        "values": [
+          0.7273
+        ]
+      },
+      "sae": {
+        "mean": 0.6313,
+        "sd": 0.0,
+        "values": [
+          0.6313
+        ]
+      },
+      "on_threshold": [
+        500.0
+      ],
+      "selected_epoch": [
+        -1
+      ]
+    },
+    "dishwasher/attention": {
+      "n_seeds": 1,
+      "seeds": [
+        7
+      ],
+      "mae": {
+        "mean": 9.936,
+        "sd": 0.0,
+        "values": [
+          9.936
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9104,
+        "sd": 0.0,
+        "values": [
+          0.9104
+        ]
+      },
+      "state_f1": {
+        "mean": 0.898,
+        "sd": 0.0,
+        "values": [
+          0.898
+        ]
+      },
+      "sae": {
+        "mean": 0.0083,
+        "sd": 0.0,
+        "values": [
+          0.0083
+        ]
+      },
+      "on_threshold": [
+        1871.5
+      ],
+      "selected_epoch": [
+        4
+      ]
+    },
+    "washing_machine/attention": {
+      "n_seeds": 1,
+      "seeds": [
+        7
+      ],
+      "mae": {
+        "mean": 9.308,
+        "sd": 0.0,
+        "values": [
+          9.308
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9184,
+        "sd": 0.0,
+        "values": [
+          0.9184
+        ]
+      },
+      "state_f1": {
+        "mean": 0.9,
+        "sd": 0.0,
+        "values": [
+          0.9
+        ]
+      },
+      "sae": {
+        "mean": 0.2029,
+        "sd": 0.0,
+        "values": [
+          0.2029
+        ]
+      },
+      "on_threshold": [
+        500.0
+      ],
+      "selected_epoch": [
+        -1
+      ]
+    }
+  },
+  "per_appliance_delta": {},
+  "macro": {}
+}

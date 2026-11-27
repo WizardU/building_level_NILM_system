@@ -1,0 +1,31 @@
+{
+  "appliance": "microwave",
+  "model_name": "attention",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 7.013531252740507,
+    "y_std": 95.73645405578287
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 138.06505293626046,
+  "metrics": {
+    "mae": 7.435971260070801,
+    "rmse": 83.22166442871094,
+    "sae": 0.5526866912841797,
+    "state_accuracy": 0.9963113809267655,
+    "state_precision": 0.5897435897435898,
+    "state_recall": 0.41818181818181815,
+    "state_f1": 0.48936170212765956,
+    "event_precision": 0.6,
+    "event_recall": 0.5675675675675675,
+    "event_f1": 0.5833333333333333,
+    "train_loss": 0.6728365111434342,
+    "val_loss": 0.7746727618881885,
+    "epoch": 8.0
+  },
+  "onnx": "microwave_attention_s42.onnx",
+  "params": 9836166
+}
