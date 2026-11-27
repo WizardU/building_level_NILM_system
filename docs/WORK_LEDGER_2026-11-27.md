@@ -214,3 +214,42 @@ git push origin integration/ml-evidence-2026-11-27
 - **WizardU（S2）是中期交接的旧快照**，`毕业设计`（S1）更旧，两者都不应再作为工作副本。
 - **包里只有 5 个 ONNX 是打包策略**（VERSION.txt 明写排除 baseline/dilated 与 .pt），不是丢失。
 - **本机所有实验数字都属于"验证"层**，3070 的 8-epoch 数字仍是报告口径；两者可比，但必须同协议。
+
+---
+
+## 9. 报告 vs 仓库一致性审计（2026-11-27 21:20）
+
+逐条核对 (2).docx 的事实性陈述与仓库/产物实际状态。
+
+### 一致（12 条）
+
+| 报告陈述 | 实测 | 证据 |
+|---|---|---|
+| 9 routers / 38 paths / 50 operations | 9 个 router 文件；openapi 38 paths、50 operations | openapi/NILM.json, ackend/app/routers/ |
+| 2.6 M UK-DALE 6 s 读数 | manifest 	ime_range.samples = 2,606,400（2014-01-01→06-30） | data/processed/dataset_manifest.json |
+| 13,013 测试窗口 | 每电器 train 60,797 / val 13,013 / test 13,013 | 同上 |
+| WHITED 994 条 / 40 类 / 100 设备 | 994 files used、40 classes、100 devices、44.1 kHz | ml/checkpoints/whited_index.json |
+| 消融 MAE 10.45 / 12.45 W | 10.45 / 12.45（宏平均） | blation_metrics.json |
+| Event F1 0.797 / 0.789 | 0.7965 / 0.7889 | 同上 |
+| State F1 0.762 / 0.790 | 0.7616 / 0.7903 | 同上 |
+| House 2 MAE 13.97 / 15.06；Event 0.775 / 0.814 | 13.97 / 15.06；0.7746 / 0.8140 | cross_house_house2.json（44,141 窗口/电器） |
+| commit a5479d1 / b75abb4 / fb3b028 存在 | 均在历史中，日期与描述相符 | git cat-file |
+| 延迟 40–75 ms | disaggregation overview 实测 ≈56 ms；buildings 4 ms、appliances 14 ms、meters 2 ms；login 217 ms（bcrypt） | smoke + 直测 |
+| 5 电器、ONNX 服务 | /readyz status=ok、backend=onnx、manifest=true | /readyz |
+| 21 项 API 检查 | 20/21（仅 esult series 失败，原因是演示库数据已过期，重新 seed 即过） | scripts/smoke_api.py |
+
+### 不一致 / 已过期（5 条）
+
+| # | 报告陈述 | 仓库实际 | 判定 | 建议 |
+|---|---|---|---|---|
+| D1 | "10 ONNX models serve behind FastAPI" | 包内只有 5 个 attention ONNX（VERSION.txt 明确排除 baseline/dilated ONNX 与 .pt）；实际服务 5 个 | **表述错误** | 改为 "10 artefacts (5 attention + 5 baseline) exist; 5 served" |
+| D2 | §4.2 表把 "Unit Tests, CI Pipeline" 列为 W7 未完成 | 仓库已有 	ests/（后端 88 / ML 79 通过）+ .github/workflows/ci.yml（3 job） | **已过期** | 更新为已完成，或在报告注明"本机验证新增" |
+| D3 | 报告只描述"attention 是部署变体" | 仓库已改为 model_manifest.json 逐电器路由（fridge→baseline，其余→attention） | **未反映** | §3 增补 manifest 路由说明 |
+| D4 | 报告未提 ON 比例；但仓库 manifest 记录错误 | positive_ratios 与真实值不符：kettle 0.991 vs 0.006、microwave 0.998 vs 0.004、dishwasher 0.831 vs 0.023（fridge/washing 基本正确） | **仓库缺陷** | 修 preprocess 里的比例计算（应在原始 W 上比阈值），重建 manifest |
+| D5 | VERSION.txt 声明 NILM commit 6acdea7 | 课程仓库历史中**不存在**该 commit（NILM 无 .git） | **溯源断点** | 在报告中只引用存在的 commit，或把 NILM 纳入版本管理 |
+
+### 结论
+
+- 报告的**量化结论与冻结证据全部一致**（消融、House 2、WHITED、数据规模、API 结构、延迟）；
+- 不一致集中在**工程描述层**：ONNX 数量表述、测试/CI 状态、manifest 路由未写入；
+- 另有 2 个仓库侧问题需修：manifest 的 ON 比例计算、6acdea7 溯源断点。
