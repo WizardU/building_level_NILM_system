@@ -110,25 +110,34 @@ class TemporalAttention(nn.Module):
 
 
 class Seq2PointAttention(nn.Module):
-    def __init__(self, window_size: int = 599):
+    """Compact dilated CNN + channel/temporal attention.
+
+    ``width`` multiplies every channel count (default 1 == the shipped model).
+    It exists so the capacity hypothesis can be tested without touching the
+    architecture: the frozen ONNX weights and checkpoints all use width 1.
+    """
+
+    def __init__(self, window_size: int = 599, width: int = 1):
         super().__init__()
         self.window_size = window_size
+        self.width = width
+        channels = 32 * width
         self.stem = nn.Sequential(
-            nn.Conv1d(1, 32, kernel_size=5, padding=2),
+            nn.Conv1d(1, channels, kernel_size=5, padding=2),
             nn.ReLU(),
         )
         self.blocks = nn.Sequential(
-            DilatedBlock(32, 1),
-            DilatedBlock(32, 2),
-            DilatedBlock(32, 4),
-            DilatedBlock(32, 8),
+            DilatedBlock(channels, 1),
+            DilatedBlock(channels, 2),
+            DilatedBlock(channels, 4),
+            DilatedBlock(channels, 8),
         )
-        self.ca = ChannelAttention(32)
-        self.ta = TemporalAttention(32)
+        self.ca = ChannelAttention(channels)
+        self.ta = TemporalAttention(channels)
         self.head = nn.Sequential(
             nn.Dropout(0.2),
             nn.Flatten(),
-            nn.Linear(32 * window_size, 512),
+            nn.Linear(channels * window_size, 512),
             nn.ReLU(),
             nn.Linear(512, 1),
         )
@@ -142,14 +151,14 @@ class Seq2PointAttention(nn.Module):
         return self.head(h).squeeze(-1)
 
 
-def build_model(name: str, window_size: int = 599) -> nn.Module:
+def build_model(name: str, window_size: int = 599, width: int = 1) -> nn.Module:
     name = name.lower()
     if name in ("baseline", "seq2point"):
         return Seq2Point(window_size)
     if name in ("dilated", "seq2point_dilated"):
         return Seq2PointDilated(window_size)
     if name in ("attention", "proposed", "seq2point_attention"):
-        return Seq2PointAttention(window_size)
+        return Seq2PointAttention(window_size, width=width)
     if name in ("seq2seq", "seq2seq_lstm"):
         from .seq2seq import Seq2SeqLSTM
         return Seq2SeqLSTM(window_size)

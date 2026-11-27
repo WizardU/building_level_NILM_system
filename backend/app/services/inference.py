@@ -81,6 +81,19 @@ class DisaggregationService:
     def status(self) -> dict:
         engine = self.engine
         first_meta = engine.meta.get(engine.appliances[0], {}) if engine and engine.appliances else {}
+        # Per-appliance routing: with a model manifest each appliance can be
+        # served by a different architecture, so report the choice, not just the
+        # first model found.
+        models = {}
+        if engine:
+            for appliance in engine.appliances:
+                meta = engine.meta.get(appliance, {})
+                models[appliance] = {
+                    "model_name": meta.get("model_name"),
+                    "seed": meta.get("seed"),
+                    "onnx": meta.get("onnx"),
+                    "on_threshold": meta.get("on_threshold"),
+                }
         return {
             "backend": self.backend,
             "model_version": self.version,
@@ -90,6 +103,8 @@ class DisaggregationService:
             "window_size": int(first_meta.get("window_size", 599)),
             "dataset": first_meta.get("dataset", ""),
             "model_name": first_meta.get("model_name", ""),
+            "manifest": bool(getattr(engine, "manifest", None)) if engine else False,
+            "models": models,
         }
 
     def threshold(self, appliance: str) -> float:

@@ -25,11 +25,52 @@ class InferenceEngine:
         self.batch_size = batch_size
         self.sessions: dict[str, object] = {}
         self.meta: dict[str, dict] = {}
+        self.manifest: dict | None = None
         self._load_all()
+
+    def _load_manifest(self, manifest_path: Path) -> None:
+        """Load exactly the models named by ``model_manifest.json``.
+
+        The manifest is what makes per-appliance routing real: without it the
+        engine would pick the highest-ranked variant per appliance and serve the
+        same architecture everywhere.
+        """
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        base = manifest_path.parent
+        for appliance, entry in (manifest.get("appliances") or {}).items():
+            onnx_rel = entry.get("onnx")
+            if not onnx_rel:
+                continue
+            onnx_path = Path(onnx_rel)
+            if not onnx_path.is_absolute():
+                onnx_path = base / onnx_path
+            if not onnx_path.exists():
+                continue
+            meta = dict(entry)
+            meta["appliance"] = appliance
+            meta["onnx"] = onnx_path.name
+            meta["onnx_mtime"] = onnx_path.stat().st_mtime_ns
+            options = ort.SessionOptions()
+            options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+            self.sessions[appliance] = ort.InferenceSession(
+                str(onnx_path), sess_options=options, providers=["CPUExecutionProvider"]
+            )
+            self.meta[appliance] = meta
+        self.manifest = manifest
 
     def _load_all(self) -> None:
         if ort is None:
             return
+        manifest_path = self.model_dir / "model_manifest.json"
+        if manifest_path.exists():
+            try:
+                self._load_manifest(manifest_path)
+                if self.sessions:
+                    return
+            except (json.JSONDecodeError, OSError, KeyError):
+                self.sessions.clear()
+                self.meta.clear()
+                self.manifest = None
         for meta_path in sorted(self.model_dir.glob("*.json")):
             try:
                 meta = json.loads(meta_path.read_text(encoding="utf-8"))

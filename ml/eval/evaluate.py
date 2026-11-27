@@ -42,11 +42,21 @@ def load_manifest(path: Path | None = None) -> dict:
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
-def predict_split(checkpoint: dict, split: str, batch_size: int = 256) -> tuple[np.ndarray, np.ndarray]:
-    """Return ``(y_true_watts, y_pred_watts)`` for one split."""
-    manifest = load_manifest()
+def predict_split(
+    checkpoint: dict,
+    split: str,
+    batch_size: int = 256,
+    manifest_path: str | Path | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return ``(y_true_watts, y_pred_watts)`` for one split.
+
+    ``manifest_path`` selects which dataset to read from; without it the
+    package manifest is used. Always pass the same manifest the checkpoint was
+    trained with, otherwise the split comes from the wrong dataset.
+    """
+    manifest = load_manifest(manifest_path)
     appliance = checkpoint["appliance"]
-    model = build_model(checkpoint["model_name"], checkpoint.get("window_size", WINDOW_SIZE))
+    model = build_model(checkpoint["model_name"], checkpoint.get("window_size", WINDOW_SIZE), checkpoint.get("width", 1))
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
     dataset = WindowDataset(resolve_file(manifest, appliance, split))
@@ -89,6 +99,7 @@ def evaluate_checkpoint(
     pt_path: str | Path,
     split: str = "test",
     threshold: float | None = None,
+    manifest_path: str | Path | None = None,
 ) -> dict:
     checkpoint = torch.load(pt_path, map_location="cpu", weights_only=False)
     appliance = checkpoint["appliance"]
@@ -97,9 +108,9 @@ def evaluate_checkpoint(
         if threshold is not None
         else checkpoint.get("on_threshold", ON_THRESHOLDS[appliance])
     )
-    y_true, y_pred = predict_split(checkpoint, split)
+    y_true, y_pred = predict_split(checkpoint, split, manifest_path=manifest_path)
     metrics = evaluate_all(y_true, y_pred, on_threshold)
-    params = int(sum(p.numel() for p in build_model(checkpoint["model_name"]).parameters()))
+    params = int(sum(p.numel() for p in build_model(checkpoint["model_name"], checkpoint.get("window_size", WINDOW_SIZE), checkpoint.get("width", 1)).parameters()))
     record = {
         "appliance": appliance,
         "model": checkpoint["model_name"],

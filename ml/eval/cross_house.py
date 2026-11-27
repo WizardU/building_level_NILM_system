@@ -67,7 +67,7 @@ def main() -> None:
             x = (x_raw - house1_stats[appliance]["agg_mean"]) / house1_stats[appliance]["agg_std"]
             x = x.astype(np.float32)
 
-            model = build_model(model_name, ckpt.get("window_size", WINDOW_SIZE))
+            model = build_model(model_name, ckpt.get("window_size", WINDOW_SIZE), ckpt.get("width", 1))
             model.load_state_dict(ckpt["state_dict"])
             model.to(device).eval()
             preds = []

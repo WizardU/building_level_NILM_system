@@ -43,3 +43,7 @@ node_modules/
 
 node_modules/
 *.log
+
+# pytest scratch (Windows sandbox writes here)
+.pytest-tmp/
+

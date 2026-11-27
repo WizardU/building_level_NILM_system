@@ -17,7 +17,7 @@ CKPT_DIR = ROOT / "ml" / "checkpoints"
 
 def export_one(pt_path: Path, rtol: float = 1e-3, atol: float = 1e-4) -> Path:
     ckpt = torch.load(pt_path, map_location="cpu", weights_only=False)
-    model = build_model(ckpt["model_name"], ckpt.get("window_size", WINDOW_SIZE))
+    model = build_model(ckpt["model_name"], ckpt.get("window_size", WINDOW_SIZE), ckpt.get("width", 1))
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
 

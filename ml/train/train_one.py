@@ -19,6 +19,9 @@ from train.dataset import WindowDataset
 from train.metrics import evaluate_all
 
 CKPT_DIR = ROOT / "ml" / "checkpoints"
+#: manifest that describes the processed windows; tests and alternative datasets
+#: (e.g. the v2 full-history import) can point this elsewhere.
+MANIFEST_PATH = PROCESSED_DIR / "dataset_manifest.json"
 
 
 def seed_everything(seed: int) -> None:
@@ -73,9 +76,28 @@ def train(
     run_name: str | None = None,
     loss_name: str | None = None,
     pos_weight: float = 10.0,
+    select_on: str = "f1",
+    f1_floor: float = 0.95,
+    swa_k: int = 0,
+    width: int = 1,
 ) -> dict:
+    """Train one appliance/model.
+
+    ``select_on`` decides which epoch's weights are kept:
+
+    * ``"f1"``   -- best validation Event F1 (the historical rule; ties broken by
+      MAE). Event F1 is nearly flat across epochs while MAE is not, so this rule
+      picks the reported MAE almost at random (see REPRODUCIBILITY_FINDING.md).
+    * ``"mae"``  -- lowest validation MAE among epochs whose validation Event F1
+      is at least ``f1_floor`` times the best observed Event F1. Deterministic
+      and aligned with the reported metric, while the floor stops rare
+      appliances (microwave) collapsing to an all-zero predictor.
+    * ``"last"`` -- the final epoch, for a fully deterministic baseline.
+    """
+    if select_on not in {"f1", "mae", "last"}:
+        raise ValueError(f"select_on must be f1/mae/last, got {select_on}")
     seed_everything(seed)
-    manifest = json.loads((PROCESSED_DIR / "dataset_manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     if appliance not in manifest["files"]:
         raise SystemExit(f"{appliance} missing from dataset manifest")
 
@@ -92,7 +114,7 @@ def train(
         device = torch.device(device_name)
     else:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = build_model(model_name, WINDOW_SIZE).to(device)
+    model = build_model(model_name, WINDOW_SIZE, width).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     if loss_name == "weighted_mse":
         criterion = WeightedMSELoss(pos_weight=pos_weight)
@@ -106,8 +128,25 @@ def train(
     best_val = float("inf")
     best_score = -1.0
     history: list[dict] = []
+    candidates: list[dict] = []
     ckpt_path = CKPT_DIR / f"{run_name}.pt"
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
+
+    def _checkpoint(metrics: dict, epoch: int) -> dict:
+        return {
+            "model_name": model_name,
+            "appliance": appliance,
+            "run_name": run_name,
+            "loss": loss_name,
+            "state_dict": model.state_dict(),
+            "stats": stats,
+            "window_size": WINDOW_SIZE,
+            "width": width,
+            "sample_period_s": manifest.get("sample_period_s", 1),
+            "dataset": manifest.get("dataset", ""),
+            "metrics": {k: float(v) for k, v in metrics.items()},
+            "epoch": epoch,
+        }
 
     for epoch in range(1, epochs + 1):
         model.train()
@@ -140,32 +179,77 @@ def train(
             f"state_f1={metrics['state_f1']:.3f} event_f1={metrics['event_f1']:.3f}"
         )
 
-        # Select on validation event-F1 (the metric we report), with MAE as a
-        # tie-breaker. Selecting on MAE alone favours near-zero predictions for
-        # rare appliances such as the microwave.
-        score = float(metrics["event_f1"])
-        better = score > best_score + 1e-9 or (
-            abs(score - best_score) <= 1e-9 and metrics["mae"] < best_val
-        )
-        if better:
-            best_score = score
-            best_val = float(metrics["mae"])
-            torch.save(
-                {
-                    "model_name": model_name,
-                    "appliance": appliance,
-                    "run_name": run_name,
-                    "loss": loss_name,
-                    "state_dict": model.state_dict(),
-                    "stats": stats,
-                    "window_size": WINDOW_SIZE,
-                    "sample_period_s": manifest.get("sample_period_s", 1),
-                    "dataset": manifest.get("dataset", ""),
-                    "metrics": {k: float(v) for k, v in metrics.items()},
-                    "epoch": epoch,
-                },
-                ckpt_path,
+        if select_on == "f1" and swa_k == 0:
+            # historical rule: best validation event-F1 (ties broken by MAE)
+            score = float(metrics["event_f1"])
+            better = score > best_score + 1e-9 or (
+                abs(score - best_score) <= 1e-9 and metrics["mae"] < best_val
             )
+            if better:
+                best_score = score
+                best_val = float(metrics["mae"])
+                torch.save(_checkpoint(metrics, epoch), ckpt_path)
+        else:
+            # keep every epoch; the rule is applied once the curve is known
+            epoch_path = ckpt_path.with_name(f"{run_name}.ep{epoch}.pt")
+            torch.save(_checkpoint(metrics, epoch), epoch_path)
+            candidates.append(
+                {"epoch": epoch, "path": epoch_path, "mae": float(metrics["mae"]),
+                 "event_f1": float(metrics["event_f1"])}
+            )
+
+    if select_on != "f1" or swa_k > 0:
+        if not candidates:
+            raise RuntimeError("no epoch candidate was saved")
+
+        if swa_k > 0:
+            # average the weights of the last k epochs (SWA) and score them on val
+            tail = candidates[-min(swa_k, len(candidates)):]
+            averaged: dict[str, torch.Tensor] = {}
+            for candidate in tail:
+                state = torch.load(candidate["path"], map_location="cpu", weights_only=False)["state_dict"]
+                for name, tensor in state.items():
+                    averaged[name] = averaged.get(name, torch.zeros_like(tensor, dtype=torch.float32)) + tensor.float()
+            for name in averaged:
+                averaged[name] /= len(tail)
+            swa_checkpoint = torch.load(tail[-1]["path"], map_location="cpu", weights_only=False)
+            swa_checkpoint["state_dict"] = averaged
+            model.load_state_dict(averaged)
+            y_true_swa, y_pred_swa, _ = _predict(model, val_loader, device, stats)
+            swa_metrics = evaluate_all(y_true_swa, y_pred_swa, default_threshold)
+            swa_checkpoint["metrics"] = {k: float(v) for k, v in swa_metrics.items()}
+            swa_checkpoint["epoch"] = -1
+            swa_path = ckpt_path.with_name(f"{run_name}.swa.pt")
+            torch.save(swa_checkpoint, swa_path)
+            candidates.append(
+                {"epoch": -1, "path": swa_path, "mae": float(swa_metrics["mae"]),
+                 "event_f1": float(swa_metrics["event_f1"])}
+            )
+            print(
+                f"[{appliance}|{model_name}] swa({len(tail)}) "
+                f"val mae={swa_metrics['mae']:.2f} event_f1={swa_metrics['event_f1']:.3f}"
+            )
+
+        best_f1 = max(candidate["event_f1"] for candidate in candidates)
+        eligible = [c for c in candidates if c["event_f1"] >= f1_floor * best_f1] or candidates
+        if select_on == "last":
+            chosen = eligible[-1]
+        elif select_on == "f1":
+            chosen = max(eligible, key=lambda c: (c["event_f1"], -c["mae"]))
+        else:
+            chosen = min(eligible, key=lambda c: (c["mae"], -c["event_f1"]))
+        best_val = chosen["mae"]
+        best_score = chosen["event_f1"]
+        chosen["path"].replace(ckpt_path)
+        for candidate in candidates:
+            if candidate["path"] != ckpt_path:
+                candidate["path"].unlink(missing_ok=True)
+        label = "swa" if chosen["epoch"] == -1 else f"epoch {chosen['epoch']}"
+        print(
+            f"[{appliance}|{model_name}] selected {label} by '{select_on}' "
+            f"(floor {f1_floor:.2f} x best F1 {best_f1:.3f}); "
+            f"val mae={chosen['mae']:.2f} event_f1={chosen['event_f1']:.3f}"
+        )
 
     # Threshold calibration on the validation split (fair: never uses test data).
     from eval.evaluate import calibrate_threshold
