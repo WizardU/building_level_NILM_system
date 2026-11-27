@@ -31,6 +31,16 @@
 ## Reproduction warning
 
 - The local data (`data/processed`) is not the official M1 output.
-- The report's official midterm numbers are 3-epoch; local numbers are 8-epoch MSE.
-- Do not mix them without a note from Yang.
+- **The report's official midterm numbers are 8-epoch** (10.45 W attention /
+  12.45 W baseline, seed 42, MSE). The 3-epoch run was the initial quick check,
+  kept only as history; it was superseded once the 8-epoch run was inspected for
+  convergence. See `HANDOFF/REPORT_CORRECTION.md` and `HANDOFF/EVIDENCE_AUDIT.md`
+  for the exact locations that were replaced.
+- Do not mix 3-epoch and 8-epoch numbers, and do not compare a single-seed number
+  with a multi-seed mean — see `COMPARABILITY.md`.
 - If `*.onnx` is missing, `/readyz` falls back to `heuristic`; do not claim ONNX.
+- **Portable-package gap (2026-11-27 audit):** only the five deployed
+  `*_attention.onnx` are shipped. The five `*_baseline.onnx` (comparison-only)
+  and every `*.pt` were **not** copied, so the original baseline weights cannot
+  be recovered from this package; retrain with
+  `train.train_seeds` and export with `export.build_manifest` if they are needed.
