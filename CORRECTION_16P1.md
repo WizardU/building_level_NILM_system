@@ -1,6 +1,18 @@
-# Correction: the −16.1 % MAE claim (read before quoting it)
+# Verification note on the −16.1 % MAE figure
 
-**Status: superseded. Do not cite −16.1 % as the attention model's advantage.**
+**Status: the 3070 measurement stands; the *interpretation* does not.**
+The midterm report's 10.45 W vs 12.45 W (−16.1 %) is what the **RTX 3070 machine**
+measured for one seed with validation-Event-F1 checkpoint selection, and the
+midterm report keeps that number. What this note corrects is quoting it as the
+architecture's general advantage or as "target met": an independent re-run on a
+second machine (RTX 5070) shows the figure is protocol-dependent.
+
+## Evidence boundary
+
+| machine | role | what it may be used for |
+|---|---|---|
+| RTX 3070 (midterm, commit `b75abb4`) | **source of every number in the midterm report** | the report itself; unchanged |
+| RTX 5070 (this package) | independent verification + next-phase planning | verification notes, GitHub evidence, W5–W8 plan — **not** a replacement for the report's numbers |
 
 ## What was claimed
 
@@ -9,7 +21,7 @@ Several documents in this repository say attention lowers mean MAE by 16.1 %
 came from **one seed**, with each run's checkpoint chosen as the epoch with the
 best *validation Event F1*.
 
-## Why it does not hold
+## Why it does not generalise
 
 `REPRODUCIBILITY_FINDING.md` §1–§9 documents the whole investigation. In short:
 

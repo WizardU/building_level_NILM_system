@@ -1,5 +1,12 @@
 # Reproducibility finding — 2026-11-26
 
+> **Evidence boundary.** The RTX 3070 machine produced every number in the
+> midterm report (frozen at `b75abb4`); those numbers stay as submitted. This
+> document records what the **second machine (RTX 5070)** found when it
+> re-ran the same protocols: it is verification and next-phase evidence, not a
+> replacement for the report's results. Where a midterm number is discussed, it
+> is quoted as "3070, single seed" and the verification value is given alongside.
+
 Two experiments on this machine (RTX 5070, torch 2.9.0+cu128) against the frozen
 RTX 3070 artifacts, both using the project's own `train.train_one.train` with the
 exact settings of `train_attention_mse.py` (seed 42, 8 epochs, MSE, lr 1e-4,

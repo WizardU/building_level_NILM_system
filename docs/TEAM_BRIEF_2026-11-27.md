@@ -3,13 +3,22 @@
 面向组会沟通用。所有数字都可在仓库中复现，来源见第 8 节；无法复现或已被撤回的数字在本文件中一律标注。
 
 
+## 0. 证据边界（先看这条）
+
+- **RTX 3070 机器**是期中报告全部数字的唯一来源（冻结于 b75abb4）；报告内容不因本机结果而改写。
+- **本机（RTX 5070）**产出的一切只用于两件事：独立验证报告已提交的结论、支撑 W5 起的后续计划。
+- **GitHub** 是证据仓库：本机的脚本、结果 JSON、验证文档都在这里可复现，但它们不替代 3070 的结果。
+
+> 因此：报告里的 10.45 W / −16.1% 保留原样（3070 单 seed 实测），本机结论以“验证”身份呈现，不写进报告的结论数字。
+
+
 ## 1. 一页结论
 
 - 系统已完整可用：5 电器实时分解 + 逐电器模型路由 + Web/H5 双端 + 21/21 端到端检查；后端 88 个测试、ML 79 个测试通过。
-- 效果的真实水平：包内数据 5 seeds，逐电器路由后宏 MAE 9.56 W，相对 baseline −5.2%（总量）/ +6.6%（逐电器均值）；宏 Event F1 0.828。
-- 必须撤回：期中报告的 −16.1%（单 seed + Event-F1 选点）与 10.1%（3 seed 抽样运气）都不可复现，已写入 CORRECTION_16P1.md。
-- 全历史数据（15× 窗口）目前无法定论：3/15 次训练塌缩成常数输出，同 seed 复跑差异达 42 个百分点，只能算“未完成实验”。
-- proposal 的 ≥10% MAE 目标：**未达成**（最好 6.6%）。其余 O1–O7 均有证据支撑，缺口是 W7 的工程项（Redis/PG、Modbus/MQTT、原生打包）。
+- 效果的真实水平（本机验证，5 seeds）：逐电器路由后宏 MAE 9.56 W，相对 baseline −5.2%（总量）/ +6.6%（逐电器均值）；宏 Event F1 0.828。
+- **口径修正**：报告的 −16.1%（10.45 vs 12.45 W）是 3070 单 seed 实测，数字成立，但不能当作一般性优势引用——本机同规则 3 seeds 为 +3.3%，5 seeds + 路由为 +6.6%。
+- 全历史数据（15× 窗口）目前只能算“未完成实验”：3/15 次训练塌缩成常数输出，同 seed 复跑差异达 42 个百分点；待加权损失重跑。
+- proposal 的 ≥10% MAE 目标：**目前未被证实**（本机最好 6.6%）；其余 O1–O7 均有证据支撑，缺口是 W7 的工程项（Redis/PG、Modbus/MQTT、原生打包）。
 
 > 组会需要拍板 5 件事（第 6 节）：楼栋级口径、O5 目标处理、PLAID/WHITED 服务化范围、期中报告是否改版、仓库策略。
 
@@ -61,7 +70,7 @@
 
 | 编号 | 问题 | 影响 | 状态 |
 |---|---|---|---|
-| I1 | 报告宣称 −16.1% 且“目标达成” | 事实性错误，答辩风险最高 | 已撤回，待改报告 |
+| I1 | 16.1% 被当作一般性优势引用（报告写“目标达成”） | 换 seed 即不成立，答辩风险高 | 已出验证说明；报告数字保留，仅加脚注 |
 | I2 | 选点规则不稳（同 seed 三次 18.9/22.2/22.3 W） | 所有单 seed 结论不可信 | 已加确定性选点 |
 | I3 | 3-seed 的 10.1% 不可复现（同 3 seed 重训 7.4%） | 曾被当作结论 | 已撤回 |
 | I4 | v2 训练塌缩 + 不可复现 | 全历史数据无法定论 | 已加防护，待加权损失重跑 |
@@ -98,7 +107,7 @@
 | D1 | 楼栋级口径 | A 平台级（多楼栋/楼层/表 + 每表 5 类）／B 单表整栋（需 BLOND） | A；B 写入 future work |
 | D2 | O5 的 ≥10% 怎么处理 | 改口径／加权损失重跑／改“参数效率”主张 | 先做加权损失 3-seed（约 2 h）再定 |
 | D3 | PLAID/WHITED 服务化范围 | 只做 WHITED／都做／都不做 | 只做 WHITED（约 2 天） |
-| D4 | 期中报告是否改版 | 保持冻结／出 (3).docx | 出 (3).docx，改 6 处（见第 7 节） |
+| D4 | 期中报告是否改版 | 只加验证脚注、不改 3070 数字（推荐）／出 (3).docx 改数字／完全不动 | 加脚注 + 改“10 ONNX”表述 |
 | D5 | 仓库策略 | NILM_course 并入／NILM 独立仓库 | 并入 NILM_course（已有 remote 与 14 个待推提交） |
 
 
@@ -112,7 +121,7 @@
 | W7 | Redis + PostgreSQL；Modbus/MQTT 接入验证；原生打包；CI 全绿 | CI 100%；MQTT 模拟源端到端 | U SENGPAN / Jin Xinyi |
 | W8 | 多表楼栋演示（楼层聚合）；10 分钟端到端演示；最终报告 | 演示脚本跑通；指标与文档一致 | 全员 |
 
-期中报告（11/30 前，约 4 小时）需改 6 处：Table 5.1 第 1 行（16.1% → 多 seed 口径）、Table 1 的 O3/O5 行、Abstract 与 §5.4 的措辞、§5.3 新增“选点敏感性”、§2 新增“楼栋级口径 Change 4”、§5.4 “10 ONNX models” → 5 个服务模型。
+期中报告建议改动缩到 **2 处必改 + 2 处可选（约 1.5 小时）**，且不改任何 3070 数字：必改 ①Table 5.1 增加一条验证脚注 ②“10 ONNX models serve” → “10 artefacts, 5 served”；可选 ③§2 补楼栋级口径 ④§6.1 更新 W5–W8 计划。脚注建议文字：“Independent verification on a second GPU (RTX 5070, GitHub commit X) reproduces the baseline within 0.07 W but shows the MAE advantage is selection-dependent: +3.3 % over 3 seeds with the same rule, +6.6 % with five seeds and per-appliance routing. The 16.1 % is therefore the single-seed measurement of this submission, not a general architectural advantage; the ≥10 % target is not established.”
 
 
 ## 8. 复现命令与文件索引
@@ -136,7 +145,8 @@
 ## 9. 协作规范（请遵守）
 
 - 任何模型结论必须是 ≥3 seeds 的 mean±SD，并报告塌缩运行数（用 seed_summary 自动剔除）。
-- 不要用单 seed 数字写进任何对外材料；不要再用 −16.1% 与 10.1% 这两个数字。
+- 对外引用 −16.1% 时必须注明“3070 单 seed 实测、选点协议相关”；10.1% 不再使用。
+- 本机（5070）的任何数字不得写进期中报告的结论栏，只能出现在验证脚注、附录与 GitHub 证据里。
 - 冻结产物（b75abb4 的 ONNX 与 ablation_metrics.json）不得覆盖；新结果放新目录并在文档里注明来源。
 - 提交前跑两套测试：backend\.venv\Scripts\python.exe -m pytest tests -q 与 ml 侧 7 个测试文件。
 - 改动 backend 契约（路径/字段）必须同步 openapi/NILM.json，否则 CI 的 openapi-sync 会失败。
