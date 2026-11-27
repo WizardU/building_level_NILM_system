@@ -83,3 +83,41 @@ appliance through `model_manifest.json`. Their test MAE (macro 8.81 W) is
 therefore optimistic relative to the V2 mean (9.56 W routed) and must not be
 quoted as the system's accuracy; quote the mean and describe the served artifact
 as "best-validation seed per appliance".
+
+## 8. Artifact-level audit (2026-11-27): three different numbers for "attention"
+
+Re-running the shipped ONNX on the packaged test split (13 013 windows,
+package manifest, same denormalisation) exposed an internal inconsistency in the
+frozen artifact set. All rows below are macro averages over the five appliances:
+
+| artifact | macro test MAE | macro Event F1 | how obtained |
+|---|---:|---:|---|
+| `ablation_metrics.json` (= the report's 10.45 W) | **10.45** | 0.7965 | frozen 8-epoch evaluation set |
+| shipped `*_attention.onnx` re-evaluated here | **11.52** | — | ONNX Runtime, package test split |
+| `*_attention.json` metadata `metrics.mae` | 11.59 | — | recorded at export time (mixed val/other) |
+| our 8-epoch, seed 42, F1 rule (retrain) | **10.47** | 0.7956 | this machine, same protocol as V1 |
+| our 3-epoch, seed 42, F1 rule (retrain) | 12.00 | — | control for the V0 hypothesis |
+
+Reading:
+
+1. **Our 8-epoch protocol reproduces the report's attention macro** —
+   10.47 vs 10.45 W (+0.2 %), Event F1 0.7956 vs 0.7965. The verification runs
+   in this workspace are therefore consistent with the 8-epoch (V1) version.
+2. **The shipped ONNX are not those 8-epoch models**: they score 11.52 W, between
+   the 3-epoch control (12.00) and the 8-epoch run (10.45), and per appliance
+   they match neither exactly (microwave 7.93 vs 9.96 / 5.91). They are a
+   separate training draw of the same architecture and data.
+3. **The report traces to `ablation_metrics.json`, not to the shipped ONNX.**
+   Anyone evaluating the packaged ONNX gets ~1 W worse than the headline; that is
+   an artifact statement, not a contradiction of the experiment.
+4. **The report's baseline is an unlucky draw**: our three 8-epoch baseline runs
+   give 10.58–11.38 W (mean 11.06) versus the frozen 12.45 W, with dishwasher
+   alone accounting for 4.2 W of the gap. That is why the reported 16.1 %
+   advantage shrinks to ≈+3.3 % when the same rule is averaged over seeds.
+
+Action: the served stack already uses V2 exports (best-validation seed per
+appliance), so the demo does not serve the 11.52 W artifacts. If the final report
+quotes the 10.45 W model, either re-export ONNX from the 8-epoch checkpoints
+(the `.pt` files are not in this package) or state that the shipped artifacts are
+a different draw.
+
