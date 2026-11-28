@@ -1,4 +1,4 @@
-# Environment — this machine (2026-11-26)
+﻿# Environment — this machine (2026-11-26)
 
 Everything below was installed and verified **on this computer**; no step is
 copied from the old machine. `NILM/scripts/check_env.py` re-prints this report
@@ -310,6 +310,10 @@ enforces this in CI.
 
 ### 9.4 Test counts after the hardening
 
+Full suites: **94 ML-side tests** and **48 backend tests** pass (133 unique, the
+frozen-manifest test runs in both environments). The report cites these as
+"133 automated tests".
+
 ```powershell
 # ML environment
 ml\.venv\Scripts\python.exe -m pytest tests/test_postprocess.py tests/test_metrics.py `
@@ -320,3 +324,4 @@ backend\.venv\Scripts\python.exe -m pytest tests/test_backend_units.py `
     tests/test_api_contract.py tests/test_openapi_sync.py `
     tests/test_inference_fail_closed.py tests/test_frozen_manifest.py -q # 48 passed
 ```
+
