@@ -1,0 +1,365 @@
+{
+  "period_s": 6,
+  "buildings": {
+    "building1": {
+      "mains_mean_w": 382.97,
+      "metered_sum_w": 271.37,
+      "unmetered_w": 111.6,
+      "metered_pct": 70.86,
+      "target_sum_w": 131.16,
+      "target_coverage_pct": 34.25,
+      "appliances": [
+        {
+          "name": "lighting",
+          "mean_w": 70.03,
+          "share_pct": 18.29
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 53.48,
+          "share_pct": 13.96
+        },
+        {
+          "name": "refrigerator",
+          "mean_w": 51.48,
+          "share_pct": 13.44
+        },
+        {
+          "name": "washer_dryer",
+          "mean_w": 37.45,
+          "share_pct": 9.78
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 22.88,
+          "share_pct": 5.97
+        },
+        {
+          "name": "microwave",
+          "mean_w": 19.35,
+          "share_pct": 5.05
+        },
+        {
+          "name": "oven",
+          "mean_w": 10.13,
+          "share_pct": 2.64
+        },
+        {
+          "name": "bathroom_gfi",
+          "mean_w": 6.0,
+          "share_pct": 1.57
+        },
+        {
+          "name": "stove",
+          "mean_w": 0.47,
+          "share_pct": 0.12
+        },
+        {
+          "name": "electric_heat",
+          "mean_w": 0.11,
+          "share_pct": 0.03
+        }
+      ]
+    },
+    "building2": {
+      "mains_mean_w": 230.13,
+      "metered_sum_w": 60.05,
+      "unmetered_w": 170.08,
+      "metered_pct": 26.09,
+      "target_sum_w": 42.28,
+      "target_coverage_pct": 18.37,
+      "appliances": [
+        {
+          "name": "refrigerator",
+          "mean_w": 31.75,
+          "share_pct": 13.8
+        },
+        {
+          "name": "lighting",
+          "mean_w": 10.61,
+          "share_pct": 4.61
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 6.56,
+          "share_pct": 2.85
+        },
+        {
+          "name": "microwave",
+          "mean_w": 6.12,
+          "share_pct": 2.66
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 3.56,
+          "share_pct": 1.55
+        },
+        {
+          "name": "washer_dryer",
+          "mean_w": 0.85,
+          "share_pct": 0.37
+        },
+        {
+          "name": "stove",
+          "mean_w": 0.58,
+          "share_pct": 0.25
+        }
+      ]
+    },
+    "building3": {
+      "mains_mean_w": 445.46,
+      "metered_sum_w": 158.28,
+      "unmetered_w": 287.18,
+      "metered_pct": 35.53,
+      "target_sum_w": 56.33,
+      "target_coverage_pct": 12.65,
+      "appliances": [
+        {
+          "name": "electronics",
+          "mean_w": 42.04,
+          "share_pct": 9.44
+        },
+        {
+          "name": "lighting",
+          "mean_w": 37.88,
+          "share_pct": 8.5
+        },
+        {
+          "name": "washer_dryer",
+          "mean_w": 31.11,
+          "share_pct": 6.98
+        },
+        {
+          "name": "refrigerator",
+          "mean_w": 19.05,
+          "share_pct": 4.28
+        },
+        {
+          "name": "bathroom_gfi",
+          "mean_w": 6.77,
+          "share_pct": 1.52
+        },
+        {
+          "name": "furnace",
+          "mean_w": 6.21,
+          "share_pct": 1.39
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 5.81,
+          "share_pct": 1.31
+        },
+        {
+          "name": "microwave",
+          "mean_w": 3.36,
+          "share_pct": 0.75
+        },
+        {
+          "name": "outlets_unknown",
+          "mean_w": 2.82,
+          "share_pct": 0.63
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 2.81,
+          "share_pct": 0.63
+        },
+        {
+          "name": "smoke_alarms",
+          "mean_w": 0.38,
+          "share_pct": 0.08
+        }
+      ]
+    },
+    "building4": {
+      "mains_mean_w": 350.98,
+      "metered_sum_w": 133.61,
+      "unmetered_w": 217.37,
+      "metered_pct": 38.07,
+      "target_sum_w": 7.22,
+      "target_coverage_pct": 2.06,
+      "appliances": [
+        {
+          "name": "furnace",
+          "mean_w": 51.89,
+          "share_pct": 14.78
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 35.98,
+          "share_pct": 10.25
+        },
+        {
+          "name": "lighting",
+          "mean_w": 32.39,
+          "share_pct": 9.23
+        },
+        {
+          "name": "stove",
+          "mean_w": 4.51,
+          "share_pct": 1.28
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 4.07,
+          "share_pct": 1.16
+        },
+        {
+          "name": "washer_dryer",
+          "mean_w": 3.15,
+          "share_pct": 0.9
+        },
+        {
+          "name": "miscellaeneous",
+          "mean_w": 0.62,
+          "share_pct": 0.18
+        },
+        {
+          "name": "bathroom_gfi",
+          "mean_w": 0.59,
+          "share_pct": 0.17
+        },
+        {
+          "name": "outlets_unknown",
+          "mean_w": 0.31,
+          "share_pct": 0.09
+        },
+        {
+          "name": "air_conditioning",
+          "mean_w": 0.09,
+          "share_pct": 0.03
+        }
+      ]
+    },
+    "building5": {
+      "mains_mean_w": 641.02,
+      "metered_sum_w": 36.82,
+      "unmetered_w": 604.2,
+      "metered_pct": 5.74,
+      "target_sum_w": 7.71,
+      "target_coverage_pct": 1.2,
+      "appliances": [
+        {
+          "name": "lighting",
+          "mean_w": 11.65,
+          "share_pct": 1.82
+        },
+        {
+          "name": "refrigerator",
+          "mean_w": 5.93,
+          "share_pct": 0.93
+        },
+        {
+          "name": "subpanel",
+          "mean_w": 5.25,
+          "share_pct": 0.82
+        },
+        {
+          "name": "electric_heat",
+          "mean_w": 4.51,
+          "share_pct": 0.7
+        },
+        {
+          "name": "furnace",
+          "mean_w": 4.32,
+          "share_pct": 0.67
+        },
+        {
+          "name": "electronics",
+          "mean_w": 1.48,
+          "share_pct": 0.23
+        },
+        {
+          "name": "outlets_unknown",
+          "mean_w": 1.07,
+          "share_pct": 0.17
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 0.89,
+          "share_pct": 0.14
+        },
+        {
+          "name": "microwave",
+          "mean_w": 0.87,
+          "share_pct": 0.14
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 0.53,
+          "share_pct": 0.08
+        },
+        {
+          "name": "bathroom_gfi",
+          "mean_w": 0.29,
+          "share_pct": 0.05
+        }
+      ]
+    },
+    "building6": {
+      "mains_mean_w": 475.65,
+      "metered_sum_w": 246.74,
+      "unmetered_w": 228.91,
+      "metered_pct": 51.87,
+      "target_sum_w": 48.54,
+      "target_coverage_pct": 10.21,
+      "appliances": [
+        {
+          "name": "air_conditioning",
+          "mean_w": 80.11,
+          "share_pct": 16.84
+        },
+        {
+          "name": "lighting",
+          "mean_w": 67.89,
+          "share_pct": 14.27
+        },
+        {
+          "name": "refrigerator",
+          "mean_w": 46.79,
+          "share_pct": 9.84
+        },
+        {
+          "name": "outlets_unknown",
+          "mean_w": 25.38,
+          "share_pct": 5.33
+        },
+        {
+          "name": "electric_heat",
+          "mean_w": 12.55,
+          "share_pct": 2.64
+        },
+        {
+          "name": "kitchen_outlets",
+          "mean_w": 4.56,
+          "share_pct": 0.96
+        },
+        {
+          "name": "electronics",
+          "mean_w": 2.81,
+          "share_pct": 0.59
+        },
+        {
+          "name": "stove",
+          "mean_w": 2.56,
+          "share_pct": 0.54
+        },
+        {
+          "name": "bathroom_gfi",
+          "mean_w": 2.35,
+          "share_pct": 0.49
+        },
+        {
+          "name": "washer_dryer",
+          "mean_w": 1.61,
+          "share_pct": 0.34
+        },
+        {
+          "name": "dishwaser",
+          "mean_w": 0.14,
+          "share_pct": 0.03
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "period": "2014-01-01 .. 2014-07-01",
+  "mains_mean_w": 352.6,
+  "target5_sum_w": 111.2,
+  "target5_coverage_pct": 31.54,
+  "residual_w": 241.39,
+  "residual_pct": 68.46,
+  "all_submeters_sum_w": 597.06,
+  "note": "all channels resampled onto the mains 6 s grid, ffill<=100 steps, zero-filled",
+  "channels": [
+    {
+      "meter": 54,
+      "name": "?",
+      "device": "SoundCardPowerMeter",
+      "mean_w": 318.350232940165,
+      "apparent": true,
+      "share_pct": 90.29,
+      "cumulative_pct": 90.29
+    },
+    {
+      "meter": 12,
+      "name": "fridge",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 40.227701235420504,
+      "apparent": false,
+      "share_pct": 11.41,
+      "cumulative_pct": 101.7
+    },
+    {
+      "meter": 5,
+      "name": "washing_machine",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 33.217447053407,
+      "apparent": false,
+      "share_pct": 9.42,
+      "cumulative_pct": 111.12
+    },
+    {
+      "meter": 25,
+      "name": "lighting_circuit",
+      "device": "CurrentCostTx",
+      "mean_w": 21.37907765500307,
+      "apparent": false,
+      "share_pct": 6.06,
+      "cumulative_pct": 117.18
+    },
+    {
+      "meter": 2,
+      "name": "?",
+      "device": "CurrentCostTx",
+      "mean_w": 18.238377455494167,
+      "apparent": false,
+      "share_pct": 5.17,
+      "cumulative_pct": 122.35
+    },
+    {
+      "meter": 6,
+      "name": "dishwasher",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 17.257099831184775,
+      "apparent": false,
+      "share_pct": 4.89,
+      "cumulative_pct": 127.25
+    },
+    {
+      "meter": 8,
+      "name": "kitchen_lights",
+      "device": "CurrentCostTx",
+      "mean_w": 16.320421654389197,
+      "apparent": false,
+      "share_pct": 4.63,
+      "cumulative_pct": 131.88
+    },
+    {
+      "meter": 9,
+      "name": "htpc",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 14.759588129220381,
+      "apparent": false,
+      "share_pct": 4.19,
+      "cumulative_pct": 136.06
+    },
+    {
+      "meter": 10,
+      "name": "kettle",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 13.807935658379375,
+      "apparent": false,
+      "share_pct": 3.92,
+      "cumulative_pct": 139.98
+    },
+    {
+      "meter": 43,
+      "name": "data_logger_pc",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 13.251639809699203,
+      "apparent": false,
+      "share_pct": 3.76,
+      "cumulative_pct": 143.74
+    },
+    {
+      "meter": 7,
+      "name": "tv",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 11.117664978514426,
+      "apparent": false,
+      "share_pct": 3.15,
+      "cumulative_pct": 146.89
+    },
+    {
+      "meter": 3,
+      "name": "solar_thermal_pump",
+      "device": "CurrentCostTx",
+      "mean_w": 10.96024036985881,
+      "apparent": false,
+      "share_pct": 3.11,
+      "cumulative_pct": 150.0
+    },
+    {
+      "meter": 11,
+      "name": "toaster",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 7.730859231123389,
+      "apparent": false,
+      "share_pct": 2.19,
+      "cumulative_pct": 152.19
+    },
+    {
+      "meter": 13,
+      "name": "microwave",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 6.694487415592388,
+      "apparent": false,
+      "share_pct": 1.9,
+      "cumulative_pct": 154.09
+    },
+    {
+      "meter": 14,
+      "name": "lcd_office",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 6.304956837016575,
+      "apparent": false,
+      "share_pct": 1.79,
+      "cumulative_pct": 155.88
+    },
+    {
+      "meter": 18,
+      "name": "adsl_router",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 5.974370779619399,
+      "apparent": false,
+      "share_pct": 1.69,
+      "cumulative_pct": 157.57
+    },
+    {
+      "meter": 22,
+      "name": "hoover",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 5.059940339165132,
+      "apparent": false,
+      "share_pct": 1.44,
+      "cumulative_pct": 159.01
+    },
+    {
+      "meter": 31,
+      "name": "kitchen_lamp2",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 4.435043354818907,
+      "apparent": false,
+      "share_pct": 1.26,
+      "cumulative_pct": 160.26
+    },
+    {
+      "meter": 42,
+      "name": "?",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 3.5803834791282996,
+      "apparent": false,
+      "share_pct": 1.02,
+      "cumulative_pct": 161.28
+    },
+    {
+      "meter": 4,
+      "name": "laptop",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 3.4362189226519337,
+      "apparent": false,
+      "share_pct": 0.97,
+      "cumulative_pct": 162.25
+    },
+    {
+      "meter": 17,
+      "name": "amp_livingroom",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 2.956831261510129,
+      "apparent": false,
+      "share_pct": 0.84,
+      "cumulative_pct": 163.09
+    },
+    {
+      "meter": 28,
+      "name": "subwoofer_livingroom",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 2.652182128606507,
+      "apparent": false,
+      "share_pct": 0.75,
+      "cumulative_pct": 163.84
+    },
+    {
+      "meter": 51,
+      "name": "office_pc",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.8881081184775936,
+      "apparent": false,
+      "share_pct": 0.54,
+      "cumulative_pct": 164.38
+    },
+    {
+      "meter": 32,
+      "name": "kitchen_phone&stereo",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.8220411295273173,
+      "apparent": false,
+      "share_pct": 0.52,
+      "cumulative_pct": 164.9
+    },
+    {
+      "meter": 21,
+      "name": "gigE_&_USBhub",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.5147774708410067,
+      "apparent": false,
+      "share_pct": 0.43,
+      "cumulative_pct": 165.33
+    },
+    {
+      "meter": 19,
+      "name": "livingroom_s_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.5012335021485574,
+      "apparent": false,
+      "share_pct": 0.43,
+      "cumulative_pct": 165.75
+    },
+    {
+      "meter": 16,
+      "name": "breadmaker",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.2555649554941681,
+      "apparent": false,
+      "share_pct": 0.36,
+      "cumulative_pct": 166.11
+    },
+    {
+      "meter": 39,
+      "name": "hair_dryer",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.143895794966237,
+      "apparent": false,
+      "share_pct": 0.32,
+      "cumulative_pct": 166.43
+    },
+    {
+      "meter": 29,
+      "name": "livingroom_lamp_tv",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.0798898864333948,
+      "apparent": false,
+      "share_pct": 0.31,
+      "cumulative_pct": 166.74
+    },
+    {
+      "meter": 15,
+      "name": "hifi_office",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.0524088781461018,
+      "apparent": false,
+      "share_pct": 0.3,
+      "cumulative_pct": 167.04
+    },
+    {
+      "meter": 23,
+      "name": "kitchen_dt_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 1.009354089932474,
+      "apparent": false,
+      "share_pct": 0.29,
+      "cumulative_pct": 167.32
+    },
+    {
+      "meter": 37,
+      "name": "kitchen_radio",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.9948933394720687,
+      "apparent": false,
+      "share_pct": 0.28,
+      "cumulative_pct": 167.61
+    },
+    {
+      "meter": 49,
+      "name": "office_lamp2",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.8621071209330878,
+      "apparent": false,
+      "share_pct": 0.24,
+      "cumulative_pct": 167.85
+    },
+    {
+      "meter": 35,
+      "name": "bedroom_d_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.6520499539594844,
+      "apparent": false,
+      "share_pct": 0.18,
+      "cumulative_pct": 168.03
+    },
+    {
+      "meter": 48,
+      "name": "office_lamp1",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.6269327424800492,
+      "apparent": false,
+      "share_pct": 0.18,
+      "cumulative_pct": 168.21
+    },
+    {
+      "meter": 50,
+      "name": "office_lamp3",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.5692529926335175,
+      "apparent": false,
+      "share_pct": 0.16,
+      "cumulative_pct": 168.37
+    },
+    {
+      "meter": 36,
+      "name": "coffee_machine",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.5444711095764273,
+      "apparent": false,
+      "share_pct": 0.15,
+      "cumulative_pct": 168.53
+    },
+    {
+      "meter": 26,
+      "name": "livingroom_s_lamp2",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.46686176335174956,
+      "apparent": false,
+      "share_pct": 0.13,
+      "cumulative_pct": 168.66
+    },
+    {
+      "meter": 38,
+      "name": "bedroom_chargers",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.41247218385512585,
+      "apparent": false,
+      "share_pct": 0.12,
+      "cumulative_pct": 168.78
+    },
+    {
+      "meter": 40,
+      "name": "straighteners",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.3574409146715777,
+      "apparent": false,
+      "share_pct": 0.1,
+      "cumulative_pct": 168.88
+    },
+    {
+      "meter": 27,
+      "name": "iPad_charger",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.35700026856967465,
+      "apparent": false,
+      "share_pct": 0.1,
+      "cumulative_pct": 168.98
+    },
+    {
+      "meter": 53,
+      "name": "LED_printer",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.30432416359729897,
+      "apparent": false,
+      "share_pct": 0.09,
+      "cumulative_pct": 169.07
+    },
+    {
+      "meter": 47,
+      "name": "battery_charger",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.22987453959484347,
+      "apparent": false,
+      "share_pct": 0.07,
+      "cumulative_pct": 169.13
+    },
+    {
+      "meter": 34,
+      "name": "samsung_charger",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.21694636279926335,
+      "apparent": false,
+      "share_pct": 0.06,
+      "cumulative_pct": 169.19
+    },
+    {
+      "meter": 24,
+      "name": "bedroom_ds_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.13178502915899326,
+      "apparent": false,
+      "share_pct": 0.04,
+      "cumulative_pct": 169.23
+    },
+    {
+      "meter": 52,
+      "name": "office_fan",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.11564207335788827,
+      "apparent": false,
+      "share_pct": 0.03,
+      "cumulative_pct": 169.26
+    },
+    {
+      "meter": 41,
+      "name": "iron",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.07427121700429712,
+      "apparent": false,
+      "share_pct": 0.02,
+      "cumulative_pct": 169.28
+    },
+    {
+      "meter": 45,
+      "name": "childs_ds_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.06775168815224064,
+      "apparent": false,
+      "share_pct": 0.02,
+      "cumulative_pct": 169.3
+    },
+    {
+      "meter": 33,
+      "name": "utilityrm_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.06762450122774709,
+      "apparent": false,
+      "share_pct": 0.02,
+      "cumulative_pct": 169.32
+    },
+    {
+      "meter": 46,
+      "name": "baby_monitor_tx",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.01597433241252302,
+      "apparent": false,
+      "share_pct": 0.0,
+      "cumulative_pct": 169.33
+    },
+    {
+      "meter": 44,
+      "name": "childs_table_lamp",
+      "device": "EcoManagerTxPlug",
+      "mean_w": 0.010691183241252303,
+      "apparent": false,
+      "share_pct": 0.0,
+      "cumulative_pct": 169.33
+    }
+  ]
+}
