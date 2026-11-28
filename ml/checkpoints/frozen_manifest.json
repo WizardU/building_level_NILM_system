@@ -3,42 +3,42 @@
   "policy": "Frozen: never overwrite. A re-run writes <name>_retrained_<date>.json; binary artifacts (ONNX/.pt) are never overwritten either and are re-exported into serving/ with an updated manifest.",
   "files": {
     "ml/checkpoints/ablation_metrics.json": {
-      "sha256": "d60780dd0fe242203f9217ead580926d3fb658c3e50cb626e6b4cb106bd0fd96",
+      "sha256": "44af6645d7d00cd9bbfd08026462445a78a193dbf35c4b784fddef1dd853fd67",
       "size": 14653,
       "role": "report Tables 5.1/5.3 (3 models x 2 losses x 5 appliances)"
     },
     "ml/checkpoints/loss_ablation.json": {
-      "sha256": "991b9c12d2e8c524952f369c1e06cbafe8b949c2560d5e7e0fd177e900fe2159",
+      "sha256": "de832f59827aa5bb8292bc4d8cf34ae531ec0958f8de4d98ea3afa8fadea1af1",
       "size": 4394,
       "role": "report Table 5.3 weighted-Huber rows"
     },
     "ml/checkpoints/cross_house_house2.json": {
-      "sha256": "4d92d2ec7eac1d7c4d921ac73d9e59afdf6831effee1ef5d0d4f935901173287",
+      "sha256": "012f07292d75f8863a3cb49c6bc68c4e64243fec0ee32b0212b23383cad4d8b0",
       "size": 5623,
       "role": "report Table 5.3 House 2 cross-house columns"
     },
     "ml/checkpoints/whited_metrics.json": {
-      "sha256": "45d2aa9cd79e259f8eabc7402e819ad68776e4c96b9c7185e3856964dd7dc89c",
+      "sha256": "17e6aa9f9c772d2bb058db4fd84fd0e03105ace262fd6b3ccd67a805564c4dd9",
       "size": 5721,
       "role": "report WHITED 44.1 % top-1 / 71.8 % top-3"
     },
     "ml/checkpoints/plaid_metrics.json": {
-      "sha256": "a57ccbafbb20c204e7a8eca36f2be1596b7576ff60ea8475128fb0e31383bff9",
+      "sha256": "98fb54e52075fcc03c9b56c4fb7f17b0fea35d402be5317ab487b874cbfca316",
       "size": 1864,
       "role": "report PLAID 61.0 % top-1 / 85.3 % top-3"
     },
     "ml/checkpoints/model_manifest.json": {
-      "sha256": "63b52e312a30c9e8c4a4bf9e419d9bef53060869fd5029c5eb825efabe3ec577",
+      "sha256": "f4fdc1252d660351a3f533e9c2b915139598c0ccfbc93d0291336433784d1447",
       "size": 12656,
       "role": "serving manifest referenced by /readyz"
     },
     "data/processed/dataset_manifest.json": {
-      "sha256": "7caf2ae795ec32eff72a5e6dcd7980491d242eb9671ea67d6eab112b0f16bb44",
+      "sha256": "fffbf5f9e55605d007b06fce09973f6fb64d6117bba0c210ab37bdfc6356b227",
       "size": 3777,
       "role": "UK-DALE split, stats and window counts"
     },
     "data/processed/redd_dataset_manifest.json": {
-      "sha256": "07790460c78f164001e42899198240cd7ebf7173f022f21145e6e3b3d170f61c",
+      "sha256": "c28c4ca64c109f254ba167f25c9d70cf2e8dc1b3759e2add300cded4bb46e07a",
       "size": 6374,
       "role": "REDD cross-building split"
     }

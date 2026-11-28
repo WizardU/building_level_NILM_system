@@ -38,7 +38,7 @@ FROZEN = {
 
 def _normalize(data: bytes) -> bytes:
     """Normalize line endings so hashes are identical on Windows and Linux."""
-    return data.replace(b"\\r\\n", b"\\n")
+    return data.replace(b"\r\n", b"\n")
 
 
 def sha256(path: Path) -> str:
