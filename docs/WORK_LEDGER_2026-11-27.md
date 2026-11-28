@@ -253,3 +253,21 @@ git push origin integration/ml-evidence-2026-11-27
 - 报告的**量化结论与冻结证据全部一致**（消融、House 2、WHITED、数据规模、API 结构、延迟）；
 - 不一致集中在**工程描述层**：ONNX 数量表述、测试/CI 状态、manifest 路由未写入；
 - 另有 2 个仓库侧问题需修：manifest 的 ON 比例计算、6acdea7 溯源断点。
+
+---
+
+## 10. 2026-11-29 收尾记录（本机）
+
+| 事项 | 结果 | 证据 |
+|---|---|---|
+| 四项加固：C4 冻结清单 / C5 fail-closed / A4 校准门 / C2 版本锁定 | 完成，测试通过（ML 94 / 后端 48，唯一 133） | 提交 `d2e290d`、`03673a3` |
+| 报告 v3 预提交版 | 250 段 / 12 表 / 36 页，剩 4 个 `[3070-RESULT]` 占位 | `docs/FYP-042Progress Report(3).docx`，提交 `570982a` |
+| 报告内容补强 | BLOND 引用[19]、Table 4.2 测试/CI 状态、Appendix E 复现+独立验证段、覆盖率脚本溯源、ONNX 措辞统一 | 同上 |
+| 演示验证 | `/readyz` backend=onnx；smoke 21/21（重 seed 后第二次） | `scripts/smoke_api.py` |
+| 附录 A 核对 | 10 个 commit 全部存在；3 个 tag 远端可查 | 团队仓库 `git cat-file` / `ls-remote` |
+| 答辩 deck | 8 页：系统定义 / pipeline / 精度 / 覆盖率 / 选点敏感性 / REDD 退化 / Q&A 边界 | `docs/FYP-042_Midterm_Defence.pptx` |
+| 组员接入包 | `docs/TEAM_ONBOARDING.md` + `scripts/bootstrap_check.py` | 提交 `03f1223` |
+| 提交清单 | 占位来源、目录刷新、PDF 导出、PR、WEMUST | `docs/SUBMISSION_CHECKLIST_1130.md` |
+
+**仍在 3070 完成**：4 个占位（3-seed 脚注、选点复训数字、tag、导师确认），
+之后在有 Word 的机器上更新目录并导出最终 PDF。
