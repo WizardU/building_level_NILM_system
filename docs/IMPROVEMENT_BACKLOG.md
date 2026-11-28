@@ -1,4 +1,4 @@
-# 改进目标清单（RESIDUAL & CROSS-DATASET BACKLOG）
+﻿# 改进目标清单（RESIDUAL & CROSS-DATASET BACKLOG）
 
 > 来源：2026-11-29 对四个数据集的实际测量（UK-DALE H1 逐通道重算、REDD 逐建筑重算、
 > WHITED/PLAID 逐类指标复核）。每条都给出**数据依据、动作、预期收益、验收标准、周次**。
@@ -66,7 +66,7 @@
 | 问题 | 数据依据 | 改进动作 | 预期 | 周次 |
 |---|---|---|---|---|
 | 18 个测试类里 **9 类 F1 = 0** | CFL、Charger、CoffeeMachine、DrillingMachine、FlatIron、Iron、Laptop、Microwave 等 | ① 原始波形 1D-CNN（44.1 kHz V-I 窗）② 类平衡/最小支持过滤 ③ 相似类合并（Iron/FlatIron、Kettle/CoffeeMachine） | top-1 44.1 % → ≥60 %；top-3 ≥85 % | W6 |
-| 手工特征瓶颈 | 19 维汇总特征丢失瞬态谐波 | 端到端波形模型 | 同上 | W6 |
+| 手工特征瓶颈 | 19 维汇总特征丢失瞬态谐波 | 端到端波形模型（原始 FLAC 在 preprocessing/WHITED/DATEN，1339 个，可直接用） | 同上 | W6 |
 | 类别不均衡 | Charger 70 条 vs 多数类 10 条 | class_weight + 分层采样 | macro-F1 27 % → ≥45 % | W6 |
 
 ### PLAID（负荷识别库）
@@ -131,3 +131,4 @@ R1–R5 尚未开始，但**测量与证据基础设施已加固**，后续实�
 - C4 冻结清单 + C5 fail-closed 已实现；
 - C2 版本固定（lock 文件）与 `record_env.py` 已就绪；
 - 新测试：ML 83 passed / Backend 48 passed。
+

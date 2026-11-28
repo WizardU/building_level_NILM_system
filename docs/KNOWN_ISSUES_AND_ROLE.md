@@ -1,4 +1,4 @@
-# 已知问题清单 & 现有工作定位（KNOWN ISSUES & ROLE）
+﻿# 已知问题清单 & 现有工作定位（KNOWN ISSUES & ROLE）
 
 > 用途：给 W5–W8 改进阶段一份"哪里会踩坑"的登记表，以及"期中这批工作在整个系统里到底是什么"的定义。
 > 每条问题都有证据、严重度、触发时机、缓解动作；每项工作都有"保留 / 升级 / 替换 / 退役"的处置。
@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|
 | B1 | **REDD 测试建筑退化** | b6：洗碗机 ON 0.00 %、洗衣机 0.02 %、无微波炉通道 → EvF1 全 0 | **B** | 任何"跨建筑"结论 | 按电器 LOBO（选有真实用电的楼）；b6 只报 fridge |
 | B2 | **REDD 子计量密度差异大** | b1 70.9 % vs b5 5.7 %（主表 641 W 仅 37 W 分路） | H | 覆盖率目标 | 按建筑报 coverage；b5 不做覆盖率承诺 |
-| B3 | **WHITED 原始波形缺失** | `data/raw/whited` 不在包内；只有 26 类 2×2500 的 v2 窗口 | **B** | W6 的 40 类波形 CNN | 先用 v2 26 类做波形 CNN；要 40 类需重新下载 HuggingFace 原始数据 |
+| B3 | **WHITED 原始波形路径**（2026-11-29 更正） | `preprocessing/WHITED/DATEN` 有 **1339 个 FLAC（307 MB）**，40 类波形 CNN 可直接做；只是 `data/raw/whited` 这个路径不存在 | 低 | W6 波形 CNN | 用 DATEN 的 FLAC 重算特征/波形；`bootstrap_check.py` 已列为必需路径 |
 | B4 | **PLAID 类别少（11 类）** | 报告表格 11 类可评 | M | 分类指标代表性 | 扩展 PLAID 全分组；用原始波形（8192 点，已在 npz 内） |
 | B5 | **v2 全历史训练塌缩** | 3/15 run 预测为常数；同 seed 差 42 个百分点 | **B** | 任何用 v2 的结论 | 加权损失 + 塌缩门 + 学习率调整；修复前 v2 结论不可引用 |
 | B6 | manifest ON 比例错误 | kettle 0.991 vs 真实 0.006 | M | 任何引用 ON 比例的文档 | 已提供 `fix_positive_ratios.py`；报告数字不受影响 |
@@ -126,7 +126,7 @@
 | R3 sum-to-mains | D1、A4（阈值校准门） |
 | R4 平台级多表 | D2、D1 |
 | REDD LOBO | B1/B2、A4 |
-| WHITED 波形 CNN | B3（要 40 类需下载原始数据）、A3 |
+| WHITED 波形 CNN | B3（原始 FLAC 在 preprocessing/WHITED/DATEN）、A3 |
 | PLAID 波形 CNN | B4、B3 无关 |
 | v2 数据规模实验 | B5、A5 |
 | 跨户泛化 | A1/A2、House 2 负结果 |
@@ -150,3 +150,17 @@
 `python -m export.export_onnx --all` 后跑 `scripts/check_onnx_vs_ablation.py`，
 期望每个电器 |onnx − ablation| < 0.2 W；若仍差 2 W 级，说明 3070 的导出权重与
 ablation 不是同一批，此时才需要重训。
+
+---
+
+## 第五部分：多人协作（2026-11-29）
+
+后续改进会分散到组员的多台机器执行，接入规范见 **`docs/TEAM_ONBOARDING.md`**，要点：
+
+1. **每台机器三步准备**：clone 分支 → `pip install -r *.lock.txt` → `bootstrap_check.py --record-env --label <机器名>`；
+2. **数据只拷不重做**：UK-DALE/REDD 窗口与 WHITED/PLAID 波形合计约 3 GB（原始 h5 另 6.3 GB），按任务取；
+3. **每个结果带四元标签**：protocol / data / commit / machine；
+4. **冻结文件只读**、单 seed 不作结论、数字必须脚本生成；
+5. **任务按工作流拆**：扩类与覆盖（W-A）、残差与约束（W-B）、REDD LOBO（W-C）、v2 规模（W-D）、覆盖率与多表（W-E）、波形 CNN（W-F）、事件检测（W-G）、3070 收尾（W-H）。
+
+
