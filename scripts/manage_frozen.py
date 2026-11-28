@@ -36,11 +36,16 @@ FROZEN = {
 }
 
 
+def _normalize(data: bytes) -> bytes:
+    """Normalize line endings so hashes are identical on Windows and Linux."""
+    return data.replace(b"\\r\\n", b"\\n")
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
+            digest.update(_normalize(chunk))
     return digest.hexdigest()
 
 
