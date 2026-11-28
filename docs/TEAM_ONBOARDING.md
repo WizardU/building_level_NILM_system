@@ -2,7 +2,7 @@
 
 > 目的：让任何一位组员在**自己机器**上，用 1 小时内完成环境、数据、仓库、协议四件事，
 > 然后按任务清单独立开工，产出**可合并、可对账、可溯源**的证据。
-> 配合 `docs/IMPROVEMENT_BACKLOG.md`（做什么）与 `ALGORITHM_PROTOCOL.md`（怎么做）。
+> 配合 `docs/PLAN_AND_RISKS.md（§B 改进目标）`（做什么）与 `ALGORITHM_PROTOCOL.md`（怎么做）。
 
 ---
 
@@ -155,7 +155,7 @@ cd ml && .venv/bin/python -m train.train_one --appliance fridge --model attentio
 1. 代码在 feat 分支、测试通过（新增功能有测试）；
 2. 结果 JSON + 汇总表由脚本生成、带四元标签；
 3. 与基线对比表（同协议）至少 3 seeds 或明确标注单 seed 原因；
-4. 在 `docs/IMPROVEMENT_BACKLOG.md` 对应条目下写一行"状态 + 结果路径 + commit"；
+4. 在 `docs/PLAN_AND_RISKS.md（§B 改进目标）` 对应条目下写一行"状态 + 结果路径 + commit"；
 5. 组内 1 人复核（换机器能按命令复现）。
 
 ---
@@ -183,7 +183,7 @@ cd ml && .venv/bin/python -m train.train_one --appliance fridge --model attentio
 |---|---|
 | 日志 | 每周五 LogBook（上周计划/本周完成/证据 commit/阻塞/下周计划） |
 | 会议 | 每两周与导师一次；会前把结果表放进 `docs/WORK_LEDGER` |
-| 任务板 | `docs/IMPROVEMENT_BACKLOG.md` 的状态列 + 组内任务表 |
+| 任务板 | `docs/PLAN_AND_RISKS.md（§B 改进目标）` 的状态列 + 组内任务表 |
 | 阻塞升级 | 卡住 >半天就在群里说，别自己硬扛 |
 | 合并窗口 | 每周一次集中合并到 integration，合并前跑全量测试 |
 

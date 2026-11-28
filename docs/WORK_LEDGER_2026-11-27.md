@@ -236,7 +236,8 @@ git push origin integration/ml-evidence-2026-11-27
 | commit a5479d1 / b75abb4 / fb3b028 存在 | 均在历史中，日期与描述相符 | git cat-file |
 | 延迟 40–75 ms | disaggregation overview 实测 ≈56 ms；buildings 4 ms、appliances 14 ms、meters 2 ms；login 217 ms（bcrypt） | smoke + 直测 |
 | 5 电器、ONNX 服务 | /readyz status=ok、backend=onnx、manifest=true | /readyz |
-| 21 项 API 检查 | 20/21（仅 esult series 失败，原因是演示库数据已过期，重新 seed 即过） | scripts/smoke_api.py |
+| 21 项 API 检查 | 20/21（仅 
+esult series 失败，原因是演示库数据已过期，重新 seed 即过） | scripts/smoke_api.py |
 
 ### 不一致 / 已过期（5 条）
 
@@ -267,7 +268,7 @@ git push origin integration/ml-evidence-2026-11-27
 | 附录 A 核对 | 10 个 commit 全部存在；3 个 tag 远端可查 | 团队仓库 `git cat-file` / `ls-remote` |
 | 答辩 deck | 8 页：系统定义 / pipeline / 精度 / 覆盖率 / 选点敏感性 / REDD 退化 / Q&A 边界 | `docs/FYP-042_Midterm_Defence.pptx` |
 | 组员接入包 | `docs/TEAM_ONBOARDING.md` + `scripts/bootstrap_check.py` | 提交 `03f1223` |
-| 提交清单 | 占位来源、目录刷新、PDF 导出、PR、WEMUST | `docs/SUBMISSION_CHECKLIST_1130.md` |
+| 提交清单 | 占位来源、目录刷新、PDF 导出、PR、WEMUST | `docs/CHECKLISTS.md（§一 提交清单）` |
 
 **仍在 3070 完成**：4 个占位（3-seed 脚注、选点复训数字、tag、导师确认），
 之后在有 Word 的机器上更新目录并导出最终 PDF。

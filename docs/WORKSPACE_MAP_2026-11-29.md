@@ -1,4 +1,4 @@
-# NILM 工作区地图（2026-11-29 整理后）
+﻿# NILM 工作区地图（2026-11-29 整理后）
 
 > 目的：一眼看出**该打开什么、什么已冻结、什么在归档里、数据在哪**。整理后工作区从 **51.6 GB → 31.2 GB**。
 > 清理记录：`docs/CLEANUP_2026-11-29.md`。
@@ -21,13 +21,13 @@
 
 | 想做什么 | 打开 |
 |---|---|
-| **交期中报告** | `docs/FYP-042Progress Report(3).docx` + `docs/SUBMISSION_CHECKLIST_1130.md` |
+| **交期中报告** | `docs/FYP-042Progress Report(3).docx` + `docs/CHECKLISTS.md（§一 提交清单）` |
 | **答辩** | `docs/FYP-042_Midterm_Defence.pptx`（8 页）+ `docs/NILM_Selection_Sensitivity_Defence.pptx`（细节） |
-| **3070 上跑什么** | `docs/CHECKLIST_3070_MIDTERM.md` §0–§3 |
+| **3070 上跑什么** | `docs/CHECKLISTS.md（§二 3070 清单）` §0–§3 |
 | **组员接入** | `docs/TEAM_ONBOARDING.md` |
-| **做 W5–W8 改进** | `docs/IMPROVEMENT_BACKLOG.md` + `NILM/ALGORITHM_PROTOCOL.md` |
-| **系统怎么跑/怎么评** | `docs/PIPELINE_END_TO_END.md` |
-| **已知问题与工作定位** | `docs/KNOWN_ISSUES_AND_ROLE.md` |
+| **做 W5–W8 改进** | `docs/PLAN_AND_RISKS.md（§B 改进目标）` + `NILM/ALGORITHM_PROTOCOL.md` |
+| **系统怎么跑/怎么评**（含四库验证） | `docs/PIPELINE_END_TO_END.md` |
+| **已知问题与工作定位** | `docs/PLAN_AND_RISKS.md（§A 已知问题）` |
 | **工作台账** | `docs/WORK_LEDGER_2026-11-27.md` |
 | **团队简报** | `docs/TEAM_BRIEF_2026-11-27.docx` |
 | 原始需求 | `docs/FYP Guideline_20220829.pdf`、`docs/FYP042Proposal.docx`、`docs/MIDTERM_PLAN_2026-11-19.xlsx` |

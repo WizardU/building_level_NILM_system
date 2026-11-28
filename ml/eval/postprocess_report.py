@@ -1,4 +1,4 @@
-"""Evaluate event post-processing on the servable ONNX models (UK-DALE house 1).
+﻿"""Evaluate event post-processing on the servable ONNX models (UK-DALE house 1).
 
 Per appliance, three numbers are produced:
 
@@ -56,7 +56,7 @@ from preprocess.config import PROCESSED_DIR, ROOT, SAMPLE_PERIOD_S
 CKPT_DIR = ROOT / "ml" / "checkpoints"
 FIG_DIR = ROOT / "report_build" / "figs"
 
-#: Acceptance target from NEXT_STEPS_PLAN.md: microwave event F1 >= 0.45 (goal 0.50).
+#: Acceptance target from docs/PLAN_AND_RISKS.md（§B 改进目标）: microwave event F1 >= 0.45 (goal 0.50).
 MICROWAVE_TARGET_EVENT_F1 = 0.45
 METRIC_KEYS = ("event_f1", "event_precision", "event_recall", "state_f1", "mae_post")
 

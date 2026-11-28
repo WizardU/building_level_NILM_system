@@ -1,6 +1,6 @@
-"""Train every appliance × model × seed with a deterministic checkpoint rule.
+﻿"""Train every appliance × model × seed with a deterministic checkpoint rule.
 
-This is the P1-1 harness from NEXT_STEPS_PLAN.md: it never writes to the frozen
+This is the P1-1 harness from docs/PLAN_AND_RISKS.md（§B 改进目标）: it never writes to the frozen
 ``ml/checkpoints`` demo weights, keeps each seed in its own directory
 (``ml/checkpoints/seeds/s{seed}/``) and records, for every run, the test
 predictions so ``eval.seed_summary`` can build paired confidence intervals.
@@ -64,6 +64,8 @@ def run_one(
     swa_k: int = 0,
     data_manifest: str | None = None,
     width: int = 1,
+    loss: str = "mse",
+    pos_weight: float = 10.0,
 ) -> dict:
     import train.train_one as train_one
 
@@ -76,8 +78,9 @@ def run_one(
         model_name=model,
         epochs=epochs,
         seed=seed,
-        use_weighted_huber=False,
-        loss_name="mse",
+        use_weighted_huber=(loss == "weighted_huber"),
+        loss_name=loss,
+        pos_weight=pos_weight,
         device_name=device,
         run_name=f"{appliance}_{model}",
         select_on=select_on,
@@ -105,7 +108,7 @@ def run_one(
         "seed": seed,
         "appliance": appliance,
         "model": model,
-        "loss": "mse",
+        "loss": loss,
         "select_on": select_on,
         "epoch": int(checkpoint.get("epoch", -1)),
         "on_threshold": round(threshold, 2),
@@ -148,6 +151,13 @@ def main() -> None:
     parser.add_argument("--f1-floor", type=float, default=0.95)
     parser.add_argument("--swa-k", type=int, default=0, help="average the last k epochs as an extra candidate")
     parser.add_argument(
+        "--loss",
+        default="mse",
+        choices=["mse", "weighted_huber", "weighted_mse"],
+        help="training objective (proposal O4 ablation axis)",
+    )
+    parser.add_argument("--pos-weight", type=float, default=10.0)
+    parser.add_argument(
         "--width",
         type=int,
         default=1,
@@ -177,7 +187,7 @@ def main() -> None:
                     run_one(
                         appliance, model, seed, args.epochs,
                         args.select_on, args.f1_floor, args.device, seed_dir, args.swa_k,
-                        args.data_manifest, args.width,
+                        args.data_manifest, args.width, args.loss, args.pos_weight,
                     )
                 )
         (out_root / f"seed_runs_s{seed}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")

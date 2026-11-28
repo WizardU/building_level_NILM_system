@@ -1,4 +1,4 @@
-# FYP-2026-042 — 建筑级 NILM 系统（小组交付仓）
+﻿# FYP-2026-042 — 建筑级 NILM 系统（小组交付仓）
 
 > Building-Level Non-Intrusive Load Monitoring (NILM) System based on Improved Seq2Point 1D-CNN
 > Advisor: Ricardo Hernany · Instructor: Prof. ZHAO Rui（趙銳）
@@ -25,7 +25,7 @@
 - PLAID：1793 条 CSV（2014: 1074 + 2017: 719），11 类；loader 见 `ml/preprocess/plaid.py`
   （事件中心 + 型号组留出，train/val/test = 487/96/136）。
 
-详细数字与复现命令：`MODEL_EVIDENCE.md`、`HANDOFF/EVIDENCE.md`、`HANDOFF/ENGINEERING_MOBILE.md`。
+详细数字与复现命令：`REPRODUCIBILITY_FINDING.md`、`docs/HANDOFF_2026-11-27_WRAPUP.md`、`BRANCHES.md`。
 
 ## 目录结构
 
@@ -39,11 +39,11 @@
 | `mobile/` | M5 Uni-app H5 客户端（英文 UI） | 余升斌 |
 | `openapi/` | 生成的 OpenAPI 契约 | 余升斌 |
 | `scripts/` | 演示、冒烟检查、OpenAPI 导出、数据下载 | 全组 |
-| `HANDOFF/` | 中期交接与证据说明（8-epoch、归属、复现） | 余升斌 |
+| `docs/` | 当前交付文档（报告、清单、协议、台账、组员接入） | 全组 |
 | `draft/`、`final/` | 过程稿与终稿 / 答辩材料 | 全组 |
 
 > 数据（`data/`）、模型权重（`ml/checkpoints/*.pt|*.onnx`）、虚拟环境与 `node_modules` 不入库；
-> 恢复方式见 `HANDOFF/EVIDENCE.md`，或使用组内便携包（含 attention ONNX + 处理后数据）。
+> 恢复方式见 `REPRODUCIBILITY_FINDING.md`，或使用组内便携包（含 attention ONNX + 处理后数据）。
 
 ## 快速开始
 
@@ -89,7 +89,7 @@ python scripts/smoke_api.py
 ## 后续计划
 
 中期后的任务（3 seeds + paired CI、事件后处理、REDD/PLAID/WHITED CNN、工程加固）见
-`NILM/NEXT_STEPS_PLAN.md`（本地 NILM 工作区；不在本仓重复维护）。
+`docs/PLAN_AND_RISKS.md`（计划与验收条；`NEXT_STEPS_PLAN` 已归档）。
 
 ## 隐私须知
 

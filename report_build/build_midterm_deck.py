@@ -186,7 +186,7 @@ def main() -> None:
             "datasets we have, while building aggregate-plus-label data is not public. It also keeps the "
             "claim testable: every building number is a sum of measured meters, and every meter has a "
             "reported coverage and residual.", BLUE, BLUE_LIGHT)
-    footer(slide, "Report \u00a72 Change 4, \u00a73.1  |  COMPARABILITY.md  |  BUILDING_LEVEL_NILM_PLAYBOOK.md")
+    footer(slide, "Report \u00a72 Change 4, \u00a73.1  |  COMPARABILITY.md  |  PLAN_AND_RISKS.md（§C 任务清单）")
 
     # ------------------------------------------------------------ 3 pipeline
     slide = new_slide(deck)
@@ -311,7 +311,7 @@ def main() -> None:
         ("REDD confirms the rule: sub-metering density varies from 70.9 % (b1) to 5.7 % (b5), so coverage "
          "must be reported per building.", 11.5, False, GREY),
     ])
-    footer(slide, "scripts/ukdale_channel_usage.py, redd_channel_usage.py  |  data/processed/*_channel_usage.json  |  docs/IMPROVEMENT_BACKLOG.md R1")
+    footer(slide, "scripts/ukdale_channel_usage.py, redd_channel_usage.py  |  data/processed/*_channel_usage.json  |  docs/PLAN_AND_RISKS.md（§B 改进目标） R1")
 
     # ---------------------------------------------- 6 selection sensitivity
     slide = new_slide(deck)
@@ -363,7 +363,7 @@ def main() -> None:
         ("Per-appliance leave-one-building-out: each appliance is tested on a building where it has \u22651 % ON "
          "activity; coverage is reported per building.", 12, False, GREY),
     ])
-    footer(slide, "data/processed/redd_building_usage.json  |  docs/IMPROVEMENT_BACKLOG.md W-C  |  ml/eval/evaluate.py calibration guard")
+    footer(slide, "data/processed/redd_building_usage.json  |  docs/PLAN_AND_RISKS.md（§B 改进目标） W-C  |  ml/eval/evaluate.py calibration guard")
 
     # --------------------------------------------------------- 8 Q&A boundary
     slide = new_slide(deck)
@@ -386,7 +386,7 @@ def main() -> None:
             "overall system accuracy \u2022 cross-building usable \u2022 single-meter whole-building decomposition \u2022 "
             "coverage already implemented. Each is either measured as insufficient or scheduled work.",
             RED, RED_LIGHT)
-    footer(slide, "Report \u00a72 Change 4, \u00a75.3, \u00a76.1  |  docs/IMPROVEMENT_BACKLOG.md  |  docs/SUBMISSION_CHECKLIST_1130.md")
+    footer(slide, "Report \u00a72 Change 4, \u00a75.3, \u00a76.1  |  docs/PLAN_AND_RISKS.md（§B 改进目标）  |  docs/CHECKLISTS.md（§一 提交清单）")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     deck.save(str(OUT))
