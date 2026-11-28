@@ -120,3 +120,14 @@ cd NILM\ml
 .venv\Scripts\python.exe ..\scripts\ukdale_channel_usage.py
 .venv\Scripts\python.exe ..\scripts\redd_channel_usage.py
 ```
+
+---
+
+## 六、状态更新（2026-11-29）
+
+R1–R5 尚未开始，但**测量与证据基础设施已加固**，后续实验可直接受益：
+
+- A4 校准门/可评估门已实现（REDD 类退化不会再产生"4 W 阈值"的假指标）；
+- C4 冻结清单 + C5 fail-closed 已实现；
+- C2 版本固定（lock 文件）与 `record_env.py` 已就绪；
+- 新测试：ML 83 passed / Backend 48 passed。

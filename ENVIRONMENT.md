@@ -267,3 +267,56 @@ Matplotlib's font cache also lives outside the workspace; set
 2. REDD (`redd.h5`) and PLAID raw CSVs are still missing; both have processed
    fallbacks in the package.
 3. The GitHub repo is behind this workspace — nothing here has been pushed.
+
+---
+
+## 9. Reproducibility lock (2026-11-29)
+
+Four hardening commits landed after the 2026-11-26 snapshot; they matter for the
+3070 hand-off because the midterm evidence must not drift.
+
+### 9.1 Exact versions
+
+| File | Content |
+|---|---|
+| `ml/requirements.lock.txt` | exact pins of numpy/pandas/h5py/hdf5plugin/soundfile/**torch 2.9.0+cu128**/onnx/onnxruntime/scikit-learn/tqdm/pyyaml/matplotlib |
+| `backend/requirements.lock.txt` | exact pins of fastapi/uvicorn/sqlalchemy/psycopg/pydantic/pydantic-settings/python-jose/passlib/bcrypt/onnxruntime/numpy/h5py/tqdm/httpx/pytest |
+
+Install with `pip install -r requirements.lock.txt`. On a machine without CUDA
+12.8, install torch from the matching index first and then the rest.
+
+`scripts/record_env.py --label <machine>` writes
+`docs/evidence/environment_<machine>.json` (python, platform, package versions,
+CUDA/GPU). `environment_5070.json` is committed; **the 3070 must run the same
+command and commit `environment_3070.json`** — the report's numbers come from
+that machine, so its torch/CUDA versions are evidence.
+
+### 9.2 Frozen midterm evidence
+
+`scripts/manage_frozen.py --write` records SHA-256 of the eight JSON files the
+report quotes (ablation, loss ablation, House 2, WHITED, PLAID, serving
+manifest, both dataset manifests) into `ml/checkpoints/frozen_manifest.json`;
+`--verify` fails if any of them changed. Re-runs must write
+`*_retrained_<date>.json` instead of overwriting. `pytest tests/test_frozen_manifest.py`
+enforces this in CI.
+
+### 9.3 Fail-closed inference and calibration guards
+
+| Guard | Behaviour |
+|---|---|
+| `ALLOW_HEURISTIC` (default **false**) | without a loadable ONNX model the service reports `backend=unavailable`, `/readyz` returns 503 and disaggregation returns 503 — it no longer fabricates appliance series |
+| calibration guard | `calibrate_threshold` refuses splits with < 1 % positives and never returns a threshold below 0.5 x the appliance threshold (the REDD washing-machine collapse to 4 W) |
+| evaluability gate | `evaluate_all` now returns `on_ratio` and `evaluable`; `seed_summary` excludes non-evaluable rows from the averages, like collapsed runs |
+
+### 9.4 Test counts after the hardening
+
+```powershell
+# ML environment
+ml\.venv\Scripts\python.exe -m pytest tests/test_postprocess.py tests/test_metrics.py `
+    tests/test_inference_engine.py tests/test_model_manifest.py tests/test_import_v2.py `
+    tests/test_calibration_guard.py tests/test_frozen_manifest.py -q     # 83 passed
+# Backend environment
+backend\.venv\Scripts\python.exe -m pytest tests/test_backend_units.py `
+    tests/test_api_contract.py tests/test_openapi_sync.py `
+    tests/test_inference_fail_closed.py tests/test_frozen_manifest.py -q # 48 passed
+```

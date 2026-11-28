@@ -36,6 +36,10 @@ _TMP_DIR = ROOT / ".pytest-tmp" / uuid.uuid4().hex[:12]
 os.environ["DATABASE_URL"] = f"sqlite:///{(_TMP_DIR / 'test.db').as_posix()}"
 os.environ["MODEL_DIR"] = str(_TMP_DIR / "no-models")
 os.environ["SEED_DEMO"] = "true"
+# The service fails closed without a model by default (C5: never fabricate
+# appliance series). The tests explicitly opt into the heuristic so the API
+# smoke tests can exercise the full stack without the 195 MB of ONNX weights.
+os.environ["ALLOW_HEURISTIC"] = "true"
 
 import pytest  # noqa: E402
 

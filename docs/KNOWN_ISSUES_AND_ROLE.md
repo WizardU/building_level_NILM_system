@@ -130,3 +130,23 @@
 | PLAID 波形 CNN | B4、B3 无关 |
 | v2 数据规模实验 | B5、A5 |
 | 跨户泛化 | A1/A2、House 2 负结果 |
+
+---
+
+## 第四部分：已解决（2026-11-29 本机加固）
+
+| # | 原问题 | 处理 | 验证 |
+|---|---|---|---|
+| **C4** | 冻结产物可能被覆盖 | `scripts/manage_frozen.py --write/--verify` + `ml/checkpoints/frozen_manifest.json`（8 个文件 SHA-256）+ CI 测试 | `--verify` → all 8 intact；`tests/test_frozen_manifest.py` 通过 |
+| **C5** | heuristic 编造分项 | `ALLOW_HEURISTIC` 默认 false；无模型时 `backend=unavailable`、`/readyz`/disaggregation 返回 503；heuristic 仅在显式 opt-in 时可用 | `tests/test_inference_fail_closed.py`（3 个用例）通过 |
+| **A4** | 阈值校准塌陷 | `calibrate_threshold`：阳性率 <1 % 不校准；阈值下限 0.5×默认值；`evaluate_all` 新增 `on_ratio`/`evaluable`，`seed_summary` 剔除不可评行 | `tests/test_calibration_guard.py`（6 个用例）通过 |
+| **C2** | 环境未固定 | `ml/requirements.lock.txt` + `backend/requirements.lock.txt` 精确版本；`scripts/record_env.py --label`；`docs/evidence/environment_5070.json` | 已生成；3070 待运行同命令 |
+
+**测试基线更新**：ML 环境 **83 passed**、Backend 环境 **48 passed**（含新增的 12 个用例）。
+
+### 对 C1 的新结论（权重保留）
+
+3070 的 `.pt` 仍在 → C1 从"重训 + 导出"降级为"**仅重导出 + 对账**"：
+`python -m export.export_onnx --all` 后跑 `scripts/check_onnx_vs_ablation.py`，
+期望每个电器 |onnx − ablation| < 0.2 W；若仍差 2 W 级，说明 3070 的导出权重与
+ablation 不是同一批，此时才需要重训。

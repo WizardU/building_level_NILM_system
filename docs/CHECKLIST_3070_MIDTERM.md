@@ -166,3 +166,26 @@ print("positive_ratios fixed")
 - ❌ 不要用单 seed 数字写结论
 - ❌ 不要把 v2 / REDD-LOBO / WHITED-v2 的数字与包内数字并列
 - ❌ 不要在未复现 §1 的情况下继续后续步骤
+
+---
+
+## §9 2026-11-29 更新（本机已完成的加固）
+
+在 3070 执行前，先拉最新分支并完成下面 4 步（约 10 分钟）：
+
+| # | 动作 | 命令/验收 |
+|---|---|---|
+| 9.1 | 安装固定版本 | `pip install -r ml/requirements.lock.txt`、`pip install -r backend/requirements.lock.txt` |
+| 9.2 | 记录 3070 环境 | `ml\.venv\Scripts\python.exe ..\scripts\record_env.py --label 3070` → 提交 `docs/evidence/environment_3070.json` |
+| 9.3 | 校验冻结证据 | `ml\.venv\Scripts\python.exe ..\scripts\manage_frozen.py --verify` → `all 8 frozen files intact` |
+| 9.4 | 跑新增测试 | `pytest tests/test_calibration_guard.py tests/test_frozen_manifest.py`（ML env）、`pytest tests/test_inference_fail_closed.py`（backend env） |
+
+### 对原清单的变化
+
+| 原项 | 变化 |
+|---|---|
+| §3.1 ONNX 重导出 | **权重保留，只需重导出**：`python -m export.export_onnx --all` → 然后 `check_onnx_vs_ablation.py` 对账（期望每个电器差 <0.2 W） |
+| §3.3 修 positive_ratios | 仍需要（`fix_positive_ratios.py --write`），注意这会让 `dataset_manifest.json` 改变 → 与冻结清单冲突时，先在 3070 重新生成冻结清单并说明原因 |
+| §6.1(C5) 容差确认 | **已由本机用 `b75abb4` 代码解决**：评估容差 ±10 采样点、阈值校准 ±50 采样点、τi 50/500/200/100/100 W（已写入报告 Appendix C），**跳过此项** |
+| 报告占位 | 从 6 减到 **4**：Change 4 Approval、Table 5.1 3-seed 脚注、§5.3 选点数字、Appendix A tag |
+| 新增 | 阈值/评估门已在代码中（A4）；若 3070 重跑 REDD，校准阈值不会再塌到 4 W |

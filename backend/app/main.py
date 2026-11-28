@@ -10,7 +10,7 @@ from app.config import settings
 from app.db import Base, SessionLocal, engine
 from app.routers import api_router
 from app.seed import seed_demo
-from app.services.inference import disagg_service
+from app.services.inference import InferenceUnavailable, disagg_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -56,6 +56,16 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+
+@app.exception_handler(InferenceUnavailable)
+async def inference_unavailable_handler(request: Request, exc: InferenceUnavailable):
+    """Fail closed: no fabricated appliance series without a loaded model."""
+    logger.error("inference unavailable on %s %s: %s", request.method, request.url.path, exc)
+    return JSONResponse(
+        status_code=503,
+        content={"code": 503, "message": str(exc), "data": None},
+    )
 
 
 @app.exception_handler(Exception)

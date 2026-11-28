@@ -1,0 +1,19 @@
+# Exact versions recorded 2026-11-29 on the RTX 5070 workstation.
+# Install: pip install -r requirements.lock.txt
+
+fastapi==0.165.0
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+psycopg==3.3.9
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-jose==3.5.0
+passlib==1.9.5
+bcrypt==4.0.1
+# pyjwt: not installed
+onnxruntime==1.32.0
+numpy==2.5.5
+# h5py: not installed
+# tqdm: not installed
+httpx==0.28.1
+pytest==9.2.0

@@ -63,3 +63,27 @@ The ML job installs `onnx`/`onnxruntime`, so it runs the post-processing,
 metric, ONNX-serving, **manifest-routing** and **v2-importer** tests for real.
 `test_v2_eval_path.py` needs `torch` and is therefore local-only (it skips
 cleanly under CI).
+
+---
+
+## 2026-11-29 新增（加固测试）
+
+| 测试 | 覆盖 | 环境 |
+|---|---|---|
+| `tests/test_frozen_manifest.py` | 冻结证据 SHA-256 未被覆盖（C4） | 任一环境 |
+| `tests/test_calibration_guard.py` | 阈值校准门 + `evaluable` 门（A4） | ML 环境 |
+| `tests/test_inference_fail_closed.py` | 无模型时服务 fail-closed、heuristic 需显式 opt-in（C5） | Backend 环境 |
+
+当前基线：ML 环境 **83 passed**；Backend 环境 **48 passed**。
+
+常用命令：
+
+```powershell
+# ML
+ml\.venv\Scripts\python.exe -m pytest tests/test_postprocess.py tests/test_metrics.py `
+    tests/test_inference_engine.py tests/test_model_manifest.py tests/test_import_v2.py `
+    tests/test_calibration_guard.py tests/test_frozen_manifest.py -q
+# Backend
+backend\.venv\Scripts\python.exe -m pytest tests/test_backend_units.py tests/test_api_contract.py `
+    tests/test_openapi_sync.py tests/test_inference_fail_closed.py tests/test_frozen_manifest.py -q
+```

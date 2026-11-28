@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     max_page_size: int = 500
     max_range_days: int = 31
     model_preferred: str = "attention"
+    # Fail closed by default: without a loadable ONNX model the service reports
+    # "unavailable" instead of fabricating appliance series from a power-band
+    # heuristic. Enable only for ad-hoc demos (`NILM_ALLOW_HEURISTIC=1`), never
+    # for screenshots, reports or the midterm evidence.
+    allow_heuristic: bool = False
     display_timezone: str = "Asia/Shanghai"
 
 

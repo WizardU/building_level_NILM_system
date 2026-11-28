@@ -83,4 +83,11 @@ def evaluate_all(
     }
     out.update({f"state_{k}": v for k, v in classification_scores(y_true, y_pred, on_threshold).items()})
     out.update({f"event_{k}": v for k, v in event_scores(y_true, y_pred, on_threshold, event_tol).items()})
+    # Evaluability gate: a split where the appliance barely draws power cannot
+    # support State/Event F1 (a near-zero predictor scores a low MAE while the
+    # event F1 is 0). Flag it so summaries can exclude the row instead of
+    # reporting a meaningless "good" MAE.
+    on_ratio = float(np.mean(np.asarray(y_true) >= on_threshold)) if len(y_true) else 0.0
+    out["on_ratio"] = on_ratio
+    out["evaluable"] = bool(on_ratio >= 0.01)
     return out

@@ -1,0 +1,28 @@
+{
+  "label": "5070",
+  "python": "3.12.14",
+  "executable": "D:\\desktop\\CS\\NILM_Portable_2026-11-25\\NILM\\ml\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "packages": {
+    "torch": "2.9.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "h5py": "3.16.0",
+    "hdf5plugin": "7.1.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "fastapi": "not-installed",
+    "uvicorn": "not-installed",
+    "sqlalchemy": "not-installed"
+  },
+  "gpu": {
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 5070",
+    "capability": "12.0"
+  }
+}

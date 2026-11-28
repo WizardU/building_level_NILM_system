@@ -83,6 +83,13 @@ def main() -> None:
         for row in collapsed:
             print(f"  s{row['seed']} {row['appliance']} {row['model']} "
                   f"(pred std {row.get('pred_std')} W, peak {row.get('pred_peak')} W)")
+    non_evaluable = [r for r in rows if r.get("evaluable") is False]
+    rows = [r for r in rows if r.get("evaluable") is not False]
+    if non_evaluable:
+        print(f"excluding {len(non_evaluable)} non-evaluable run(s) from the averages:")
+        for row in non_evaluable:
+            print(f"  s{row['seed']} {row['appliance']} {row['model']} "
+                  f"(ON ratio {row.get('on_ratio')})")
     for appliance in APPLIANCES:
         for model in models:
             subset = [r for r in rows if r["appliance"] == appliance and r["model"] == model]

@@ -146,3 +146,14 @@ cd NILM\ml
 |---|---|---|
 | v1.0 | 2026-11-27 | 首版：3 模型 × 2 损失 × 3 seeds，选点规则改为「val MAE + 0.95×F1 下限」 |
 | v1.1 | 2026-11-27 | 增加 8/16 epoch 双轨：8 保可比、16 保收敛；补充"固定 8 epoch 低估 baseline"的实测证据（§3.1） |
+
+### 7.1 新增质量门（2026-11-29）
+
+| 门 | 判定 | 处理 |
+|---|---|---|
+| 校准门 | 验证集阳性率 < 1 % 时不做阈值校准；校准结果不得低于 0.5×τi | 直接使用 τi，并在结果中记录 |
+| 可评估门 | `on_ratio = mean(y_true ≥ τi) < 1 %` | 该 (电器, split) 标记 `evaluable=false`，汇总时剔除 |
+| 冻结门 | 报告引用的 8 个 JSON 的 SHA-256 与 `ml/checkpoints/frozen_manifest.json` 一致 | 不一致则停止引用旧数字 |
+
+对应实现：`ml/eval/evaluate.py::calibrate_threshold`、`ml/train/metrics.py::evaluate_all`、
+`ml/eval/seed_summary.py`、`scripts/manage_frozen.py`。

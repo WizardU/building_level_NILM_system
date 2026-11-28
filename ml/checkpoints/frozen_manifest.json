@@ -1,0 +1,46 @@
+{
+  "frozen_from_commit": "b75abb4",
+  "policy": "Frozen: never overwrite. A re-run writes <name>_retrained_<date>.json; binary artifacts (ONNX/.pt) are never overwritten either and are re-exported into serving/ with an updated manifest.",
+  "files": {
+    "ml/checkpoints/ablation_metrics.json": {
+      "sha256": "d60780dd0fe242203f9217ead580926d3fb658c3e50cb626e6b4cb106bd0fd96",
+      "size": 14653,
+      "role": "report Tables 5.1/5.3 (3 models x 2 losses x 5 appliances)"
+    },
+    "ml/checkpoints/loss_ablation.json": {
+      "sha256": "991b9c12d2e8c524952f369c1e06cbafe8b949c2560d5e7e0fd177e900fe2159",
+      "size": 4394,
+      "role": "report Table 5.3 weighted-Huber rows"
+    },
+    "ml/checkpoints/cross_house_house2.json": {
+      "sha256": "4d92d2ec7eac1d7c4d921ac73d9e59afdf6831effee1ef5d0d4f935901173287",
+      "size": 5623,
+      "role": "report Table 5.3 House 2 cross-house columns"
+    },
+    "ml/checkpoints/whited_metrics.json": {
+      "sha256": "45d2aa9cd79e259f8eabc7402e819ad68776e4c96b9c7185e3856964dd7dc89c",
+      "size": 5721,
+      "role": "report WHITED 44.1 % top-1 / 71.8 % top-3"
+    },
+    "ml/checkpoints/plaid_metrics.json": {
+      "sha256": "a57ccbafbb20c204e7a8eca36f2be1596b7576ff60ea8475128fb0e31383bff9",
+      "size": 1864,
+      "role": "report PLAID 61.0 % top-1 / 85.3 % top-3"
+    },
+    "ml/checkpoints/model_manifest.json": {
+      "sha256": "63b52e312a30c9e8c4a4bf9e419d9bef53060869fd5029c5eb825efabe3ec577",
+      "size": 12656,
+      "role": "serving manifest referenced by /readyz"
+    },
+    "data/processed/dataset_manifest.json": {
+      "sha256": "7caf2ae795ec32eff72a5e6dcd7980491d242eb9671ea67d6eab112b0f16bb44",
+      "size": 3777,
+      "role": "UK-DALE split, stats and window counts"
+    },
+    "data/processed/redd_dataset_manifest.json": {
+      "sha256": "07790460c78f164001e42899198240cd7ebf7173f022f21145e6e3b3d170f61c",
+      "size": 6374,
+      "role": "REDD cross-building split"
+    }
+  }
+}

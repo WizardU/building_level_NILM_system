@@ -1,4 +1,4 @@
-"""Load ONNX models and run disaggregation; heuristic fallback if no models."""
+"""Load ONNX models and run disaggregation (fails closed without a model)."""
 
 from __future__ import annotations
 
@@ -33,6 +33,10 @@ APPLIANCE_LABELS = {
 EPOCH = datetime(1970, 1, 1)
 
 
+class InferenceUnavailable(RuntimeError):
+    """No ONNX model is loadable and the heuristic fallback is disabled."""
+
+
 def _seconds(times: list[datetime]) -> np.ndarray:
     return np.array([(t - EPOCH).total_seconds() for t in times], dtype="float64")
 
@@ -50,17 +54,20 @@ def integrate_kwh(power_w: np.ndarray, times: list[datetime]) -> float:
 class DisaggregationService:
     def __init__(self) -> None:
         self.engine = None
-        self.backend = "heuristic"
-        self.version = "heuristic"
+        self.backend = "unavailable"
+        self.version = "unavailable"
         self._try_load()
 
     def _try_load(self) -> None:
         self.engine = None
-        self.backend = "heuristic"
-        self.version = "heuristic"
+        # Fail closed: without a loadable ONNX model the service reports
+        # "unavailable" (HTTP 503 for disaggregation, /readyz degraded) instead
+        # of fabricating appliance series. The power-band heuristic exists only
+        # for ad-hoc demos and requires an explicit opt-in.
+        self.backend = "heuristic" if settings.allow_heuristic else "unavailable"
+        self.version = self.backend
 
-        # ONNX models from the main pipeline. If they cannot be loaded we keep
-        # the explicit heuristic fallback so /readyz never lies about it.
+        # ONNX models from the main pipeline.
         model_dir = Path(settings.model_dir)
         if model_dir.exists():
             try:
@@ -74,6 +81,12 @@ class DisaggregationService:
                     return
             except Exception as exc:  # noqa: BLE001 - fall back, but never hide it
                 logger.warning("ONNX engine unavailable: %s", exc)
+        logger.warning(
+            "no ONNX model loaded from %s (backend=%s, allow_heuristic=%s)",
+            model_dir,
+            self.backend,
+            settings.allow_heuristic,
+        )
 
     def reload(self) -> None:
         self._try_load()
@@ -104,6 +117,7 @@ class DisaggregationService:
             "dataset": first_meta.get("dataset", ""),
             "model_name": first_meta.get("model_name", ""),
             "manifest": bool(getattr(engine, "manifest", None)) if engine else False,
+            "allow_heuristic": settings.allow_heuristic,
             "models": models,
         }
 
@@ -166,9 +180,14 @@ class DisaggregationService:
         if self.engine and self.engine.appliances:
             series_map = self.engine.disaggregate_series(agg, stride=max(stride, 1))
             confidence = 0.9
-        else:
+        elif settings.allow_heuristic:
             series_map = self._heuristic(agg)
             confidence = 0.5
+        else:
+            raise InferenceUnavailable(
+                "no ONNX model is loadable; disaggregation is disabled "
+                "(set NILM_ALLOW_HEURISTIC=1 only for ad-hoc demos)"
+            )
         inference_ms = round((time.perf_counter() - inference_started) * 1000.0, 2)
 
         total_energy = integrate_kwh(agg, times)
@@ -249,7 +268,12 @@ class DisaggregationService:
         return result
 
     def _heuristic(self, agg: np.ndarray) -> dict[str, np.ndarray]:
-        """Simple power-band heuristic when ONNX models are missing."""
+        """Power-band heuristic for ad-hoc demos only.
+
+        These series are fabricated from the aggregate power bands; they must
+        never be presented as disaggregation results. The service only calls
+        this method when ``settings.allow_heuristic`` is explicitly enabled.
+        """
         fridge = np.where(agg > 100, 120.0, 0.0).astype(np.float32)
         kettle = np.where(agg > 1600, 1800.0, 0.0).astype(np.float32)
         dishwasher = np.where((agg > 800) & (agg < 1600), 900.0, 0.0).astype(np.float32)
