@@ -1,0 +1,791 @@
+{
+  "runs_file": "D:\\desktop\\CS\\NILM_Portable_2026-11-25\\NILM\\ml\\checkpoints\\seeds\\seed_runs.json",
+  "seeds": [
+    7,
+    17,
+    42
+  ],
+  "models": [
+    "attention",
+    "baseline"
+  ],
+  "block": 30,
+  "n_boot": 500,
+  "per_appliance_model": {
+    "fridge/attention": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 19.5495,
+        "sd": 1.1339,
+        "values": [
+          20.8581,
+          18.8576,
+          18.9327
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8763,
+        "sd": 0.01,
+        "values": [
+          0.8844,
+          0.8651,
+          0.8795
+        ]
+      },
+      "state_f1": {
+        "mean": 0.8624,
+        "sd": 0.0176,
+        "values": [
+          0.8713,
+          0.8421,
+          0.8737
+        ]
+      },
+      "sae": {
+        "mean": 0.0676,
+        "sd": 0.0163,
+        "values": [
+          0.0864,
+          0.0577,
+          0.0588
+        ]
+      },
+      "on_threshold": [
+        25.0,
+        56.51,
+        25.0
+      ],
+      "selected_epoch": [
+        4,
+        6,
+        8
+      ]
+    },
+    "fridge/baseline": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 18.3087,
+        "sd": 0.4523,
+        "values": [
+          17.8828,
+          18.2599,
+          18.7834
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8831,
+        "sd": 0.006,
+        "values": [
+          0.8774,
+          0.8825,
+          0.8893
+        ]
+      },
+      "state_f1": {
+        "mean": 0.874,
+        "sd": 0.0053,
+        "values": [
+          0.8704,
+          0.8714,
+          0.8801
+        ]
+      },
+      "sae": {
+        "mean": 0.0285,
+        "sd": 0.0092,
+        "values": [
+          0.0179,
+          0.0334,
+          0.0342
+        ]
+      },
+      "on_threshold": [
+        25.0,
+        25.0,
+        25.0
+      ],
+      "selected_epoch": [
+        8,
+        8,
+        6
+      ]
+    },
+    "kettle/attention": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 5.9256,
+        "sd": 0.5929,
+        "values": [
+          6.4458,
+          5.2801,
+          6.0509
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8579,
+        "sd": 0.0385,
+        "values": [
+          0.8155,
+          0.8673,
+          0.8908
+        ]
+      },
+      "state_f1": {
+        "mean": 0.8339,
+        "sd": 0.0306,
+        "values": [
+          0.8,
+          0.8421,
+          0.8595
+        ]
+      },
+      "sae": {
+        "mean": 0.193,
+        "sd": 0.1653,
+        "values": [
+          0.3812,
+          0.0714,
+          0.1263
+        ]
+      },
+      "on_threshold": [
+        564.92,
+        859.08,
+        500.0
+      ],
+      "selected_epoch": [
+        8,
+        8,
+        8
+      ]
+    },
+    "kettle/baseline": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 6.7585,
+        "sd": 0.0558,
+        "values": [
+          6.7028,
+          6.7583,
+          6.8144
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8764,
+        "sd": 0.0338,
+        "values": [
+          0.8595,
+          0.9153,
+          0.8545
+        ]
+      },
+      "state_f1": {
+        "mean": 0.856,
+        "sd": 0.0238,
+        "values": [
+          0.8455,
+          0.8833,
+          0.8393
+        ]
+      },
+      "sae": {
+        "mean": 0.2607,
+        "sd": 0.071,
+        "values": [
+          0.1924,
+          0.2555,
+          0.3341
+        ]
+      },
+      "on_threshold": [
+        500.0,
+        500.0,
+        500.0
+      ],
+      "selected_epoch": [
+        8,
+        7,
+        8
+      ]
+    },
+    "microwave/attention": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 6.2117,
+        "sd": 0.6696,
+        "values": [
+          6.0954,
+          6.9318,
+          5.6078
+        ]
+      },
+      "event_f1": {
+        "mean": 0.489,
+        "sd": 0.0496,
+        "values": [
+          0.4528,
+          0.5455,
+          0.4688
+        ]
+      },
+      "state_f1": {
+        "mean": 0.3826,
+        "sd": 0.0704,
+        "values": [
+          0.3333,
+          0.4632,
+          0.3514
+        ]
+      },
+      "sae": {
+        "mean": 0.1941,
+        "sd": 0.0817,
+        "values": [
+          0.1888,
+          0.1151,
+          0.2783
+        ]
+      },
+      "on_threshold": [
+        314.05,
+        200.0,
+        200.0
+      ],
+      "selected_epoch": [
+        8,
+        6,
+        8
+      ]
+    },
+    "microwave/baseline": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 7.3344,
+        "sd": 0.4922,
+        "values": [
+          6.9656,
+          7.8933,
+          7.1442
+        ]
+      },
+      "event_f1": {
+        "mean": 0.4502,
+        "sd": 0.0677,
+        "values": [
+          0.5128,
+          0.3784,
+          0.4595
+        ]
+      },
+      "state_f1": {
+        "mean": 0.3993,
+        "sd": 0.0747,
+        "values": [
+          0.4632,
+          0.3171,
+          0.4176
+        ]
+      },
+      "sae": {
+        "mean": 0.0856,
+        "sd": 0.0461,
+        "values": [
+          0.0609,
+          0.0571,
+          0.1388
+        ]
+      },
+      "on_threshold": [
+        200.0,
+        200.0,
+        200.0
+      ],
+      "selected_epoch": [
+        7,
+        7,
+        7
+      ]
+    },
+    "dishwasher/attention": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 7.087,
+        "sd": 1.2607,
+        "values": [
+          6.4848,
+          6.2403,
+          8.5359
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9281,
+        "sd": 0.0511,
+        "values": [
+          0.9412,
+          0.9714,
+          0.8718
+        ]
+      },
+      "state_f1": {
+        "mean": 0.9055,
+        "sd": 0.0627,
+        "values": [
+          0.9365,
+          0.9466,
+          0.8333
+        ]
+      },
+      "sae": {
+        "mean": 0.2455,
+        "sd": 0.1613,
+        "values": [
+          0.2566,
+          0.079,
+          0.401
+        ]
+      },
+      "on_threshold": [
+        882.03,
+        1134.96,
+        200.0
+      ],
+      "selected_epoch": [
+        5,
+        5,
+        3
+      ]
+    },
+    "dishwasher/baseline": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 6.6713,
+        "sd": 0.1271,
+        "values": [
+          6.5955,
+          6.6003,
+          6.818
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8431,
+        "sd": 0.0952,
+        "values": [
+          0.7556,
+          0.9444,
+          0.8293
+        ]
+      },
+      "state_f1": {
+        "mean": 0.8943,
+        "sd": 0.0138,
+        "values": [
+          0.8784,
+          0.9016,
+          0.9028
+        ]
+      },
+      "sae": {
+        "mean": 0.0777,
+        "sd": 0.0533,
+        "values": [
+          0.1235,
+          0.0192,
+          0.0905
+        ]
+      },
+      "on_threshold": [
+        200.0,
+        1849.32,
+        405.46
+      ],
+      "selected_epoch": [
+        7,
+        7,
+        8
+      ]
+    },
+    "washing_machine/attention": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 9.3763,
+        "sd": 0.3261,
+        "values": [
+          9.0019,
+          9.5976,
+          9.5295
+        ]
+      },
+      "event_f1": {
+        "mean": 0.9076,
+        "sd": 0.0591,
+        "values": [
+          0.8393,
+          0.9434,
+          0.94
+        ]
+      },
+      "state_f1": {
+        "mean": 0.9407,
+        "sd": 0.036,
+        "values": [
+          0.8993,
+          0.9638,
+          0.9591
+        ]
+      },
+      "sae": {
+        "mean": 0.093,
+        "sd": 0.0381,
+        "values": [
+          0.0541,
+          0.1302,
+          0.0946
+        ]
+      },
+      "on_threshold": [
+        483.01,
+        665.03,
+        918.35
+      ],
+      "selected_epoch": [
+        8,
+        8,
+        5
+      ]
+    },
+    "washing_machine/baseline": {
+      "n_seeds": 3,
+      "seeds": [
+        7,
+        17,
+        42
+      ],
+      "mae": {
+        "mean": 10.699,
+        "sd": 1.0244,
+        "values": [
+          11.7766,
+          10.5826,
+          9.7377
+        ]
+      },
+      "event_f1": {
+        "mean": 0.8615,
+        "sd": 0.0154,
+        "values": [
+          0.8679,
+          0.844,
+          0.8727
+        ]
+      },
+      "state_f1": {
+        "mean": 0.9117,
+        "sd": 0.0141,
+        "values": [
+          0.9147,
+          0.8963,
+          0.9241
+        ]
+      },
+      "sae": {
+        "mean": 0.0558,
+        "sd": 0.0289,
+        "values": [
+          0.0749,
+          0.07,
+          0.0225
+        ]
+      },
+      "on_threshold": [
+        500.0,
+        500.0,
+        500.0
+      ],
+      "selected_epoch": [
+        7,
+        7,
+        7
+      ]
+    }
+  },
+  "per_appliance_delta": {
+    "fridge": {
+      "per_seed": {
+        "7": {
+          "delta_mae": 2.9753,
+          "delta_event_f1": 0.007,
+          "delta_mae_ci95": {
+            "mean": 2.9527718299410544,
+            "low": 2.5040929788401525,
+            "high": 3.374671703475175,
+            "n_blocks": 433
+          },
+          "baseline_mae": 17.8828,
+          "attention_mae": 20.8581
+        },
+        "17": {
+          "delta_mae": 0.5977,
+          "delta_event_f1": -0.0174,
+          "delta_mae_ci95": {
+            "mean": 0.5942799652399147,
+            "low": 0.37547757794436815,
+            "high": 0.831762231936171,
+            "n_blocks": 433
+          },
+          "baseline_mae": 18.2599,
+          "attention_mae": 18.8576
+        },
+        "42": {
+          "delta_mae": 0.1493,
+          "delta_event_f1": -0.0098,
+          "delta_mae_ci95": {
+            "mean": 0.15374003103636516,
+            "low": -0.11890739954830183,
+            "high": 0.4567539139616177,
+            "n_blocks": 433
+          },
+          "baseline_mae": 18.7834,
+          "attention_mae": 18.9327
+        }
+      },
+      "delta_mae_mean": 1.2408,
+      "delta_mae_sd": 1.5188,
+      "delta_event_f1_mean": -0.0067,
+      "reduction_pct_mean": -6.78
+    },
+    "kettle": {
+      "per_seed": {
+        "7": {
+          "delta_mae": -0.257,
+          "delta_event_f1": -0.044,
+          "delta_mae_ci95": {
+            "mean": -0.25963679027226994,
+            "low": -1.032453272859347,
+            "high": 0.5206901462101953,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.7028,
+          "attention_mae": 6.4458
+        },
+        "17": {
+          "delta_mae": -1.4782,
+          "delta_event_f1": -0.048,
+          "delta_mae_ci95": {
+            "mean": -1.4811263107289527,
+            "low": -2.221217293297905,
+            "high": -0.6820597695331563,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.7583,
+          "attention_mae": 5.2801
+        },
+        "42": {
+          "delta_mae": -0.7635,
+          "delta_event_f1": 0.0363,
+          "delta_mae_ci95": {
+            "mean": -0.7461268014494504,
+            "low": -1.3962171414395868,
+            "high": -0.14072537927649625,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.8144,
+          "attention_mae": 6.0509
+        }
+      },
+      "delta_mae_mean": -0.8329,
+      "delta_mae_sd": 0.6136,
+      "delta_event_f1_mean": -0.0186,
+      "reduction_pct_mean": 12.32
+    },
+    "microwave": {
+      "per_seed": {
+        "7": {
+          "delta_mae": -0.8702,
+          "delta_event_f1": -0.06,
+          "delta_mae_ci95": {
+            "mean": -0.8783153886585808,
+            "low": -1.2640848707859105,
+            "high": -0.47526338557723546,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.9656,
+          "attention_mae": 6.0954
+        },
+        "17": {
+          "delta_mae": -0.9615,
+          "delta_event_f1": 0.1671,
+          "delta_mae_ci95": {
+            "mean": -0.9622317740848562,
+            "low": -1.5521149104131555,
+            "high": -0.441187578514046,
+            "n_blocks": 433
+          },
+          "baseline_mae": 7.8933,
+          "attention_mae": 6.9318
+        },
+        "42": {
+          "delta_mae": -1.5364,
+          "delta_event_f1": 0.0093,
+          "delta_mae_ci95": {
+            "mean": -1.5319536569176497,
+            "low": -2.0073829639715077,
+            "high": -1.1187244161093939,
+            "n_blocks": 433
+          },
+          "baseline_mae": 7.1442,
+          "attention_mae": 5.6078
+        }
+      },
+      "delta_mae_mean": -1.1227,
+      "delta_mae_sd": 0.3612,
+      "delta_event_f1_mean": 0.0388,
+      "reduction_pct_mean": 15.31
+    },
+    "dishwasher": {
+      "per_seed": {
+        "7": {
+          "delta_mae": -0.1107,
+          "delta_event_f1": 0.1856,
+          "delta_mae_ci95": {
+            "mean": -0.10094525854816981,
+            "low": -0.7511260875616745,
+            "high": 0.6192482300828845,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.5955,
+          "attention_mae": 6.4848
+        },
+        "17": {
+          "delta_mae": -0.36,
+          "delta_event_f1": 0.027,
+          "delta_mae_ci95": {
+            "mean": -0.3476852605925421,
+            "low": -1.1887599870275773,
+            "high": 0.4319338138696317,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.6003,
+          "attention_mae": 6.2403
+        },
+        "42": {
+          "delta_mae": 1.7179,
+          "delta_event_f1": 0.0425,
+          "delta_mae_ci95": {
+            "mean": 1.813419353856299,
+            "low": 0.16819697212310314,
+            "high": 3.6640196678508143,
+            "n_blocks": 433
+          },
+          "baseline_mae": 6.818,
+          "attention_mae": 8.5359
+        }
+      },
+      "delta_mae_mean": 0.4157,
+      "delta_mae_sd": 1.1346,
+      "delta_event_f1_mean": 0.085,
+      "reduction_pct_mean": -6.23
+    },
+    "washing_machine": {
+      "per_seed": {
+        "7": {
+          "delta_mae": -2.7747,
+          "delta_event_f1": -0.0286,
+          "delta_mae_ci95": {
+            "mean": -2.784855664234,
+            "low": -3.4048259941039407,
+            "high": -2.2307843371443425,
+            "n_blocks": 433
+          },
+          "baseline_mae": 11.7766,
+          "attention_mae": 9.0019
+        },
+        "17": {
+          "delta_mae": -0.985,
+          "delta_event_f1": 0.0994,
+          "delta_mae_ci95": {
+            "mean": -0.9990231345105484,
+            "low": -1.667504664216251,
+            "high": -0.25917361569643327,
+            "n_blocks": 433
+          },
+          "baseline_mae": 10.5826,
+          "attention_mae": 9.5976
+        },
+        "42": {
+          "delta_mae": -0.2082,
+          "delta_event_f1": 0.0673,
+          "delta_mae_ci95": {
+            "mean": -0.1910022043094533,
+            "low": -0.7724782698369193,
+            "high": 0.44119482876246846,
+            "n_blocks": 433
+          },
+          "baseline_mae": 9.7377,
+          "attention_mae": 9.5295
+        }
+      },
+      "delta_mae_mean": -1.3226,
+      "delta_mae_sd": 1.3161,
+      "delta_event_f1_mean": 0.046,
+      "reduction_pct_mean": 12.36
+    }
+  },
+  "macro": {
+    "appliances": [
+      "dishwasher",
+      "fridge",
+      "kettle",
+      "microwave",
+      "washing_machine"
+    ],
+    "mae_reduction_pct_mean": 5.4,
+    "mae_reduction_pct_sd": 10.93,
+    "delta_mae_mean": -0.3243,
+    "delta_event_f1_mean": 0.0289
+  }
+}

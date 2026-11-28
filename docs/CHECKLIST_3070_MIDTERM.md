@@ -1,0 +1,168 @@
+# 3070 环境执行清单（期中报告收尾）
+
+> 目标：让期中报告里**每一个数字**都能在 3070 上重新生成、且与冻结证据（`b75abb4`）自洽。
+> 原则：只补证据、不重造结论；不覆盖 `b75abb4` 的冻结产物；单 seed 结果不得作为结论。
+> 预计：核心（§0–§3、§5–§6）约 **5.5 小时**；含平台级（§4）约 **8 小时**。
+
+---
+
+## §0 准备（约 30 min）
+
+| # | 任务 | 命令 / 操作 | 验收 |
+|---|---|---|---|
+| 0.1 | 取代码 | 用 `NILM_course_ml-evidence_2026-11-27.bundle`（4.25 MB）克隆分支 `integration/ml-evidence-2026-11-27`；或 `git fetch` 后切分支 | `git log -1` 显示 `65d81c1` 或更新 |
+| 0.2 | 记录环境 | 新建 `ENVIRONMENT_3070.md`：python / torch / cuda / numpy / pandas / h5py / onnxruntime 版本 | 文件入库 |
+| 0.3 | 盘点资产 | 确认存在：`data/processed/`（3.0 GB，含 5 电器 h5 + manifest）、`ml/checkpoints/*.pt`（若有）、10 个 ONNX、`ablation_metrics.json`、`cross_house_house2.json`、`whited_features.npz`、`training_runs*.json` | 清单写入 `ENVIRONMENT_3070.md` |
+| 0.4 | 数据同源校验 | 对比 `dataset_manifest.json` 的 `stats`（agg_mean 应 381.1917、fridge y_mean 39.082…） | 与冻结 metadata 逐位一致 |
+
+---
+
+## §1 环境校准（约 30 min，必须）
+
+| # | 任务 | 命令 | 期望值 |
+|---|---|---|---|
+| 1.1 | baseline 复现 | `cd NILM\ml` → `.venv\Scripts\python.exe -m train.train_one --appliance fridge --model baseline --epochs 8 --seed 42` | fridge test MAE **22.610 W**（±0.1） |
+| 1.2 | attention 复现 | `... -m train.train_one --appliance fridge --model attention --epochs 8 --seed 42` | fridge test MAE **22.697 W**（±0.15） |
+
+**判定**：偏差 ≤ 0.5% → 环境可用，继续；> 0.5% → 先查 torch/cuDNN 版本并与本机记录比对，**不要继续后面的步骤**。
+
+---
+
+## §2 报告数字再生（约 2 h，必须）
+
+| # | 任务 | 命令 | 期望值 |
+|---|---|---|---|
+| 2.1 | 6 配置消融（MSE） | `python -m train.train_seeds --seeds 42 --models baseline dilated attention --loss mse --epochs 8 --select-on f1 --out ..\ml\checkpoints\regen_mse` | 15 runs |
+| 2.2 | 6 配置消融（Huber） | 同上，`--loss weighted_huber --out ..\ml\checkpoints\regen_huber` | 15 runs |
+| 2.3 | 汇总 | `python -m eval.seed_summary --runs ..\ml\checkpoints\regen_mse\seed_runs.json --out ..\ml\checkpoints\regen_mse_summary.json` | 生成 mean±SD |
+| 2.4 | 与冻结值对比 | 用 `ablation_metrics.json` 逐行对比 | 见下表 |
+| 2.5 | House 2 跨户 | `python -m eval.cross_house --house 2` | baseline 15.06 / attention 13.97 W |
+| 2.6 | WHITED RF | `python -m preprocess.whited`（若特征已在则跳过） | top-1 44.1% / top-3 71.8% / macro-F1 27.0% |
+
+### 期望值对照（冻结证据，供 diff）
+
+| 配置 | 宏 MAE | 宏 Event F1 | 宏 State F1 |
+|---|---:|---:|---:|
+| attention / MSE | **10.45** | **0.7965** | 0.7616 |
+| baseline / MSE | **12.45** | 0.7889 | 0.7903 |
+| dilated / MSE | 12.99 | 0.7857 | 0.7327 |
+| attention / Huber | 11.42 | 0.7791 | 0.7614 |
+| baseline / Huber | 13.60 | 0.7511 | 0.7429 |
+| dilated / Huber | 13.93 | 0.7468 | 0.7148 |
+
+> 注：`--select-on f1` 复现旧口径；`--select-on mae` 是 v1.1 新协议，**不要**用它来对账旧表。
+
+---
+
+## §3 修证据链（约 1.5 h，必须）
+
+| # | 任务 | 操作 | 验收 |
+|---|---|---|---|
+| 3.1 | 重导出 ONNX（10 个：5 baseline + 5 attention） | `python -m export.export_onnx --all` | 每个 `.onnx` 有同名 `.json`（stats/threshold/params） |
+| 3.2 | **ONNX 与 ablation 对账**（关键） | 见下方脚本：用导出的 ONNX 在 test 上算 MAE，与 `ablation_metrics.json` 对应行比较 | 每个电器差值 < 0.2 W；否则记录差异表 |
+| 3.3 | 修 manifest 的 `positive_ratios` | 见下方脚本（在原始 W 上比阈值） | kettle ≈0.006、microwave ≈0.004、dishwasher ≈0.023 |
+| 3.4 | 打 tag | `git tag midterm-2026-11-30-evidence && git push --tags` | 远端可见 |
+
+**3.2 对账脚本（保存为 `scripts/check_onnx_vs_ablation.py`）**
+
+```python
+import json, numpy as np, h5py, onnxruntime as ort
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+CK, PROC = ROOT/"ml"/"checkpoints", ROOT/"data"/"processed"
+man = json.loads((PROC/"dataset_manifest.json").read_text(encoding="utf-8"))
+abl = {(r["appliance"], r["model"], r["loss"]): r for r in json.loads((CK/"ablation_metrics.json").read_text(encoding="utf-8"))}
+for a in ["fridge","kettle","microwave","dishwasher","washing_machine"]:
+    for m in ["attention","baseline"]:
+        p = CK/f"{a}_{m}.onnx"
+        if not p.exists(): continue
+        st = man["stats"][a]
+        with h5py.File(ROOT/man["files"][a]["test"],"r") as h:
+            x = h["x"][:].astype(np.float32); y = h["y"][:].astype(np.float32)
+        s = ort.InferenceSession(str(p), providers=["CPUExecutionProvider"])
+        pred = np.concatenate([s.run(None,{"aggregate":x[i:i+512]})[0].reshape(-1) for i in range(0,len(x),512)])
+        mae = float(np.mean(np.abs(y*st["y_std"]+st["y_mean"] - (pred*st["y_std"]+st["y_mean"]))))
+        ref = abl.get((a,m,"mse"),{}).get("mae")
+        print(f"{a:16}{m:10} onnx={mae:7.2f}  ablation={ref}  diff={mae-ref:+.2f}")
+```
+
+**3.3 修复脚本（保存为 `scripts/fix_positive_ratios.py`）**
+
+```python
+import json, numpy as np, h5py
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+PROC = ROOT/"data"/"processed"
+man = json.loads((PROC/"dataset_manifest.json").read_text(encoding="utf-8"))
+TH = {"fridge":50,"kettle":500,"microwave":200,"dishwasher":100,"washing_machine":100}
+for a in man["appliances"]:
+    st = man["stats"][a]
+    for split in man["files"][a]:
+        with h5py.File(ROOT/man["files"][a][split],"r") as h:
+            y = h["y"][:]
+        w = y.astype(np.float64)*st["y_std"]+st["y_mean"]
+        man["positive_ratios"][a][split] = float(np.mean(w >= TH[a]))
+(PROC/"dataset_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
+print("positive_ratios fixed")
+```
+
+---
+
+## §4 平台级证据（约 2 h，加分项；时间允许再做）
+
+| # | 任务 | 产出 | 验收 |
+|---|---|---|---|
+| 4.1 | 覆盖率/残差 | `scripts/coverage_residual.py` → 每表一个数字 | UK-DALE H1：五类 = 101.8 W / 325.0 W = **31.3%**，残差 68.7% |
+| 4.2 | REDD 六建筑电器使用率 | `redd_building_usage.csv`（b1–b6 × 4 电器） | 证明 b6 洗碗机 0.00%、洗衣机 0.02% |
+| 4.3 | 多表演示 | seed 3 层 × 3 表 | 楼栋总功率 = Σ表 |
+
+---
+
+## §5 回传（约 30 min）
+
+必须回传的文件：
+
+| 文件 | 内容 |
+|---|---|
+| `ablation_metrics_regen.json` | §2 的 15+15 行结果 |
+| `regen_mse_summary.json` / `regen_huber_summary.json` | mean±SD |
+| `cross_house_regen.json` | House 2 结果 |
+| `onnx_vs_ablation.json` | §3.2 对账结果 |
+| `dataset_manifest.json` | 修正后的 manifest |
+| `ENVIRONMENT_3070.md` | 环境版本 |
+| `report_numbers_3070.json` | 报告每个数字 → 值 / 脚本 / commit |
+| `redd_building_usage.csv` | §4.2（若做） |
+
+打包：`git bundle` + 上述 JSON（**不含 h5**）。
+
+---
+
+## §6 对账与改报告（约 1 h）
+
+| # | 任务 | 说明 |
+|---|---|---|
+| 6.1 | 用 `report_numbers_3070.json` 核对 Table 5.1 / 5.2 / 5.3 / 附录 | 只改**不一致**的数字 |
+| 6.2 | 记录差异表 | 旧值 / 新值 / 原因（环境 vs 抽签 vs 口径） |
+| 6.3 | 更新 §2 Change 4（楼栋级口径）与 §6.1 W5–W8 | 平台级任务排期 |
+
+---
+
+## §7 已知待解的不一致（3070 上要确认）
+
+| # | 现象 | 本机证据 | 3070 上要做什么 |
+|---|---|---|---|
+| 1 | 封装 ONNX 宏平均 **11.52 W** ≠ ablation **10.45 W** | 本机重评 5 个 attention ONNX | 重导出后按 §3.2 对账 |
+| 2 | baseline 宏平均 12.45 vs 本机 11.23 | 本机 3 seeds 10.58–11.38 | 确认 3070 的 baseline 是否差抽 |
+| 3 | manifest `positive_ratios` 错误 | kettle 0.991 vs 真实 0.006 | 按 §3.3 修复 |
+| 4 | `6acdea7` 在仓库不存在 | 本机 git 查无此 commit | 打新 tag 替代 |
+| 5 | 3-epoch 与 8-epoch 历史混用 | README 曾写"官方 3-epoch" | 已更正为 8-epoch，确认无残留 |
+
+---
+
+## §8 不要做的事
+
+- ❌ 不要用 `--select-on mae` 的结果去对账旧表（口径不同）
+- ❌ 不要覆盖 `b75abb4` 的 `ablation_metrics.json` 与冻结 ONNX
+- ❌ 不要用单 seed 数字写结论
+- ❌ 不要把 v2 / REDD-LOBO / WHITED-v2 的数字与包内数字并列
+- ❌ 不要在未复现 §1 的情况下继续后续步骤

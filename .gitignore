@@ -1,0 +1,58 @@
+# ---- 依赖 / 构建产物 ----
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+.venv/
+env/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DDScache
+.DS_Store
+Thumbs.db
+
+# ---- 密钥 / 本地配置（绝不提交）----
+.env
+*.local
+secrets.json
+credentials.*
+
+# ---- 隐私闸门：映射表与含真名名单禁止入库 ----
+roster*.csv
+students*.csv
+groups.csv
+*真名*
+*姓名*
+*学号*
+
+# ---- 周报归飞书，不入库 ----
+weekly/
+W[0-9][0-9].md
+
+# ---- LaTeX 临时 ----
+*.aux
+*.log
+*.out
+*.toc
+
+node_modules/
+*.log
+
+node_modules/
+*.log
+
+# pytest scratch (Windows sandbox writes here)
+.pytest-tmp/
+
+
+# ---- 大型模型与数据集（证据走 JSON，二进制不入库）----
+ml/checkpoints/**/*.onnx
+ml/checkpoints/**/*.pt
+ml/checkpoints/**/*.joblib
+ml/checkpoints/**/*.npz
+data/
+*.h5
+*.hdf5

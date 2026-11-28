@@ -1,0 +1,173 @@
+{
+  "checked_at": "2026-11-26T08:42:59.315618+00:00",
+  "tolerance": 0.005,
+  "event_tol_samples": 10,
+  "models": [
+    {
+      "appliance": "dishwasher",
+      "onnx": "dishwasher_attention.onnx",
+      "onnx_sha256": "8210d269d661ae652b7e586b5fc059c1199cf5f6b909393a0c86d3c38eed6038",
+      "on_threshold": 500.0,
+      "stored": {
+        "mae": 8.213166236877441,
+        "state_f1": 0.45989304812834225,
+        "event_f1": 0.6545454545454545
+      },
+      "computed": {
+        "val": {
+          "mae": 8.2132,
+          "state_f1": 0.8054,
+          "event_f1": 0.8235
+        },
+        "test": {
+          "mae": 6.9607,
+          "state_f1": 0.8784,
+          "event_f1": 0.8947
+        }
+      },
+      "verdict_per_field": {
+        "mae": "val",
+        "state_f1": "unmatched",
+        "event_f1": "unmatched"
+      },
+      "status": "inconsistent",
+      "ablation_matches_test": [
+        "dishwasher_attention_mse"
+      ]
+    },
+    {
+      "appliance": "fridge",
+      "onnx": "fridge_attention.onnx",
+      "onnx_sha256": "4a9a924fa86e7123fefe3eb4b676c2485635dda1362c6aa82556ef1ef26e210a",
+      "on_threshold": 63.33022678521963,
+      "stored": {
+        "mae": 24.818777084350586,
+        "state_f1": 0.8390974823590905,
+        "event_f1": 0.8360556563823351
+      },
+      "computed": {
+        "val": {
+          "mae": 24.8188,
+          "state_f1": 0.7906,
+          "event_f1": 0.8404
+        },
+        "test": {
+          "mae": 22.6972,
+          "state_f1": 0.8152,
+          "event_f1": 0.8782
+        }
+      },
+      "verdict_per_field": {
+        "mae": "val",
+        "state_f1": "unmatched",
+        "event_f1": "val"
+      },
+      "status": "inconsistent",
+      "ablation_matches_test": [
+        "fridge_attention_mse"
+      ]
+    },
+    {
+      "appliance": "kettle",
+      "onnx": "kettle_attention.onnx",
+      "onnx_sha256": "4471690fcefe0fd0653f28744624fbd58eca8db6b4fb6045366263ac16bfc90c",
+      "on_threshold": 450.1174157714761,
+      "stored": {
+        "mae": 6.319807052612305,
+        "state_f1": 0.9090909090909092,
+        "event_f1": 0.9298245614035089
+      },
+      "computed": {
+        "val": {
+          "mae": 6.3198,
+          "state_f1": 0.918,
+          "event_f1": 0.9391
+        },
+        "test": {
+          "mae": 6.9823,
+          "state_f1": 0.8455,
+          "event_f1": 0.8595
+        }
+      },
+      "verdict_per_field": {
+        "mae": "val",
+        "state_f1": "unmatched",
+        "event_f1": "unmatched"
+      },
+      "status": "inconsistent",
+      "ablation_matches_test": [
+        "kettle_attention_mse"
+      ]
+    },
+    {
+      "appliance": "microwave",
+      "onnx": "microwave_attention.onnx",
+      "onnx_sha256": "dd63edc5798357848a4fa4db194e19933b5e705de267b76b405dcf40854b9c43",
+      "on_threshold": 200.0,
+      "stored": {
+        "mae": 7.576045513153076,
+        "state_f1": 0.5274725274725275,
+        "event_f1": 0.6376811594202898
+      },
+      "computed": {
+        "val": {
+          "mae": 7.576,
+          "state_f1": 0.5275,
+          "event_f1": 0.6377
+        },
+        "test": {
+          "mae": 5.9127,
+          "state_f1": 0.3188,
+          "event_f1": 0.4068
+        }
+      },
+      "verdict_per_field": {
+        "mae": "val",
+        "state_f1": "val",
+        "event_f1": "val"
+      },
+      "status": "consistent",
+      "ablation_matches_test": [
+        "microwave_attention_mse"
+      ]
+    },
+    {
+      "appliance": "washing_machine",
+      "onnx": "washing_machine_attention.onnx",
+      "onnx_sha256": "46e0d9586dea54e2a3616d11dccf256c9cdddd2d609f0e287f214b65a9a75fcc",
+      "on_threshold": 678.1680701622595,
+      "stored": {
+        "mae": 11.004261016845703,
+        "state_f1": 0.7184661957618568,
+        "event_f1": 0.6837060702875399
+      },
+      "computed": {
+        "val": {
+          "mae": 11.0043,
+          "state_f1": 0.9379,
+          "event_f1": 0.9322
+        },
+        "test": {
+          "mae": 9.6888,
+          "state_f1": 0.95,
+          "event_f1": 0.9434
+        }
+      },
+      "verdict_per_field": {
+        "mae": "val",
+        "state_f1": "unmatched",
+        "event_f1": "unmatched"
+      },
+      "status": "inconsistent",
+      "ablation_matches_test": [
+        "washing_machine_attention_mse"
+      ]
+    }
+  ],
+  "inconsistent": [
+    "dishwasher",
+    "fridge",
+    "kettle",
+    "washing_machine"
+  ]
+}

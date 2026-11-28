@@ -1,0 +1,31 @@
+{
+  "appliance": "dishwasher",
+  "model_name": "attention",
+  "stats": {
+    "agg_mean": 381.19167577282053,
+    "agg_std": 460.7095024655755,
+    "y_mean": 18.247860212224854,
+    "y_std": 190.34697279112606
+  },
+  "window_size": 599,
+  "sample_period_s": 6,
+  "dataset": "ukdale_house1",
+  "on_threshold": 928.4673706054886,
+  "metrics": {
+    "mae": 7.215759754180908,
+    "rmse": 86.80795288085938,
+    "sae": 0.23494942486286163,
+    "state_accuracy": 0.9866287558595251,
+    "state_precision": 0.8529411764705882,
+    "state_recall": 0.35365853658536583,
+    "state_f1": 0.5,
+    "event_precision": 0.5769230769230769,
+    "event_recall": 0.75,
+    "event_f1": 0.6521739130434783,
+    "train_loss": 0.13276362525550403,
+    "val_loss": 0.20735248261943454,
+    "epoch": 5.0
+  },
+  "onnx": "dishwasher_attention_s7.onnx",
+  "params": 9836166
+}
