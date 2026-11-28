@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -32,9 +32,19 @@ jobs:
 
       - name: Unit tests
         run: |
+          set -o pipefail
           pytest tests/test_postprocess.py tests/test_metrics.py tests/test_inference_engine.py \
                  tests/test_model_manifest.py tests/test_import_v2.py \
-                 tests/test_calibration_guard.py tests/test_frozen_manifest.py -q
+                 tests/test_calibration_guard.py tests/test_frozen_manifest.py -q 2>&1 | tee pytest-ml.log
+      - name: Report test failure as annotation
+        if: failure()
+        run: |
+          python - <<'PY'
+          import pathlib
+          text = pathlib.Path("pytest-ml.log").read_text(errors="replace")[-900:]
+          text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+          print("::error::" + text)
+          PY
 
   api-contract:
     name: API contract (heuristic backend, TestClient)
@@ -53,8 +63,18 @@ jobs:
 
       - name: Contract, service-unit and OpenAPI-sync tests
         run: |
+          set -o pipefail
           pytest tests/test_backend_units.py tests/test_api_contract.py tests/test_openapi_sync.py \
-                 tests/test_inference_fail_closed.py tests/test_frozen_manifest.py -q
+                 tests/test_inference_fail_closed.py tests/test_frozen_manifest.py -q 2>&1 | tee pytest-api.log
+      - name: Report test failure as annotation
+        if: failure()
+        run: |
+          python - <<'PY'
+          import pathlib
+          text = pathlib.Path("pytest-api.log").read_text(errors="replace")[-900:]
+          text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+          print("::error::" + text)
+          PY
 
   live-smoke:
     name: Live server smoke (heuristic, 38 routes)

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from eval.evaluate import MIN_CALIBRATION_FRACTION, calibrate_threshold
+from eval.calibration import MIN_CALIBRATION_FRACTION, calibrate_threshold
 from train.metrics import evaluate_all
 
 

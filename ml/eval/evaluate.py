@@ -72,45 +72,13 @@ def predict_split(
     return y_true, np.clip(y_pred, 0.0, None)
 
 
-MIN_CALIBRATION_FRACTION = 0.5  # never calibrate below half the appliance threshold
-MIN_CALIBRATION_ON_RATIO = 0.01  # refuse to calibrate a split with < 1 % positives
-
-
-def calibrate_threshold(y_true: np.ndarray, y_pred: np.ndarray, default: float) -> tuple[float, float]:
-    """Pick the ON threshold that maximises event-level F1 on a validation split.
-
-    Guarded against two failure modes seen on cross-building data:
-
-    * a split where the appliance barely draws power (ON ratio < 1 %) cannot
-      support calibration, so the default threshold is kept;
-    * searching the quantiles of the positive predictions can collapse the
-      threshold to a few watts (REDD washing machine dropped to 4 W), so
-      candidates below ``0.5 x default`` are discarded.
-    """
-    if len(y_pred) == 0:
-        return default, 0.0
-    if len(y_true) and float(np.mean(y_true >= default)) < MIN_CALIBRATION_ON_RATIO:
-        return default, 0.0
-    positives = y_pred[y_pred > 0]
-    if positives.size == 0:
-        return default, 0.0
-    candidates = np.unique(
-        np.concatenate(
-            [
-                np.quantile(positives, np.linspace(0.50, 0.995, 40)),
-                np.array([default, 25.0, 50.0, 100.0, 200.0, 500.0]),
-            ]
-        )
-    )
-    candidates = candidates[candidates >= default * MIN_CALIBRATION_FRACTION]
-    if candidates.size == 0:
-        return default, 0.0
-    best_t, best_f1 = default, -1.0
-    for t in candidates:
-        score = event_scores(y_true, y_pred, float(t))["f1"]
-        if score > best_f1:
-            best_t, best_f1 = float(t), float(score)
-    return best_t, float(best_f1)
+# Threshold calibration lives in a torch-free module so the CI ML job can run
+# its tests without installing torch.
+from eval.calibration import (  # noqa: E402  (re-exported for existing imports)
+    MIN_CALIBRATION_FRACTION,
+    MIN_CALIBRATION_ON_RATIO,
+    calibrate_threshold,
+)
 
 
 def evaluate_checkpoint(
