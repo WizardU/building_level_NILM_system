@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "generated_at": "2026-11-29T06:24:17+08:00",
+    "machine": "Wizard (Windows AMD64)",
+    "commit": "963c068",
+    "protocol": "8 epochs, 1 seed (42), f1 selection, MSE",
+    "scope": "pipeline validation over four datasets; not a results table"
+  },
+  "datasets": {
+    "ukdale": {
+      "task": "disaggregation",
+      "note": "UK-DALE House 1, chronological 70/15/15, 13,013 test windows",
+      "runs": 10,
+      "collapsed": 0,
+      "models": {
+        "baseline": {
+          "mae": 11.4672,
+          "rmse": 60.3383,
+          "sae": 0.0704,
+          "state_f1": 0.7812,
+          "event_f1": 0.784
+        },
+        "attention": {
+          "mae": 9.7142,
+          "rmse": 64.9653,
+          "sae": 0.183,
+          "state_f1": 0.7455,
+          "event_f1": 0.7857
+        }
+      }
+    },
+    "redd": {
+      "task": "disaggregation",
+      "note": "REDD cross-building split (train 1-4 / val 5 / test 6), 3 appliances",
+      "runs": 6,
+      "collapsed": 0,
+      "models": {
+        "baseline": {
+          "mae": 19.3854,
+          "rmse": 42.1611,
+          "sae": 5.1934,
+          "state_f1": 0.2407,
+          "event_f1": 0.2823
+        },
+        "attention": {
+          "mae": 15.4442,
+          "rmse": 28.1504,
+          "sae": 2.7034,
+          "state_f1": 0.2385,
+          "event_f1": 0.2514
+        }
+      }
+    },
+    "plaid": {
+      "task": "classification (load identification)",
+      "note": "PLAID 2017 grouped split, zero model-leakage",
+      "runs": 1,
+      "top1": 0.6103,
+      "top3": 0.8529,
+      "macro_f1": 0.6499,
+      "classes": 11
+    },
+    "whited": {
+      "task": "classification (appliance identification)",
+      "note": "WHITED v1.1, 20 held-out physical devices, 19 handcrafted features; retrained from the cached feature matrix, top-3 identical to the frozen run and top-1 differs by 2 of 195 predictions",
+      "runs": 1,
+      "top1": 0.4513,
+      "top3": 0.7179,
+      "macro_f1": 0.265,
+      "classes": 40
+    }
+  }
+}

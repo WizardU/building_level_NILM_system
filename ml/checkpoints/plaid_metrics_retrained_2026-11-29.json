@@ -1,0 +1,77 @@
+{
+  "dataset": "PLAID 2017 (grouped holdout)",
+  "model": "RandomForest(400, class_weight=balanced_subsample)",
+  "features": {
+    "downsample_points": 256,
+    "n_features": 527,
+    "groups": [
+      "V-I block means (2x256)",
+      "per-channel mean/std/min/max",
+      "i_peak/i_rms/crest/form/active/spectral centroid/bandwidth"
+    ]
+  },
+  "split": {
+    "train": 487,
+    "val": 96,
+    "test": 136
+  },
+  "group_leakage_check": {
+    "train_test_group_overlap": 0,
+    "train_val_group_overlap": 0,
+    "val_test_group_overlap": 0
+  },
+  "classes": [
+    "Air Conditioner",
+    "Compact Fluorescent Lamp",
+    "Fan",
+    "Fridge",
+    "Hairdryer",
+    "Heater",
+    "Incandescent Light Bulb",
+    "Laptop",
+    "Microwave",
+    "Vacuum",
+    "Washing Machine"
+  ],
+  "evaluable_class_count": 11,
+  "val": {
+    "n": 96,
+    "top1": 0.6354,
+    "top3": 0.7396,
+    "macro_f1": 0.6461,
+    "per_class_f1": {
+      "Air Conditioner": 0.95,
+      "Compact Fluorescent Lamp": 0.9091,
+      "Fan": 0.5455,
+      "Fridge": 0.2,
+      "Hairdryer": 0.0,
+      "Heater": 0.6667,
+      "Incandescent Light Bulb": 0.6667,
+      "Laptop": 0.8889,
+      "Microwave": 0.5714,
+      "Vacuum": 0.9091,
+      "Washing Machine": 0.8
+    }
+  },
+  "test": {
+    "n": 136,
+    "top1": 0.6103,
+    "top3": 0.8529,
+    "macro_f1": 0.6499,
+    "per_class_f1": {
+      "Air Conditioner": 0.45,
+      "Compact Fluorescent Lamp": 1.0,
+      "Fan": 0.5185,
+      "Fridge": 0.5217,
+      "Hairdryer": 0.4324,
+      "Heater": 0.2105,
+      "Incandescent Light Bulb": 0.9091,
+      "Laptop": 1.0,
+      "Microwave": 0.8085,
+      "Vacuum": 0.7143,
+      "Washing Machine": 0.5833
+    }
+  },
+  "seed": 42,
+  "note": "Same protocol as the WHITED baseline (group holdout); not comparable to a raw-waveform CNN."
+}

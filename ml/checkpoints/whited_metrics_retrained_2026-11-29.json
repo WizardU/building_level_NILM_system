@@ -1,0 +1,180 @@
+{
+  "dataset": "WHITED v1.1",
+  "source": "https://huggingface.co/datasets/maduschek/WHITED",
+  "license": "CC BY 4.0",
+  "features": [
+    "rms",
+    "peak",
+    "crest",
+    "zcr",
+    "skew",
+    "kurtosis",
+    "centroid",
+    "bandwidth",
+    "rolloff85",
+    "flatness",
+    "dominant_hz",
+    "harmonics_ratio",
+    "inrush_ratio",
+    "steady_cv",
+    "band_0_100",
+    "band_100_500",
+    "band_500_2k",
+    "band_2k_8k",
+    "band_8k_22k"
+  ],
+  "samples": 994,
+  "classes": 40,
+  "split": {
+    "type": "device_holdout",
+    "seed": 42,
+    "train": 799,
+    "test": 195,
+    "train_devices": 80,
+    "test_devices": 20
+  },
+  "models": {
+    "random_forest": {
+      "accuracy": 0.4513,
+      "macro_f1": 0.265,
+      "weighted_f1": 0.392,
+      "top3_accuracy": 0.7179
+    },
+    "logistic_regression": {
+      "accuracy": 0.2667,
+      "macro_f1": 0.1535,
+      "weighted_f1": 0.2475,
+      "top3_accuracy": 0.5846
+    }
+  },
+  "best_model": "random_forest",
+  "per_class": [
+    {
+      "label": "CFL",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "Charger",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "CoffeeMachine",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "DrillingMachine",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "Fan",
+      "support": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "label": "FlatIron",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "GameConsole",
+      "support": 10,
+      "precision": 0.2439,
+      "recall": 1.0,
+      "f1": 0.3922
+    },
+    {
+      "label": "HairDryer",
+      "support": 10,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333
+    },
+    {
+      "label": "Iron",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "Kettle",
+      "support": 20,
+      "precision": 0.3913,
+      "recall": 0.9,
+      "f1": 0.5455
+    },
+    {
+      "label": "LEDLight",
+      "support": 20,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189
+    },
+    {
+      "label": "Laptop",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "LightBulb",
+      "support": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "label": "Massage",
+      "support": 10,
+      "precision": 0.6667,
+      "recall": 0.8,
+      "f1": 0.7273
+    },
+    {
+      "label": "Microwave",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "Mixer",
+      "support": 10,
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.8182
+    },
+    {
+      "label": "Monitor",
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "label": "PowerSupply",
+      "support": 5,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+    }
+  ],
+  "retrained_from_cache": "ml/checkpoints/whited_features.npz"
+}

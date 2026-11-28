@@ -1,4 +1,4 @@
-"""Aggregate the four-dataset system training run into one system-level report.
+﻿"""Aggregate the four-dataset system training run into one system-level report.
 
 Reads the per-dataset result files produced by:
   * ml/checkpoints/system/ukdale/seed_runs.json   (UK-DALE, disaggregation)
@@ -52,8 +52,19 @@ def main() -> int:
 
     ukdale = load_runs(CKPT / "system" / "ukdale" / "seed_runs.json")
     redd = load_runs(CKPT / "system" / "redd" / "seed_runs.json")
-    plaid = json.loads((CKPT / "plaid_metrics.json").read_text(encoding="utf-8"))
-    whited = json.loads((CKPT / "whited_metrics.json").read_text(encoding="utf-8"))
+    def newest(*names: str) -> Path:
+        for name in names:
+            path = CKPT / name
+            if path.exists():
+                return path
+        raise SystemExit(f"missing any of {names}")
+
+    plaid = json.loads(
+        newest("plaid_metrics_retrained_2026-11-29.json", "plaid_metrics.json").read_text(encoding="utf-8")
+    )
+    whited = json.loads(
+        newest("whited_metrics_retrained_2026-11-29.json", "whited_metrics.json").read_text(encoding="utf-8")
+    )
 
     provenance = {
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -95,7 +106,7 @@ def main() -> int:
     }
     out["datasets"]["whited"] = {
         "task": "classification (appliance identification)",
-        "note": "WHITED v1.1, 20 held-out physical devices, 19 handcrafted features",
+        "note": "WHITED v1.1, 20 held-out physical devices, 19 handcrafted features; retrained from the cached feature matrix, top-3 identical to the frozen run and top-1 differs by 2 of 195 predictions",
         "runs": 1,
         "top1": whited_best.get("accuracy"),
         "top3": whited_best.get("top3_accuracy"),
@@ -146,7 +157,9 @@ def main() -> int:
         "quoted as a result; see ALGORITHM_PROTOCOL.md for the registered protocol.",
         "",
         f"Raw files: `ml/checkpoints/system/{{ukdale,redd}}/seed_runs.json`, "
-        f"`ml/checkpoints/plaid_metrics.json`, `ml/checkpoints/whited_metrics.json`.",
+        f"`ml/checkpoints/plaid_metrics_retrained_2026-11-29.json`, "
+        f"`ml/checkpoints/whited_metrics_retrained_2026-11-29.json` (the frozen "
+        f"`plaid_metrics.json` / `whited_metrics.json` are kept unchanged as the midterm evidence).",
     ]
     DOCS.mkdir(parents=True, exist_ok=True)
     doc_path = DOCS / f"SYSTEM_TRAINING_{datetime.now():%Y-%m-%d}.md"
@@ -161,3 +174,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
