@@ -3,7 +3,8 @@
 > 这是本仓库的**操作手册**。开始任何任务前按顺序读取：
 > 1. `PROJECT_CONTEXT.md`（全局事实源：目标、状态、数字、时间线）
 > 2. 本文件（规则、命令、禁止事项）
-> 3. `docs/PIPELINE_END_TO_END.md`（系统流程与效果）
+> 3. `PROJECT_PROMPT.md`（需求/计划/目标效果/改进/风险总简报）
+> 4. `docs/PIPELINE_END_TO_END.md`（系统流程与效果）
 > 若文档冲突，以 `PROJECT_CONTEXT.md` 为准。
 
 ---

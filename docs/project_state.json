@@ -99,6 +99,7 @@
   "entry_points": [
     "PROJECT_CONTEXT.md",
     "AGENTS.md",
+    "PROJECT_PROMPT.md",
     "docs/PIPELINE_END_TO_END.md"
   ],
   "next_tasks": [
@@ -115,5 +116,10 @@
     "shipped ONNX differs from ablation",
     "frozen files are read-only",
     "never hand-copy numbers"
-  ]
+  ],
+  "prompt": {
+    "file": "PROJECT_PROMPT.md",
+    "version": "v1.0",
+    "updated": "2026-11-29"
+  }
 }

@@ -1,4 +1,4 @@
-﻿> **AI 工具/新人入口**：先读 [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)（唯一事实源）→ [`AGENTS.md`](AGENTS.md)（规则与命令）→ [`docs/PIPELINE_END_TO_END.md`](docs/PIPELINE_END_TO_END.md)（系统与效果）。
+﻿> **AI 工具/新人入口**：先读 [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)（唯一事实源）→ [`AGENTS.md`](AGENTS.md)（规则与命令）→ [`PROJECT_PROMPT.md`](PROJECT_PROMPT.md)（总简报）→ [`docs/PIPELINE_END_TO_END.md`](docs/PIPELINE_END_TO_END.md)（系统与效果）。
 > 机器可读状态：`docs/project_state.json`。
 # NILM 工作区地图（2026-11-29 整理后）
 

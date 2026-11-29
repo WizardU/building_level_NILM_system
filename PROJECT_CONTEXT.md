@@ -131,11 +131,12 @@
 
 ## 5. 文档地图（AI 阅读顺序）
 
-**先读这 3 个**（按顺序）：
+**先读这 4 个**（按顺序）：
 
-1. `PROJECT_CONTEXT.md`（本文）— 全局认知；
+1. `PROJECT_CONTEXT.md`（本文）— 全局认知与当前事实；
 2. `AGENTS.md` — 工作规则、命令、不可违反的约束；
-3. `docs/PIPELINE_END_TO_END.md` — 系统怎么跑、怎么评、效果如何。
+3. `PROJECT_PROMPT.md` — 规范化总简报（需求 O1–O7、计划、目标效果、改进、风险、术语）；
+4. `docs/PIPELINE_END_TO_END.md` — 系统怎么跑、怎么评、效果如何。
 
 **按需查阅**：
 
@@ -149,6 +150,7 @@
 | 跨机器可比性 | `NILM/COMPARABILITY.md` |
 | 环境/依赖/测试 | `NILM/ENVIRONMENT.md` |
 | 数据规模实验（v2） | `NILM/V2_PIPELINE.md` |
+| 需求/计划/目标/改进总览 | `PROJECT_PROMPT.md` |
 | 工作历史台账 | `docs/WORK_LEDGER_2026-11-27.md` |
 | 本次整理记录 | `docs/CLEANUP_2026-11-29.md` |
 | 报告/答辩产物 | `docs/FYP-042Progress Report(3).docx`、`docs/FYP-042_Midterm_Defence.pptx` |
