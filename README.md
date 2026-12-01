@@ -110,7 +110,7 @@ Dilation alone does **not** improve the average; baseline still has higher
 State F1 (0.790 vs 0.762). Microwave remains weak (Event F1 0.407).
 
 The 2×2 loss ablation (MSE vs weighted Huber) and the house-1 → house-2
-cross-house test are in [MODEL_EVIDENCE.md](MODEL_EVIDENCE.md). Key result:
+cross-house test are in [docs/MODEL_EVIDENCE.md](docs/MODEL_EVIDENCE.md). Key result:
 MSE is stronger than weighted Huber at 8 epochs; cross-house Event F1 is
 0.775 for attention and 0.814 for baseline, while attention has the lower
 cross-house MAE (13.97 vs 15.06 W).

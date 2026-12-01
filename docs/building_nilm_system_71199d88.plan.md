@@ -38,7 +38,7 @@ isProject: false
 
 - **Scope**: full system (pipeline, model, backend, Web, mobile code).
 - **Demo path**: Web + simulated building replay; optional real-meter adapter. **No mobile demo** (App still shipped as a basic client, not required for defense demo).
-- **API contract**: implement [NILM.json](NILM.json) (`/api/v1`, JWT, Building → Floor → Zone → Meter → Measurements / Events / Disaggregation / Appliances / Analytics).
+- **API contract**: implement [NILM.json](../openapi/NILM.json) (`/api/v1`, JWT, Building → Floor → Zone → Meter → Measurements / Events / Disaggregation / Appliances / Analytics).
 - **Reuse**: extract and extend existing Vue mock console from [NILM.tar](NILM.tar) (`nilm-web-console`: Dashboard / Evaluation / Analytics, Element Plus + ECharts, currently mock APIs).
 - **Stack**: Python 3.11 + FastAPI + SQLAlchemy + PostgreSQL/TimescaleDB; PyTorch train → ONNX Runtime serve; Vue 3 Web; Uni-app mobile (Vue-aligned with 金欣怡).
 
@@ -130,7 +130,7 @@ NILM/
 
 ## Phase 3 — Backend API + DB (M3–M6)
 
-Implement FastAPI against [NILM.json](NILM.json):
+Implement FastAPI against [NILM.json](../openapi/NILM.json):
 
 
 | Module         | Endpoints (core)                                                      |

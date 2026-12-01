@@ -295,6 +295,71 @@ def fig_whited_classes() -> None:
     plt.close(fig)
 
 
+
+def fig_threshold_wide() -> None:
+    import torch
+    from eval.evaluate import predict_split
+    from train.metrics import event_scores
+
+    fig = plt.figure(figsize=(12.2, 5.4))
+    gs = fig.add_gridspec(2, 6, hspace=0.42, wspace=0.42)
+    axes = [
+        fig.add_subplot(gs[0, 0:2]),
+        fig.add_subplot(gs[0, 2:4]),
+        fig.add_subplot(gs[0, 4:6]),
+        fig.add_subplot(gs[1, 1:3]),
+        fig.add_subplot(gs[1, 3:5]),
+    ]
+    for ax, appliance in zip(axes, APPS):
+        ckpt = torch.load(
+            ROOT / f"ml/checkpoints/{appliance}_attention_mse.pt",
+            map_location="cpu",
+            weights_only=False,
+        )
+        y_true, y_pred = predict_split(ckpt, "test")
+        upper = max(float(np.quantile(y_pred, 0.999)), 1.0)
+        thresholds = np.linspace(0.0, upper, 80)
+        f1 = np.array([event_scores(y_true, y_pred, float(t))["f1"] for t in thresholds])
+        best = int(np.argmax(f1))
+        ax.plot(thresholds, f1, color=GREEN, linewidth=2.6)
+        ax.scatter([thresholds[best]], [f1[best]], color=ORANGE, zorder=3, s=42)
+        ax.axvline(float(ckpt.get("on_threshold", 0)), color=GREY, linestyle="--", linewidth=1.2)
+        ax.set_title(f"{LABELS[appliance]}  (max {f1[best]:.2f})", fontsize=12, color=NAVY, weight="bold")
+        ax.set_ylim(0, 1)
+        ax.set_xlim(0, upper)
+        ax.tick_params(labelsize=10)
+        ax.set_xlabel("ON threshold (W)", fontsize=9.5)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Event F1", fontsize=10.5)
+    axes[3].set_ylabel("Event F1", fontsize=10.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_threshold_wide.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_whited_wide() -> None:
+    metrics = json.loads((ROOT / "ml/checkpoints/whited_metrics.json").read_text(encoding="utf-8"))
+    tested = {row["label"] for row in metrics["per_class"] if row["support"] > 0}
+    counts = sorted(metrics["class_counts"].items(), key=lambda item: (-item[1], item[0]))
+    chunks = [counts[:20], counts[20:]]
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.4), sharex=True)
+    for ax, chunk, start in zip(axes, chunks, (0, 20)):
+        labels = [name for name, _ in chunk][::-1]
+        values = [count for _, count in chunk][::-1]
+        colors = [GREEN if name in tested else "#CBD5E1" for name in labels]
+        ax.barh(labels, values, color=colors, height=0.74)
+        for idx, value in enumerate(values):
+            ax.text(value + 0.7, idx, str(value), va="center", fontsize=7.5, color="#475569")
+        ax.set_xlim(0, 100)
+        ax.tick_params(axis="y", labelsize=8.2)
+        ax.tick_params(axis="x", labelsize=8.5)
+        ax.set_xlabel("Recordings per class", fontsize=9)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_whited_wide.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
 def fig_cross_house() -> None:
     import json
 
@@ -357,6 +422,8 @@ def main() -> None:
     fig_threshold_curves()
     fig_failure()
     fig_whited_classes()
+    fig_threshold_wide()
+    fig_whited_wide()
     fig_cross_house()
     print("feedback figures written to", OUT)
 

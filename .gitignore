@@ -34,3 +34,10 @@ data/processed/synthetic/
 .vscode/
 *.db
 *.log
+# generated media / derived datasets from report_build audits (large, reproducible)
+report_build/his_whited/
+report_build/demo_review/
+report_build/**/*.npz
+report_build/progress_report/*.docx
+report_build/progress_report/*.pptx
+report_build/progress_report/*.pdf

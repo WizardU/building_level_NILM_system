@@ -50,44 +50,44 @@
 
 | # | 问题 | 证据 | 影响 | 修复方向 |
 |---|------|------|------|----------|
-| P0-1 | 训练/评估流水线当前**跑不通** | [metrics.py:79](ml/train/metrics.py#L79) 产出 `state_f1`/`event_f1`，而 [train_all.py:50](ml/train/train_all.py#L50)、[recompute_ablation.py:47](ml/eval/recompute_ablation.py#L47) 仍取 `f1`/`accuracy` → KeyError（已实测） | 训练完在写表时崩溃，消融表无法重算 | 统一指标 schema，加 schema 单测，两个脚本适配 |
+| P0-1 | 训练/评估流水线当前**跑不通** | [metrics.py:79](../ml/train/metrics.py#L79) 产出 `state_f1`/`event_f1`，而 [train_all.py:50](../ml/train/train_all.py#L50)、[recompute_ablation.py:47](../ml/eval/recompute_ablation.py#L47) 仍取 `f1`/`accuracy` → KeyError（已实测） | 训练完在写表时崩溃，消融表无法重算 | 统一指标 schema，加 schema 单测，两个脚本适配 |
 | P0-2 | 评估集小到无统计意义 | `data/processed/*_test.h5` 实测 `x=(21,599)`，val 也是 21 | F1 在 0/1 之间跳变，任何结论都不可靠 | test stride ≤16、至少 1 周 holdout、打印每电器样本数 |
-| P0-3 | 算法结论不成立 | [ablation_metrics.json](ml/checkpoints/ablation_metrics.json)：kettle/microwave/dishwasher/washing_machine 的 F1 全为 0，4/5 个 SAE=1.0；冰箱 attention MAE 29.6 > baseline 27.7 | "改进模型更优"无法支撑 | 阈值搜索 + 正样本加权 + 更长数据 + 如实报告 |
-| P0-4 | 评估页数据伪造/口径失真 | [analytics.py:168-182](backend/app/routers/analytics.py#L168-L182) 写死 `80/70` 与 `88/94`；[analytics.py:157-159](backend/app/routers/analytics.py#L157-L159) 把瓦特单位的 MAE 直接映射成 0–100 分（洗碗机 114W 被截到 0 分），且 F1 维度因 4 个电器为 0 而接近 0 | 雷达图既不可比也不可信，答辩一问即穿 | 改为实测延迟与真实消融；无数据就不展示该维度 |
-| P0-5 | 分解缓存键错误 | [disaggregation.py:52](backend/app/routers/disaggregation.py#L52) 只按 `start.date()` 做 key；[inference.py:150-164](backend/app/services/inference.py#L150-L164) 按 `(meter, period)` 缓存 | 同一天任意 2h 窗口都返回当天第一次的结果，曲线与请求区间不符 | key 改为 `(meter_id,start,end,model_version)` + TTL + 显式失效 |
-| P0-6 | 时区错乱 | 模型存 naive 时间（[models.py:89](backend/app/models.py#L89)），API `.isoformat()` 无 `Z`（[inference.py:111](backend/app/services/inference.py#L111)），前端 `new Date(...)` 按本地解析（[disaggregation.js:42](web/src/api/disaggregation.js#L42)） | 东八区图表整体偏移 8 小时 | 全链路 UTC-aware，API 统一 `Z`，前端按 locale 渲染 |
-| P0-7 | Docker 里跑的不是模型 | [Dockerfile:5-7](backend/Dockerfile#L5-L7) 只 COPY `app`；[inference.py:17-19](backend/app/services/inference.py#L17-L19) 依赖 `/ml` 才能 import；容器内 `ROOT="/"` → ImportError → 启发式兜底（且 `except Exception` 静默） | 演示环境实际输出启发式结果，却展示 ONNX 指标 | 抽独立 `nilm_infer` 包；`/readyz` 返回后端类型与模型清单 |
-| P0-8 | 合成数据过于理想 | [generate_synthetic.py:55-57](ml/preprocess/generate_synthetic.py#L55-L57)：`aggregate = base + Σappliances`，无噪声、无重叠、单状态方波 | 模型学到的是"减法"而非真实可分性 | 多状态、噪声、并发事件、真实时长分布 |
-| P0-9 | 多处分析数字是占位符 | [analytics.py:47-48](backend/app/routers/analytics.py#L47-L48) 今日=`功率×12`、本月=`×30`；[analytics.py:79](backend/app/routers/analytics.py#L79) 电价写死 0.6；[appliances.py:152-159](backend/app/routers/appliances.py#L152-L159) 用量=`额定×2.5`；[disaggregation.py:142](backend/app/routers/disaggregation.py#L142) `latency=4.2` | 所有"账单/用量/延迟"均不可溯源 | 改为按时间戳积分 + 可配置电价 + 实测延迟 |
+| P0-3 | 算法结论不成立 | [ablation_metrics.json](../ml/checkpoints/ablation_metrics.json)：kettle/microwave/dishwasher/washing_machine 的 F1 全为 0，4/5 个 SAE=1.0；冰箱 attention MAE 29.6 > baseline 27.7 | "改进模型更优"无法支撑 | 阈值搜索 + 正样本加权 + 更长数据 + 如实报告 |
+| P0-4 | 评估页数据伪造/口径失真 | [analytics.py:168-182](../backend/app/routers/analytics.py#L168-L182) 写死 `80/70` 与 `88/94`；[analytics.py:157-159](../backend/app/routers/analytics.py#L157-L159) 把瓦特单位的 MAE 直接映射成 0–100 分（洗碗机 114W 被截到 0 分），且 F1 维度因 4 个电器为 0 而接近 0 | 雷达图既不可比也不可信，答辩一问即穿 | 改为实测延迟与真实消融；无数据就不展示该维度 |
+| P0-5 | 分解缓存键错误 | [disaggregation.py:52](../backend/app/routers/disaggregation.py#L52) 只按 `start.date()` 做 key；[inference.py:150-164](../backend/app/services/inference.py#L150-L164) 按 `(meter, period)` 缓存 | 同一天任意 2h 窗口都返回当天第一次的结果，曲线与请求区间不符 | key 改为 `(meter_id,start,end,model_version)` + TTL + 显式失效 |
+| P0-6 | 时区错乱 | 模型存 naive 时间（[models.py:89](../backend/app/models.py#L89)），API `.isoformat()` 无 `Z`（[inference.py:111](../backend/app/services/inference.py#L111)），前端 `new Date(...)` 按本地解析（[disaggregation.js:42](../web/src/api/disaggregation.js#L42)） | 东八区图表整体偏移 8 小时 | 全链路 UTC-aware，API 统一 `Z`，前端按 locale 渲染 |
+| P0-7 | Docker 里跑的不是模型 | [Dockerfile:5-7](../backend/Dockerfile#L5-L7) 只 COPY `app`；[inference.py:17-19](../backend/app/services/inference.py#L17-L19) 依赖 `/ml` 才能 import；容器内 `ROOT="/"` → ImportError → 启发式兜底（且 `except Exception` 静默） | 演示环境实际输出启发式结果，却展示 ONNX 指标 | 抽独立 `nilm_infer` 包；`/readyz` 返回后端类型与模型清单 |
+| P0-8 | 合成数据过于理想 | [generate_synthetic.py:55-57](../ml/preprocess/generate_synthetic.py#L55-L57)：`aggregate = base + Σappliances`，无噪声、无重叠、单状态方波 | 模型学到的是"减法"而非真实可分性 | 多状态、噪声、并发事件、真实时长分布 |
+| P0-9 | 多处分析数字是占位符 | [analytics.py:47-48](../backend/app/routers/analytics.py#L47-L48) 今日=`功率×12`、本月=`×30`；[analytics.py:79](../backend/app/routers/analytics.py#L79) 电价写死 0.6；[appliances.py:152-159](../backend/app/routers/appliances.py#L152-L159) 用量=`额定×2.5`；[disaggregation.py:142](../backend/app/routers/disaggregation.py#L142) `latency=4.2` | 所有"账单/用量/延迟"均不可溯源 | 改为按时间戳积分 + 可配置电价 + 实测延迟 |
 
 ### 3.2 P1 — 工程化（决定能否长期维护）
 
 | # | 问题 | 证据 | 修复方向 |
 |---|------|------|----------|
 | P1-1 | 无任何自动化测试与 CI | 全仓库无 `tests/`；无 workflow | pytest + httpx + Vitest + Playwright + GitHub Actions |
-| P1-2 | 无数据库迁移 | [main.py:14](backend/app/main.py#L14) `create_all` | Alembic，首版基线迁移 |
-| P1-3 | 无授权模型 | 全部接口只校验"已登录"；角色字段从不使用；任意用户可删建筑（[buildings.py:82-93](backend/app/routers/buildings.py#L82-L93)） | RBAC + 资源级校验（building_id 归属） |
-| P1-4 | 会话不可撤销 | [auth.py:43-46](backend/app/routers/auth.py#L43-L46) logout 无副作用；refresh 可无限复用 | refresh 轮换 + 黑名单/版本号 |
-| P1-5 | 默认密钥与弱口令 | [config.py:12](backend/app/config.py#L12) 内置 JWT secret；[seed.py:30](backend/app/seed.py#L30) `admin123` | 启动强校验、必须来自 env、首次登录改密 |
-| P1-6 | CORS 配置非法 | [main.py:31-37](backend/app/main.py#L31-L37) `allow_origins=["*"]` + `allow_credentials=True` 会被浏览器拒绝 | 白名单 + 按环境配置 |
-| P1-7 | 事件/告警风暴 | [measurements.py:119-146](backend/app/routers/measurements.py#L119-L146) 每个超阈值样本都写一条 Alert | 冷却窗口 + 去重 + 生命周期（ack/resolve） |
+| P1-2 | 无数据库迁移 | [main.py:14](../backend/app/main.py#L14) `create_all` | Alembic，首版基线迁移 |
+| P1-3 | 无授权模型 | 全部接口只校验"已登录"；角色字段从不使用；任意用户可删建筑（[buildings.py:82-93](../backend/app/routers/buildings.py#L82-L93)） | RBAC + 资源级校验（building_id 归属） |
+| P1-4 | 会话不可撤销 | [auth.py:43-46](../backend/app/routers/auth.py#L43-L46) logout 无副作用；refresh 可无限复用 | refresh 轮换 + 黑名单/版本号 |
+| P1-5 | 默认密钥与弱口令 | [config.py:12](../backend/app/config.py#L12) 内置 JWT secret；[seed.py:30](../backend/app/seed.py#L30) `admin123` | 启动强校验、必须来自 env、首次登录改密 |
+| P1-6 | CORS 配置非法 | [main.py:31-37](../backend/app/main.py#L31-L37) `allow_origins=["*"]` + `allow_credentials=True` 会被浏览器拒绝 | 白名单 + 按环境配置 |
+| P1-7 | 事件/告警风暴 | [measurements.py:119-146](../backend/app/routers/measurements.py#L119-L146) 每个超阈值样本都写一条 Alert | 冷却窗口 + 去重 + 生命周期（ack/resolve） |
 | P1-8 | 数据可无限增长且重复 | 实测 506,370 行 / 447,330 唯一（**5.9 万重复**）、249 任务、时间跨度 2025-09→2026-10；`measurements` 无 `(meter_id,timestamp)` 唯一约束与复合索引 | 唯一约束 + 复合索引 + 保留/降采样策略 |
 | P1-9 | 分页与输入无上限 | `size` 可传任意大；时间区间无限制 | `size<=500`、区间<=31 天、批量<=N |
-| P1-10 | 同步推理阻塞请求 | [disaggregation.py:61](backend/app/routers/disaggregation.py#L61) GET 内直接跑模型 | 只读缓存 + 异步任务 + 超时/取消 |
-| P1-11 | 契约漂移 | `openapi/NILM.json` 是 `POST /analytics/reports`（实现是 GET），缺 `/disaggregation/overview`、`/analytics/evaluation`；`API.md` 写了不存在的 `/meters/{id}/current`，移动端正好在调它（[api.js:46-48](mobile/src/utils/api.js#L46-L48)） | 以 FastAPI 生成为唯一事实源 |
-| P1-12 | 无日志/异常处理 | 无 request-id，异常直接 500，[inference.py:50](backend/app/services/inference.py#L50) 静默吞异常 | structlog + 全局异常处理器 + Problem Details |
+| P1-10 | 同步推理阻塞请求 | [disaggregation.py:61](../backend/app/routers/disaggregation.py#L61) GET 内直接跑模型 | 只读缓存 + 异步任务 + 超时/取消 |
+| P1-11 | 契约漂移 | `openapi/NILM.json` 是 `POST /analytics/reports`（实现是 GET），缺 `/disaggregation/overview`、`/analytics/evaluation`；`API.md` 写了不存在的 `/meters/{id}/current`，移动端正好在调它（[api.js:46-48](../mobile/src/utils/api.js#L46-L48)） | 以 FastAPI 生成为唯一事实源 |
+| P1-12 | 无日志/异常处理 | 无 request-id，异常直接 500，[inference.py:50](../backend/app/services/inference.py#L50) 静默吞异常 | structlog + 全局异常处理器 + Problem Details |
 | P1-13 | 配置散落 | 电价 0.6、building=1、meter=101、阈值 3000、窗口 599 分散在前后端与文档 | 统一 `settings` + `/config` 下发 |
-| P1-14 | 轮询即全量重算 | [Dashboard.vue:77-111](web/src/views/Dashboard.vue#L77-L111) 每 15s 触发 `run` + `result` + `overview` | SSE/WS + 增量推理 + 仅新样本入窗 |
-| P1-15 | 前端无状态反馈 | 仅 `console.error`，无 loading/error/empty；`ApplianceGrid` 开关可点但无后端语义（[ApplianceGrid.vue:7](web/src/components/ApplianceGrid.vue#L7)） | 骨架屏 + 全局 toast + 状态徽标 |
-| P1-16 | i18n 与样式缺陷 | [index.js:21,59](web/src/i18n/index.js#L21) 重复 `kpi` 键（后者覆盖）；Login 页硬编码中文（[Login.vue:7-17](web/src/views/Login.vue#L7-L17)）；`el-col :span="4.8"` 非法（[ApplianceGrid.vue:3](web/src/components/ApplianceGrid.vue#L3)） | 去重 + 补全 + 修正布局 |
-| P1-17 | 仓库噪音与不可复现 | `.DS_Store`/`._*` 已入库；`Ensure`/`Start`/`Wait`/`._NILM` 垃圾文件；[.gitignore:14-17](.gitignore#L14-L17) 排除数据与模型，新克隆无法运行 | 清理 + bootstrap 脚本 + 校验和清单 |
+| P1-14 | 轮询即全量重算 | [Dashboard.vue:77-111](../web/src/views/Dashboard.vue#L77-L111) 每 15s 触发 `run` + `result` + `overview` | SSE/WS + 增量推理 + 仅新样本入窗 |
+| P1-15 | 前端无状态反馈 | 仅 `console.error`，无 loading/error/empty；`ApplianceGrid` 开关可点但无后端语义（[ApplianceGrid.vue:7](../web/src/components/ApplianceGrid.vue#L7)） | 骨架屏 + 全局 toast + 状态徽标 |
+| P1-16 | i18n 与样式缺陷 | [index.js:21,59](../web/src/i18n/index.js#L21) 重复 `kpi` 键（后者覆盖）；Login 页硬编码中文（[Login.vue:7-17](../web/src/views/Login.vue#L7-L17)）；`el-col :span="4.8"` 非法（[ApplianceGrid.vue:3](../web/src/components/ApplianceGrid.vue#L3)） | 去重 + 补全 + 修正布局 |
+| P1-17 | 仓库噪音与不可复现 | `.DS_Store`/`._*` 已入库；`Ensure`/`Start`/`Wait`/`._NILM` 垃圾文件；[.gitignore:14-17](../.gitignore#L14-L17) 排除数据与模型，新克隆无法运行 | 清理 + bootstrap 脚本 + 校验和清单 |
 
 ### 3.3 P2 — 增强项（论文亮点 / 体验）
 
 | # | 问题 | 证据 | 修复方向 |
 |---|------|------|----------|
-| P2-1 | 推理未批量、未量化 | [engine.py:80-91](ml/inference/engine.py#L80-L91) 逐点 Python 循环；模型 39MB（attention）/122MB（baseline），5 电器约 196MB | 批量窗口 + `onnxsim` + INT8，输出 大小/延迟/MAE 对比表 |
-| P2-2 | 无泛化实验 | [generalization.csv](ml/eval/thesis_exports/generalization.csv) 是占位 | house1→house2 跨房屋、REDD 跨数据集 |
+| P2-1 | 推理未批量、未量化 | [engine.py:80-91](../ml/inference/engine.py#L80-L91) 逐点 Python 循环；模型 39MB（attention）/122MB（baseline），5 电器约 196MB | 批量窗口 + `onnxsim` + INT8，输出 大小/延迟/MAE 对比表 |
+| P2-2 | 无泛化实验 | [generalization.csv](../ml/eval/thesis_exports/generalization.csv) 是占位 | house1→house2 跨房屋、REDD 跨数据集 |
 | P2-3 | 无模型版本管理 | 文件散落在 `ml/checkpoints/`，靠文件名约定 | 模型注册表（DB 表 + API + UI 展示版本/数据集/日期） |
 | P2-4 | 告警无生命周期 | `Alert.resolved` 字段从未被 API 使用 | ack/resolve/静默规则 |
 | P2-5 | 真实电表未验证 | MQTT/Modbus 是 stub，无重连/背压 | 本地 broker/modbusserver 打通一次 |

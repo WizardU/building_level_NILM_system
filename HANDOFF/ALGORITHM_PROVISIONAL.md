@@ -86,6 +86,6 @@ The 8-epoch code/results are handed over as the starting point; Yang owns the fi
 - [ ] Report 3-epoch values replaced by 8-epoch values (`REPORT_CORRECTION.md`).
 - [ ] Report O3/O5 status updated: attention Event 0.797 vs baseline 0.789; MAE target met 16.1%.
 - [ ] Report contribution table: midterm M2 = U SENGPAN; W5+ M2 = Yang.
-- [ ] Yang receives `ml/` code, local `data/processed` path, and `MODEL_EVIDENCE.md`.
+- [ ] Yang receives `ml/` code, local `data/processed` path, and `docs/MODEL_EVIDENCE.md`.
 - [ ] Jin confirms official M1 preprocessing path; local copy is not used as M1 evidence.
 - [ ] 3-seed and cross-dataset remain future work, not claimed.

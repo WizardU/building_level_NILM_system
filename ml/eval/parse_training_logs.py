@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(r"C:\Users\Wizard\Desktop\ComputerScience\毕业设计\NILM")
 OUT = ROOT / "ml" / "checkpoints" / "training_runs_mse.json"
 LOGS = [
-    ("attention", "mse", ROOT / "report_build/train_attention_mse.log"),
-    ("baseline", "mse", ROOT / "report_build/train_loss_mse.log"),
-    ("dilated", "mse", ROOT / "report_build/train_dilated_mse.log"),
+    ("attention", "mse", ROOT / "report_build/logs/train_attention_mse.log"),
+    ("baseline", "mse", ROOT / "report_build/logs/train_loss_mse.log"),
+    ("dilated", "mse", ROOT / "report_build/logs/train_dilated_mse.log"),
 ]
 PATTERN = re.compile(
     r"^\[(?P<app>[^|]+)\|(?P<model>[^\]]+)\] epoch (?P<epoch>\d+): "
