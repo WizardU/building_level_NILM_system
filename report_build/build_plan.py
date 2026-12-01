@@ -10,7 +10,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(r"C:\Users\Wizard\Desktop\ComputerScience\毕业设计")
-OUT = ROOT / "NILM" / "MIDTERM_PLAN_2026-11-19.xlsx"
+OUT = ROOT / "NILM" / "docs" / "MIDTERM_PLAN_2026-11-19.xlsx"
 
 FONT = "Corbel"
 TEAL_DARK = "16606B"

@@ -8,7 +8,7 @@ handoff tag `handoff-usp-2026-11-25` for the repo package.
 ## 1. Bottom line
 
 **All current model evidence is 8 epoch.** The **3 epoch** text is only in the Progress Report and is stale.
-The report must be revised, or it will contradict the deck, `MODEL_EVIDENCE.md`, and every checkpoint history.
+The report must be revised, or it will contradict the deck, `docs/MODEL_EVIDENCE.md`, and every checkpoint history.
 
 | Item | Actual | Evidence |
 |---|---|---|
@@ -69,7 +69,7 @@ Do not claim these as done:
 
 ## 5. Stale commit reference
 
-`MODEL_EVIDENCE.md` previously said `f6a643e`; that commit is **not an ancestor** of the current branch/tag.
+`docs/MODEL_EVIDENCE.md` previously said `f6a643e`; that commit is **not an ancestor** of the current branch/tag.
 Use `midterm-2026-11-30-evidence` (`72ed7bf`) or the handoff tag `handoff-usp-2026-11-25` (`e5ab9a0`).
 This audit updates that reference.
 
@@ -79,7 +79,7 @@ Use **8 epoch** as the current completed evidence in:
 
 - Progress Report (replace 3-epoch numbers)
 - deck (`NILM-pre11.25.pptx` already 8 epoch)
-- `MODEL_EVIDENCE.md`
+- `docs/MODEL_EVIDENCE.md`
 - `HANDOFF` docs
 
 Keep "3 epoch" only in a clearly labelled “earlier preliminary run” note, or remove it entirely.

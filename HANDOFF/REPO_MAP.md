@@ -31,7 +31,7 @@
 **Ablation / post-report only (do not present as the midterm report):**
 - `ml/checkpoints/*_mse.pt`, `*_dilated*.pt`, `*_wmse25.pt`
 - `ml/checkpoints/ablation_metrics.json`, `loss_ablation.json`, `cross_house_house2.json`, `metrics_ci.json`
-- `MODEL_EVIDENCE.md`, `NILM_Review_Response_11.25.pptx`
+- `docs/MODEL_EVIDENCE.md`, `NILM_Review_Response_11.25.pptx`
 - These are USP's post-report experiments; Yang reviews them for the future-improvement track.
 
 ## Cleanup notes

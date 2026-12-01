@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from openpyxl import load_workbook
 
-PATH = r"NILM\MIDTERM_PLAN_2026-11-19.xlsx"
+PATH = r"NILM\docs\MIDTERM_PLAN_2026-11-19.xlsx"
 wb = load_workbook(PATH)
 
 # Master Plan: mark the first-sprint evidence tasks done.

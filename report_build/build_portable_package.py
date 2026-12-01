@@ -226,9 +226,9 @@ def main() -> None:
         (ROOT / "NILM_Review_Response_11.25_v7_final.pptx", "NILM_Review_Response_11.25_v7_final.pptx"),
         (ROOT / "NILM_Review_Response_11.25_v7_final.pdf", "NILM_Review_Response_11.25_v7_final.pdf"),
         (ROOT / "FYP Guideline_20220829.pdf", "FYP Guideline_20220829.pdf"),
-        (NILM / "NEXT_STEPS_PLAN.md", "NEXT_STEPS_PLAN.md"),
-        (NILM / "NEXT_STEPS_PLAN.docx", "NEXT_STEPS_PLAN.docx"),
-        (NILM / "MIDTERM_PLAN_2026-11-19.xlsx", "MIDTERM_PLAN_2026-11-19.xlsx"),
+        (NILM / "docs" / "NEXT_STEPS_PLAN.md", "NEXT_STEPS_PLAN.md"),
+        (NILM / "docs" / "NEXT_STEPS_PLAN.docx", "NEXT_STEPS_PLAN.docx"),
+        (NILM / "docs" / "MIDTERM_PLAN_2026-11-19.xlsx", "MIDTERM_PLAN_2026-11-19.xlsx"),
     ]
     for src, name in doc_sources:
         copy_file(src, docs / name)

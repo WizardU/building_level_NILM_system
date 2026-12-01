@@ -23,7 +23,7 @@
 | # | Evidence | Path |
 |---|---|---|
 | M1 | Midterm 10 ONNX models (5 attention + 5 baseline) | `ml/checkpoints/*.onnx` (gitignored; local restore) |
-| M2 | 8-epoch results / current tables | `ml/checkpoints/ablation_metrics.json`, `MODEL_EVIDENCE.md` |
+| M2 | 8-epoch results / current tables | `ml/checkpoints/ablation_metrics.json`, `docs/MODEL_EVIDENCE.md` |
 | M3 | WHITED RF baseline (44.1% top-1, 18/40 classes) | `ml/checkpoints/whited_metrics.json` |
 | M4 | Training/eval code | `ml/models/seq2point.py`, `ml/train/train_one.py`, `ml/eval/evaluate.py` |
 | M5 | Audit of epoch claims | `HANDOFF/EVIDENCE_AUDIT.md` |
@@ -37,7 +37,7 @@
 | A3 | Cross-house house2 | `ml/checkpoints/cross_house_house2.json` |
 | A4 | Block bootstrap CI | `ml/checkpoints/metrics_ci.json` |
 | A5 | Microwave 25× | `ml/checkpoints/microwave_wmse25.json` |
-| A6 | Written summary | `MODEL_EVIDENCE.md` |
+| A6 | Written summary | `docs/MODEL_EVIDENCE.md` |
 | A7 | Commit/tag | `midterm-2026-11-30-evidence` / `72ed7bf` (main run) |
 
 > The Progress Report's 3-epoch text is **stale**; all current histories are 8 steps. Replace the report

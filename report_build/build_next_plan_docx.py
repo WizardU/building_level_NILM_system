@@ -14,8 +14,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "NEXT_STEPS_PLAN.md"
-OUT = ROOT / "NEXT_STEPS_PLAN.docx"
+SRC = ROOT / "docs" / "NEXT_STEPS_PLAN.md"
+OUT = ROOT / "docs" / "NEXT_STEPS_PLAN.docx"
 
 BODY_EA = "宋体"
 HEAD_EA = "黑体"
